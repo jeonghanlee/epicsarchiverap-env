@@ -1,0 +1,58 @@
+time_utc,uptime_s,event,detail
+2026-11-27T16:48:54.277Z,4999826.63,tunnel_up,port forward 28665 and 28668
+2026-11-27T16:48:54.452Z,4999826.81,collectors_start,"sampler 64M and CA observer 128M on the guest, 174600 s"
+2026-11-27T16:48:54.453Z,4999826.81,registration_request,100 PVs of <evidence-dir>/candidate-48h/pvs.csv
+2026-11-27T16:50:36.817Z,4999929.17,readiness,"all PVs report Being archived, R 2026-11-27T16:50:36Z"
+2026-11-27T16:50:36.817Z,4999929.17,plan_written,"R 2026-11-27T16:50:36Z, cutoff 2026-11-29T16:50:36Z"
+2026-11-27T22:50:36.574Z,5021528.93,warmup_end,"planned 2026-11-27T22:50:36Z, late by 0 s"
+2026-11-27T22:50:36.574Z,5021528.93,block_1,"planned 2026-11-27T22:50:36Z, late by 0 s"
+2026-11-27T22:50:36.574Z,5021528.93,block1_pull_start,rsync of the guest files into the staging folder
+2026-11-27T22:50:39.407Z,5021531.76,block1_pull_end,staging complete
+2026-11-27T22:50:39.407Z,5021531.76,block1_copy_start,copy-block.pl block 1
+2026-11-27T22:50:43.027Z,5021535.38,block1_copy_end,exit status 0
+2026-11-28T04:50:36.793Z,5043129.15,block_2,"planned 2026-11-28T04:50:36Z, late by 0 s"
+2026-11-28T04:50:36.793Z,5043129.15,block2_pull_start,rsync of the guest files into the staging folder
+2026-11-28T04:50:52.414Z,5043144.77,block2_pull_end,staging complete
+2026-11-28T04:50:52.414Z,5043144.77,block2_copy_start,copy-block.pl block 2
+2026-11-28T04:51:00.128Z,5043152.48,block2_copy_end,exit status 0
+2026-11-28T10:50:36.822Z,5064729.18,block_3,"planned 2026-11-28T10:50:36Z, late by 0 s"
+2026-11-28T10:50:36.823Z,5064729.18,block3_pull_start,rsync of the guest files into the staging folder
+2026-11-28T10:50:58.888Z,5064751.25,block3_pull_end,staging complete
+2026-11-28T10:50:58.889Z,5064751.25,block3_copy_start,copy-block.pl block 3
+2026-11-28T10:51:10.378Z,5064762.73,block3_copy_end,exit status 0
+2026-11-28T16:50:36.045Z,5086328.40,block_4,"planned 2026-11-28T16:50:36Z, late by 0 s"
+2026-11-28T16:50:36.045Z,5086328.40,block4_pull_start,rsync of the guest files into the staging folder
+2026-11-28T16:51:01.606Z,5086353.96,block4_pull_end,staging complete
+2026-11-28T16:51:01.606Z,5086353.96,block4_copy_start,copy-block.pl block 4
+2026-11-28T16:51:16.091Z,5086368.45,block4_copy_end,exit status 0
+2026-11-28T22:50:36.745Z,5107929.10,block_5,"planned 2026-11-28T22:50:36Z, late by 0 s"
+2026-11-28T22:50:36.745Z,5107929.10,block5_pull_start,rsync of the guest files into the staging folder
+2026-11-28T22:51:08.895Z,5107961.25,block5_pull_end,staging complete
+2026-11-28T22:51:08.895Z,5107961.25,block5_copy_start,copy-block.pl block 5
+2026-11-28T22:51:27.036Z,5107979.39,block5_copy_end,exit status 0
+2026-11-29T04:50:36.667Z,5129529.02,block_6,"planned 2026-11-29T04:50:36Z, late by 0 s"
+2026-11-29T04:50:36.667Z,5129529.02,block6_pull_start,rsync of the guest files into the staging folder
+2026-11-29T04:51:15.095Z,5129567.45,block6_pull_end,staging complete
+2026-11-29T04:51:15.095Z,5129567.45,block6_copy_start,copy-block.pl block 6
+2026-11-29T04:51:38.146Z,5129590.50,block6_copy_end,exit status 0
+2026-11-29T10:50:36.868Z,5151129.22,query_clients_start,"4 clients, 21600 s, MemoryMax 512M each; planned 2026-11-29T10:50:36Z, late by 0 s"
+2026-11-29T10:50:36.868Z,5151129.23,block_7,"planned 2026-11-29T10:50:36Z, late by 0 s"
+2026-11-29T10:50:36.868Z,5151129.23,block7_pull_start,rsync of the guest files into the staging folder
+2026-11-29T10:51:20.575Z,5151172.93,block7_pull_end,staging complete
+2026-11-29T10:51:20.575Z,5151172.93,block7_copy_start,copy-block.pl block 7
+2026-11-29T10:51:48.784Z,5151201.14,block7_copy_end,exit status 0
+2026-11-29T16:50:36.454Z,5172728.81,cutoff,"planned 2026-11-29T16:50:36Z, late by 0 s"
+2026-11-29T16:50:36.455Z,5172728.81,block_8,"planned 2026-11-29T16:50:36Z, late by 0 s"
+2026-11-29T16:50:36.455Z,5172728.81,block8_pull_start,rsync of the guest files into the staging folder
+2026-11-29T16:51:22.403Z,5172774.76,block8_pull_end,staging complete
+2026-11-29T16:51:22.404Z,5172774.76,block8_copy_start,copy-block.pl block 8
+2026-11-29T17:07:14.361Z,5173726.72,block8_copy_end,exit status 0
+2026-11-29T17:18:54.485Z,5174426.84,collectors_end,"planned 2026-11-29T17:18:54Z, late by 0 s"
+2026-11-29T17:20:54.569Z,5174546.93,collectors_state_at_end,inactive inactive
+2026-11-29T17:20:54.569Z,5174546.93,final_block,"planned 2026-11-29T17:20:54Z, late by 0 s"
+2026-11-29T17:20:54.569Z,5174546.93,block9_pull_start,rsync of the guest files into the staging folder
+2026-11-29T17:21:31.121Z,5174583.48,block9_pull_end,staging complete
+2026-11-29T17:21:31.121Z,5174583.48,block9_copy_start,copy-block.pl block 9
+2026-11-29T17:40:32.849Z,5175725.21,block9_copy_end,exit status 0
+2026-11-29T17:40:32.851Z,5175725.21,run_complete,all blocks copied
+2026-11-29T17:40:32.859Z,5175725.22,tunnel_stopped,exit status 0

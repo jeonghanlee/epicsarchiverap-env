@@ -1,0 +1,754 @@
+{
+  "logs": {
+    "engine": {
+      "classes": {
+        "Cleanup": {
+          "after_mib": {
+            "count": 0
+          },
+          "count": 0,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 0
+          }
+        },
+        "Full": {
+          "after_mib": {
+            "count": 0
+          },
+          "bins": [
+            {
+              "count": 0,
+              "end_s": 159670,
+              "median_after_mib": null,
+              "start_s": 155170
+            },
+            {
+              "count": 0,
+              "end_s": 164170,
+              "median_after_mib": null,
+              "start_s": 159670
+            },
+            {
+              "count": 0,
+              "end_s": 168670,
+              "median_after_mib": null,
+              "start_s": 164170
+            },
+            {
+              "count": 0,
+              "end_s": 173170,
+              "median_after_mib": null,
+              "start_s": 168670
+            }
+          ],
+          "count": 0,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 0
+          },
+          "trend": {
+            "reason": "Bin 1 has 0 events, the minimum is 5",
+            "status": "inconclusive"
+          }
+        },
+        "Mixed": {
+          "after_mib": {
+            "count": 0
+          },
+          "bins": [
+            {
+              "count": 0,
+              "end_s": 159670,
+              "median_after_mib": null,
+              "start_s": 155170
+            },
+            {
+              "count": 0,
+              "end_s": 164170,
+              "median_after_mib": null,
+              "start_s": 159670
+            },
+            {
+              "count": 0,
+              "end_s": 168670,
+              "median_after_mib": null,
+              "start_s": 164170
+            },
+            {
+              "count": 0,
+              "end_s": 173170,
+              "median_after_mib": null,
+              "start_s": 168670
+            }
+          ],
+          "count": 0,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 0
+          },
+          "trend": {
+            "reason": "Bin 1 has 0 events, the minimum is 5",
+            "status": "inconclusive"
+          }
+        },
+        "Other": {
+          "after_mib": {
+            "count": 0
+          },
+          "count": 0,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 0
+          }
+        },
+        "Remark": {
+          "after_mib": {
+            "count": 0
+          },
+          "count": 0,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 0
+          }
+        },
+        "Young": {
+          "after_mib": {
+            "count": 44,
+            "max": 40,
+            "median": 39,
+            "min": 38
+          },
+          "bins": [
+            {
+              "count": 11,
+              "end_s": 159670,
+              "median_after_mib": 39,
+              "start_s": 155170
+            },
+            {
+              "count": 11,
+              "end_s": 164170,
+              "median_after_mib": 39,
+              "start_s": 159670
+            },
+            {
+              "count": 11,
+              "end_s": 168670,
+              "median_after_mib": 39,
+              "start_s": 164170
+            },
+            {
+              "count": 11,
+              "end_s": 173170,
+              "median_after_mib": 39,
+              "start_s": 168670
+            }
+          ],
+          "count": 44,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 44,
+            "max": 16.121,
+            "median": 2.603,
+            "p99": 16.121,
+            "sum": 159.305
+          },
+          "trend": {
+            "growth": false,
+            "last_minus_first_median_mib": 0,
+            "slope_mib_per_hour": 0,
+            "status": "computed"
+          }
+        }
+      },
+      "events_total": 436,
+      "heap_precision_mib": 1,
+      "interval": {
+        "from_s": 155170,
+        "to_s": 173170
+      },
+      "lines": 7040,
+      "sha256": "d288942e185e1d8bf09f78985b20897a5706f61f7453a83817a98bdd88eb8b5c",
+      "uptime_last_s": 174899.541
+    },
+    "etl": {
+      "classes": {
+        "Cleanup": {
+          "after_mib": {
+            "count": 5,
+            "max": 177,
+            "median": 44,
+            "min": 28
+          },
+          "count": 5,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 5,
+            "max": 0.078,
+            "median": 0.053,
+            "p99": 0.078,
+            "sum": 0.271
+          }
+        },
+        "Full": {
+          "after_mib": {
+            "count": 0
+          },
+          "bins": [
+            {
+              "count": 0,
+              "end_s": 159670,
+              "median_after_mib": null,
+              "start_s": 155170
+            },
+            {
+              "count": 0,
+              "end_s": 164170,
+              "median_after_mib": null,
+              "start_s": 159670
+            },
+            {
+              "count": 0,
+              "end_s": 168670,
+              "median_after_mib": null,
+              "start_s": 164170
+            },
+            {
+              "count": 0,
+              "end_s": 173170,
+              "median_after_mib": null,
+              "start_s": 168670
+            }
+          ],
+          "count": 0,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 0
+          },
+          "trend": {
+            "reason": "Bin 1 has 0 events, the minimum is 5",
+            "status": "inconclusive"
+          }
+        },
+        "Mixed": {
+          "after_mib": {
+            "count": 5,
+            "max": 32,
+            "median": 28,
+            "min": 26
+          },
+          "bins": [
+            {
+              "count": 1,
+              "end_s": 159670,
+              "median_after_mib": 32,
+              "start_s": 155170
+            },
+            {
+              "count": 1,
+              "end_s": 164170,
+              "median_after_mib": 29,
+              "start_s": 159670
+            },
+            {
+              "count": 2,
+              "end_s": 168670,
+              "median_after_mib": 27.5,
+              "start_s": 164170
+            },
+            {
+              "count": 1,
+              "end_s": 173170,
+              "median_after_mib": 26,
+              "start_s": 168670
+            }
+          ],
+          "count": 5,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 5,
+            "max": 2.949,
+            "median": 1.951,
+            "p99": 2.949,
+            "sum": 9.616
+          },
+          "trend": {
+            "reason": "Bin 1 has 1 events, the minimum is 5",
+            "status": "inconclusive"
+          }
+        },
+        "Other": {
+          "after_mib": {
+            "count": 0
+          },
+          "count": 0,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 0
+          }
+        },
+        "Remark": {
+          "after_mib": {
+            "count": 5,
+            "max": 122,
+            "median": 54,
+            "min": 28
+          },
+          "count": 5,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 5,
+            "max": 9.1,
+            "median": 6.748,
+            "p99": 9.1,
+            "sum": 29.08
+          }
+        },
+        "Young": {
+          "after_mib": {
+            "count": 23,
+            "max": 35,
+            "median": 35,
+            "min": 27
+          },
+          "bins": [
+            {
+              "count": 16,
+              "end_s": 159670,
+              "median_after_mib": 35,
+              "start_s": 155170
+            },
+            {
+              "count": 3,
+              "end_s": 164170,
+              "median_after_mib": 29,
+              "start_s": 159670
+            },
+            {
+              "count": 2,
+              "end_s": 168670,
+              "median_after_mib": 27,
+              "start_s": 164170
+            },
+            {
+              "count": 2,
+              "end_s": 173170,
+              "median_after_mib": 27,
+              "start_s": 168670
+            }
+          ],
+          "count": 23,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 23,
+            "max": 10.058,
+            "median": 1.071,
+            "p99": 10.058,
+            "sum": 52.586
+          },
+          "trend": {
+            "reason": "Bin 2 has 3 events, the minimum is 5",
+            "status": "inconclusive"
+          }
+        }
+      },
+      "events_total": 308,
+      "heap_precision_mib": 1,
+      "interval": {
+        "from_s": 155170,
+        "to_s": 173170
+      },
+      "lines": 5916,
+      "sha256": "74d7157715f9506ccfe45e7e4b41c3ec16bc10e3a3a6c371cf6a2f610c66ca03",
+      "uptime_last_s": 174035.9
+    },
+    "mgmt": {
+      "classes": {
+        "Cleanup": {
+          "after_mib": {
+            "count": 3,
+            "max": 65,
+            "median": 64,
+            "min": 64
+          },
+          "count": 3,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 3,
+            "max": 0.058,
+            "median": 0.054,
+            "p99": 0.058,
+            "sum": 0.161
+          }
+        },
+        "Full": {
+          "after_mib": {
+            "count": 0
+          },
+          "bins": [
+            {
+              "count": 0,
+              "end_s": 159670,
+              "median_after_mib": null,
+              "start_s": 155170
+            },
+            {
+              "count": 0,
+              "end_s": 164170,
+              "median_after_mib": null,
+              "start_s": 159670
+            },
+            {
+              "count": 0,
+              "end_s": 168670,
+              "median_after_mib": null,
+              "start_s": 164170
+            },
+            {
+              "count": 0,
+              "end_s": 173170,
+              "median_after_mib": null,
+              "start_s": 168670
+            }
+          ],
+          "count": 0,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 0
+          },
+          "trend": {
+            "reason": "Bin 1 has 0 events, the minimum is 5",
+            "status": "inconclusive"
+          }
+        },
+        "Mixed": {
+          "after_mib": {
+            "count": 0
+          },
+          "bins": [
+            {
+              "count": 0,
+              "end_s": 159670,
+              "median_after_mib": null,
+              "start_s": 155170
+            },
+            {
+              "count": 0,
+              "end_s": 164170,
+              "median_after_mib": null,
+              "start_s": 159670
+            },
+            {
+              "count": 0,
+              "end_s": 168670,
+              "median_after_mib": null,
+              "start_s": 164170
+            },
+            {
+              "count": 0,
+              "end_s": 173170,
+              "median_after_mib": null,
+              "start_s": 168670
+            }
+          ],
+          "count": 0,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 0
+          },
+          "trend": {
+            "reason": "Bin 1 has 0 events, the minimum is 5",
+            "status": "inconclusive"
+          }
+        },
+        "Other": {
+          "after_mib": {
+            "count": 0
+          },
+          "count": 0,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 0
+          }
+        },
+        "Remark": {
+          "after_mib": {
+            "count": 3,
+            "max": 65,
+            "median": 64,
+            "min": 64
+          },
+          "count": 3,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 3,
+            "max": 7.009,
+            "median": 2.724,
+            "p99": 7.009,
+            "sum": 12.265
+          }
+        },
+        "Young": {
+          "after_mib": {
+            "count": 39,
+            "max": 64,
+            "median": 63,
+            "min": 63
+          },
+          "bins": [
+            {
+              "count": 10,
+              "end_s": 159670,
+              "median_after_mib": 63,
+              "start_s": 155170
+            },
+            {
+              "count": 9,
+              "end_s": 164170,
+              "median_after_mib": 63,
+              "start_s": 159670
+            },
+            {
+              "count": 10,
+              "end_s": 168670,
+              "median_after_mib": 64,
+              "start_s": 164170
+            },
+            {
+              "count": 10,
+              "end_s": 173170,
+              "median_after_mib": 64,
+              "start_s": 168670
+            }
+          ],
+          "count": 39,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 39,
+            "max": 11.786,
+            "median": 1.469,
+            "p99": 11.786,
+            "sum": 97.894
+          },
+          "trend": {
+            "growth": false,
+            "last_minus_first_median_mib": 1,
+            "slope_mib_per_hour": 0.32,
+            "status": "computed"
+          }
+        }
+      },
+      "events_total": 723,
+      "heap_precision_mib": 1,
+      "interval": {
+        "from_s": 155170,
+        "to_s": 173170
+      },
+      "lines": 10584,
+      "sha256": "6589190fd0d9990fb81796aafceeab1e3744d50bafe8c4b2475fefa424563045",
+      "uptime_last_s": 174692.183
+    },
+    "retrieval": {
+      "classes": {
+        "Cleanup": {
+          "after_mib": {
+            "count": 76,
+            "max": 168,
+            "median": 54,
+            "min": 29
+          },
+          "count": 76,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 76,
+            "max": 2.239,
+            "median": 0.0755,
+            "p99": 2.239,
+            "sum": 10.833
+          }
+        },
+        "Full": {
+          "after_mib": {
+            "count": 0
+          },
+          "bins": [
+            {
+              "count": 0,
+              "end_s": 159670,
+              "median_after_mib": null,
+              "start_s": 155170
+            },
+            {
+              "count": 0,
+              "end_s": 164170,
+              "median_after_mib": null,
+              "start_s": 159670
+            },
+            {
+              "count": 0,
+              "end_s": 168670,
+              "median_after_mib": null,
+              "start_s": 164170
+            },
+            {
+              "count": 0,
+              "end_s": 173170,
+              "median_after_mib": null,
+              "start_s": 168670
+            }
+          ],
+          "count": 0,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 0
+          },
+          "trend": {
+            "reason": "Bin 1 has 0 events, the minimum is 5",
+            "status": "inconclusive"
+          }
+        },
+        "Mixed": {
+          "after_mib": {
+            "count": 32,
+            "max": 32,
+            "median": 29,
+            "min": 26
+          },
+          "bins": [
+            {
+              "count": 14,
+              "end_s": 159670,
+              "median_after_mib": 30,
+              "start_s": 155170
+            },
+            {
+              "count": 11,
+              "end_s": 164170,
+              "median_after_mib": 29,
+              "start_s": 159670
+            },
+            {
+              "count": 1,
+              "end_s": 168670,
+              "median_after_mib": 29,
+              "start_s": 164170
+            },
+            {
+              "count": 6,
+              "end_s": 173170,
+              "median_after_mib": 28.5,
+              "start_s": 168670
+            }
+          ],
+          "count": 32,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 32,
+            "max": 11.191,
+            "median": 2.475,
+            "p99": 11.191,
+            "sum": 103.447
+          },
+          "trend": {
+            "reason": "Bin 3 has 1 events, the minimum is 5",
+            "status": "inconclusive"
+          }
+        },
+        "Other": {
+          "after_mib": {
+            "count": 0
+          },
+          "count": 0,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 0
+          }
+        },
+        "Remark": {
+          "after_mib": {
+            "count": 76,
+            "max": 146,
+            "median": 45,
+            "min": 29
+          },
+          "count": 76,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 76,
+            "max": 13.744,
+            "median": 2.6375,
+            "p99": 13.744,
+            "sum": 304.081
+          }
+        },
+        "Young": {
+          "after_mib": {
+            "count": 3272,
+            "max": 35,
+            "median": 30,
+            "min": 26
+          },
+          "bins": [
+            {
+              "count": 745,
+              "end_s": 159670,
+              "median_after_mib": 30,
+              "start_s": 155170
+            },
+            {
+              "count": 809,
+              "end_s": 164170,
+              "median_after_mib": 29,
+              "start_s": 159670
+            },
+            {
+              "count": 870,
+              "end_s": 168670,
+              "median_after_mib": 30,
+              "start_s": 164170
+            },
+            {
+              "count": 848,
+              "end_s": 173170,
+              "median_after_mib": 30,
+              "start_s": 168670
+            }
+          ],
+          "count": 3272,
+          "evacuation_failures": 0,
+          "pause_ms": {
+            "count": 3272,
+            "max": 23.603,
+            "median": 1.45,
+            "p99": 10.324,
+            "sum": 7074.811
+          },
+          "trend": {
+            "growth": false,
+            "last_minus_first_median_mib": 0,
+            "slope_mib_per_hour": 0.08,
+            "status": "computed"
+          }
+        }
+      },
+      "events_total": 4113,
+      "heap_precision_mib": 1,
+      "interval": {
+        "from_s": 155170,
+        "to_s": 173170
+      },
+      "lines": 61998,
+      "sha256": "80bbf307d54ad8487a41dd1ad856fd2a0ee2fd71367da2dd079511e9e39f0c30",
+      "uptime_last_s": 174920.483
+    }
+  },
+  "schema": 1,
+  "settings": {
+    "bins": 4,
+    "min_events": 5,
+    "percentile": 99,
+    "tolerance_mib": 2,
+    "tolerance_mib_per_hour": 0.5
+  }
+}

@@ -1,0 +1,9 @@
+requests 42261
+http {'200': 42261}
+errors 0 windows {'1h': 26510, '1d': 15751}
+ms min/median/p99/max 3 18 307 1120
+bytes total GiB 172.27 max MiB 31.2
+  largest AASOAK:WF:CH05 1h 32697154 359 200
+  largest AASOAK:WF:CH03 1h 32697154 314 200
+  largest AASOAK:WF:CH01 1h 32697154 317 200
+first 2026-11-29T10:50:36.906Z last 2026-11-29T16:50:35.772Z

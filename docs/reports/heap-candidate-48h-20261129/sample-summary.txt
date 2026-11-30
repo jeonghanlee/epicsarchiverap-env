@@ -1,0 +1,12 @@
+sample rows 1606320
+samples 34920
+sample gap min/max s 4.987 5.013
+alive values per process {'engine': ['1'], 'etl': ['1'], 'ioc': ['1'], 'mariadb': ['1'], 'mgmt': ['1'], 'retrieval': ['1']}
+start_ticks values per process {'engine': 1, 'etl': 1, 'ioc': 1, 'mariadb': 1, 'mgmt': 1, 'retrieval': 1}
+engine rss MiB first/min/max/last 588 588 923 914
+etl rss MiB first/min/max/last 387 387 460 432
+ioc rss MiB first/min/max/last 13 8 14 8
+mariadb rss MiB first/min/max/last 91 75 95 75
+mgmt rss MiB first/min/max/last 416 416 513 485
+retrieval rss MiB first/min/max/last 632 632 911 902
+host MemAvailable MiB min/max 4014 4999
