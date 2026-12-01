@@ -8,6 +8,7 @@ changes to the environment repository.
 ## [Unreleased]
 
 ### Changed
+- Apache Tomcat 9.0.122 for the four runtime instances (it was 9.0.121).
 - `ARCHAPPL_SAMPLE_BUFFER_MARGIN_SECONDS` defaults to 10.0 (it was 1.0). The engine sizes the sample buffer of a PV as round(write period / sampling period) plus ceil(margin / sampling period) cells, so a larger margin gives every PV more cells. An appliance that is already installed keeps its value in `archappl.properties` until `make conf.archapplproperties` renders the file again and the appliance is reinstalled.
 
 ## [2.0.1] - 2026-10-28

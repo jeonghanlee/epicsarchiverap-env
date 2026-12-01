@@ -160,7 +160,7 @@ An assignment with `:=` is evaluated once, where it is written. An assignment wi
 
 | Variable | Operator | Value as written | Comment above it |
 | :--- | :--- | :--- | :--- |
-| `TOMCAT_MINOR_VER` | `:=` | `0.121` |  |
+| `TOMCAT_MINOR_VER` | `:=` | `0.122` |  |
 | `TOMCAT_VER` | `:=` | `$(TOMCAT_MAJOR_VER).$(TOMCAT_MINOR_VER)` |  |
 | `TOMCAT_SRC` | `:=` | `apache-tomcat-$(TOMCAT_VER).tar.gz` |  |
 | `TOMCAT_URL` | `:=` | `"https://repo.maven.apache.org/maven2/org/apache/tomcat/tomcat/$(TOMCAT_VER)/tomcat-$(TOMCAT_VER).tar.gz"` |  |
