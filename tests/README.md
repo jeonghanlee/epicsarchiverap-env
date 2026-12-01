@@ -33,7 +33,7 @@ local suite. Local checks and full installation results are separate evidence.
 [VM installation and runtime tests](../docs/README.vmtests.md) defines the
 components, inputs, sequence, evidence and verdict. The six selected cases
 combine Debian 13 and Rocky 8.10 with SQLite, MariaDB socket and MariaDB TCP.
-[M16](../docs/milestone-9576820.md#m16---build-the-vm-installation-test-on-the-local-installer-scripts)
+[The recorded VM installation test](https://github.com/jeonghanlee/epicsarchiverap-env/blob/cc2113cb6c35571161de37cda48d972b70299a31/docs/milestone-9576820.md#m16---build-the-vm-installation-test-on-the-local-installer-scripts)
 owns acceptance criteria and observed results, including separate fault and
 interruption checks. The
 [config.d scenario](../docs/PLAN.config-d-vm-tests.md) is a separate procedure;
@@ -683,7 +683,7 @@ the line `SKIP: real Base binary resolution; AA_TEST_EPICS_BIN is unset.` shows 
 - The real shipped IOC fixture produces changing CA values that match persisted samples retrieved through the pinned source CSV client.
 - Service restart replaces all four JVM lifetimes while retaining the same PV registration and fixed historical rows; new samples from that same IOC/PV still match CA.
 - Identical installer re-application performs no build or service/JVM replacement. Configuration, registration, history and continuing acquisition remain valid.
-- Final cleanup pauses the test PV and stops its identified IOC. Separate M16 T6/T7 procedures establish only their recorded fault and interruption results.
+- Final cleanup pauses the test PV and stops its identified IOC. The separate T6/T7 procedures of the recorded VM installation test establish only their recorded fault and interruption results.
 
 The source repository owns the documentation build. Planned changes to that
 build are tracked in its own work register rather than as epicsarchiverap-env test work.
@@ -698,7 +698,7 @@ running faults, reboots or lifecycle changes. The operator records each case's
 exact action and expected outcome before execution. Default names below must
 be replaced together when the installation is customized. The T labels of the
 table below belong to this manual procedure only; the T labels of
-`docs/README.vmtests.md` belong to the M16 installation acceptance
+`docs/README.vmtests.md` belong to the VM installation acceptance
 plan (T1 to T7).
 
 Retain the environment/source commit IDs, rendered configuration, systemd
@@ -744,7 +744,7 @@ alone neither proves monitor interference nor violates a survivor promise.
 Unclear attribution or an unexecuted case remains Pending. Do not change the
 45-second criterion after a failure. Record actual command, timestamp, target,
 exit status and retained evidence in the owning work item's Verification Results
-in the [current work register](../docs/milestone-9576820.md), using the checks in the
+in the [current work register](../docs/milestone-cc2113c.md), using the checks in the
 [recorded process-monitoring verification](https://github.com/jeonghanlee/epicsarchiverap-env/blob/95768200a49e965ef2dd1949919e955af982aff6/docs/milestone-2.0.0.md#m23---make-a-dead-instance-visible-to-systemd).
 
 ## Incomplete system test result

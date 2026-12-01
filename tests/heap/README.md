@@ -11,9 +11,9 @@ inspection. CSV files are read as strict UTF-8; a double quote in a CSV file is
 refused.
 
 It writes a JSON inventory to stdout and does not execute the preserved tools,
-modify either checkout, contact an appliance or create a VM. The canonical
-[heap measurement plan](../../docs/milestone-9576820.md#m7---measure-per-component-heap-needs-by-archiving-load)
-owns runtime prerequisites, authorization and T1-T5 acceptance.
+modify either checkout, contact an appliance or create a VM. The recorded
+[heap measurement plan](https://github.com/jeonghanlee/epicsarchiverap-env/blob/cc2113cb6c35571161de37cda48d972b70299a31/docs/milestone-9576820.md#m7---measure-per-component-heap-needs-by-archiving-load)
+held the runtime prerequisites, authorization and T1-T5 acceptance; that work is closed.
 
 ## Invocation
 

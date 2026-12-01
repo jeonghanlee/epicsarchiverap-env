@@ -1,12 +1,12 @@
 # Rehearsals of the heap measurement
 
-The rehearsals run the whole path of the heap measurement on a guest before the long observation: the appliance with GC logs from JVM start, a soft IOC with the 100 PVs of the first stage, the collectors, the query clients, the block copy and the GC analysis. They check that every tool works together on real data and that the limits and stop rules hold. The results are in `docs/reports/heap-rehearsal-20261122`; the plan is in `docs/milestone-9576820.md` (M7).
+The rehearsals run the whole path of the heap measurement on a guest before the long observation: the appliance with GC logs from JVM start, a soft IOC with the 100 PVs of the first stage, the collectors, the query clients, the block copy and the GC analysis. They check that every tool works together on real data and that the limits and stop rules hold. The results are in `docs/reports/heap-rehearsal-20261122`; the plan is in `docs/milestone-9576820.md` at commit `cc2113c` (the heap measurement work).
 
 ## Contents
 
 | File | Content |
 | :--- | :--- |
-| `watch-2h.bash` | Read-only watchdog of the 2-hour rehearsal (the form after D74; the 2-hour run used its first form, which alerted on the count of limit events and did not log `memory.peak`) |
+| `watch-2h.bash` | Read-only watchdog of the 2-hour rehearsal (the form after the cgroup reading of the stop rules was changed; the 2-hour run used its first form, which alerted on the count of limit events and did not log `memory.peak`) |
 | `run-8h.bash` | Driver of the 8-hour rehearsal: starts the collectors, stops and restarts the sampler, starts the query clients, copies the blocks; writes every step to `stages.csv` |
 | `watch-8h.bash` | Read-only watchdog of the 8-hour rehearsal (expects the sampler stop window) |
 | `summarize-queries.py` | Condenses the request files of the query clients |
@@ -19,7 +19,7 @@ The scripts use placeholders in place of the machine-specific names of the runs:
 
 A guest with the appliance installed from the accepted refs (Rocky Linux 8.10, 2 vCPU, 4 GiB, MariaDB over a Unix domain socket, `AA_JAVA_OPTS` set to `-Xlog:gc*,safepoint:file=/arch/gc/gc-%p.log:uptime,level,tags`, `/arch/gc` created before the first start); the EPICS tree of Rocky 8.10 on the guest (`softIocPVX`, `camonitor`, `caget`); the tools `tests/heap/sample-resources.pl`, `observe-ca.pl`, `query-archive.pl`, `copy-block.pl`, `analyze-gc.pl`; `register.py` and `poll_status.py` of `tests/soak-903pv/tools`; the 100 PVs `pvs.csv` and the database `aasoak.db` of `tests/archiver-soak/fixtures` in `ansible-provision`.
 
-## Limits and stop rules (D72, D74)
+## Limits and stop rules
 
 Guest (cgroup v1, `MemoryLimit`): sampler 64 MiB, CA observer 128 MiB. Analysis host (cgroup v2, `MemoryMax`): each query client 512 MiB, the port forward 64 MiB. Stop when the guest `MemAvailable` is below 200 MiB, the guest root filesystem is at 80 percent or more, the free inodes are below 10 percent, a collector cgroup has an out-of-memory kill, or its anonymous memory is at 90 percent of its limit. The page cache of the files a collector writes counts toward its cgroup limit and is no stop condition; the count of limit events (`memory.failcnt`, `memory.events`) is recorded only.
 

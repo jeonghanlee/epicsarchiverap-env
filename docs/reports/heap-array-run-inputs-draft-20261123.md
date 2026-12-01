@@ -1,6 +1,6 @@
 # Run inputs of the large-array cases of the heap measurement
 
-Status: accepted by the owner on 2026-11-24 (D82); the engine side of the CA limit is still checked in the first engine case. The plan requires the fixtures, the number of attempts and requests, the bounds and the heap cells to be declared and accepted before the first array case runs. Nothing runs before the 48-hour observation has ended.
+Status: accepted by the owner on 2026-11-24 (D82; D82 and D81 below are decisions of `docs/milestone-9576820.md` at commit `cc2113c`); the engine side of the CA limit is still checked in the first engine case. The plan requires the fixtures, the number of attempts and requests, the bounds and the heap cells to be declared and accepted before the first array case runs. Nothing runs before the 48-hour observation has ended.
 
 ## Fixtures
 

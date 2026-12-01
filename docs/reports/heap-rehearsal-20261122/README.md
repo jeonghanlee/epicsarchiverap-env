@@ -19,7 +19,7 @@ Two rehearsals of the measurement path on one guest (Rocky Linux 8.10, 2 vCPU, 4
 | Block copy | block 1, exit 0 | block 1 at 23:35:38Z and block 2 at 01:37:10Z, both exit 0 (`ok`, nothing skipped) |
 | GC analysis | each interval run on two copies of the logs; the outputs are byte for byte identical | each interval run on two copies of the logs; the outputs are byte for byte identical |
 
-The CA observer wrote 1,189,203,956 bytes in 8 h (about 2.5 MB per minute). The page cache of that file counts toward the cgroup limit of the observer (128 MiB), so its `memory.failcnt` rose to 188,274 while its anonymous memory stayed at about 10 MB and its out-of-memory count stayed 0. The count of limit events is recorded and is no stop condition (D74).
+The CA observer wrote 1,189,203,956 bytes in 8 h (about 2.5 MB per minute). The page cache of that file counts toward the cgroup limit of the observer (128 MiB), so its `memory.failcnt` rose to 188,274 while its anonymous memory stayed at about 10 MB and its out-of-memory count stayed 0. The count of limit events is recorded and is no stop condition (D74 of `docs/milestone-9576820.md` at commit `cc2113c`).
 
 ## GC results of the 8-hour rehearsal
 

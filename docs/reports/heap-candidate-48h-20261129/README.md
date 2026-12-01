@@ -1,6 +1,6 @@
 # Results of the 48-hour heap observation at the candidate heaps
 
-The repeat of the 48-hour observation of the per-component Java heap of the four appliance JVMs under the 100 scalar PV load, with the candidate heaps of decision D83 of `docs/milestone-9576820.md`. It ran `tests/heap/run-baseline.pl` (the tools of `tests/heap` as of commit `22321b7`) on one fresh guest with the settings of `docs/reports/heap-baseline-settings-draft-20261123.md` and the baseline results in `docs/reports/heap-baseline-48h-20261125/README.md` as the reference. All times are UTC. The raw files (GC logs, sampler CSV, CA output, query responses, the copied blocks) are in a private evidence folder and are not part of this folder.
+The repeat of the 48-hour observation of the per-component Java heap of the four appliance JVMs under the 100 scalar PV load, with the candidate heaps of decision D83 of `docs/milestone-9576820.md` at commit `cc2113c`. It ran `tests/heap/run-baseline.pl` (the tools of `tests/heap` as of commit `22321b7`) on one fresh guest with the settings of `docs/reports/heap-baseline-settings-draft-20261123.md` and the baseline results in `docs/reports/heap-baseline-48h-20261125/README.md` as the reference. All times are UTC. The raw files (GC logs, sampler CSV, CA output, query responses, the copied blocks) are in a private evidence folder and are not part of this folder.
 
 ## The run
 

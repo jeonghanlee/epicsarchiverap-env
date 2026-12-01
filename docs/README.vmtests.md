@@ -38,7 +38,7 @@ sudo, and real EPICS Base executables. The selected environments have 2 vCPU,
 `rocky8` requires Rocky Linux 8.10; `debian13` requires Debian 13. These six
 cases are the selected coverage, not a claim about every supported platform.
 Observed results and their exact source versions are in
-[M16](milestone-9576820.md#m16---build-the-vm-installation-test-on-the-local-installer-scripts).
+[the recorded VM installation test](https://github.com/jeonghanlee/epicsarchiverap-env/blob/cc2113cb6c35571161de37cda48d972b70299a31/docs/milestone-9576820.md#m16---build-the-vm-installation-test-on-the-local-installer-scripts).
 
 ## Inputs and sequence
 
@@ -110,7 +110,9 @@ manual PV recovery separately; the control does not certify automatic recovery. 
 restored, and the affected normal checks must pass again.
 
 T7 separately exercises the seven interruption and evidence-write boundaries
-defined in the M16 procedure. These controls use the shipped entry points;
+defined in the
+[recorded VM installation test](https://github.com/jeonghanlee/epicsarchiverap-env/blob/cc2113cb6c35571161de37cda48d972b70299a31/docs/milestone-9576820.md#m16---build-the-vm-installation-test-on-the-local-installer-scripts).
+These controls use the shipped entry points;
 they are not automatic branches of a normal `install.pl` run. Their results
 apply only to the recorded versions and boundaries.
 
@@ -129,8 +131,9 @@ evidence cannot be inferred from another PASS message.
 
 The Bash compatibility entry points keep their no-input status 77; a real
 case forwards the Perl runner's native status. Each invocation covers one
-case, not the whole six-case matrix. A complete M16 result also needs its
+case, not the whole six-case matrix. A complete result of the recorded VM installation test also needs its
 separate T6 and T7 evidence. Service restart does not establish host reboot
 recovery. Short-term stored samples do not establish STS-to-MTS-to-LTS
 transfer, sustained load or long-duration reliability. Source/schema upgrade
-coverage belongs to M17.
+coverage belongs to the
+[recorded upgrade checks](https://github.com/jeonghanlee/epicsarchiverap-env/blob/cc2113cb6c35571161de37cda48d972b70299a31/docs/milestone-9576820.md#m17---upgrade-an-installed-appliance-by-comparing-its-state-with-the-checkout).
