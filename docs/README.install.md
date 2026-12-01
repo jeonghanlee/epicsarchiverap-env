@@ -312,9 +312,57 @@ The [loaded heap report](reports/heap-soak-20260928.md) records operator-reporte
 concurrent retrieval. A separate default-install check confirmed that all four
 JVMs receive the shipped 256 MiB setting. Together these satisfy the amended
 [heap verification criterion](milestone-2.0.0.md#m22---size-the-jvm-heap-default-to-the-host).
-The measurements do not establish production capacity or an optimal heap size:
-post-GC retained heap and individual GC pauses were not measured. Validate the
-intended workload before using this value as an operating default.
+That report did not measure post-GC retained heap or individual GC pauses; the
+observations below did. None of these measurements establishes production
+capacity or an optimal heap size: validate the intended workload before using
+this value as an operating default.
+
+#### Measured heap sizes
+
+Two 48-hour observations ran the appliance and a soft IOC with 100 PVs (5 of
+them waveforms, the rest scalars) on one Rocky Linux 8.10 guest (2 vCPU, no
+swap). In the last six hours of each run four query clients sent requests for
+windows of one hour or one day; the last five of those hours are analysed. The
+values are observations of one run each, not capacity limits.
+
+| Run | Guest memory | Heap per JVM | Result |
+| --- | --- | --- | --- |
+| [Baseline](reports/heap-baseline-48h-20261125/README.md) | 4 GiB | 256 MiB for all four | no out-of-memory error, restart or Full collection; no continuing growth in the computed comparisons |
+| [Candidate](reports/heap-candidate-48h-20261129/README.md) | 8 GiB | 1 GiB for engine and retrieval, 256 MiB for mgmt and etl | the same |
+
+| JVM | Median heap after Young collections, baseline (MiB) | Median heap after Young collections, candidate (MiB) |
+| --- | --- | --- |
+| mgmt | 64 | 63 |
+| engine | 40 to 42 | 37 to 38 |
+| etl | 34 | 71 to 72 |
+| retrieval | 33 without queries, 29 to 33 with four clients | 31 to 32 without queries, 29 to 30 with four clients |
+
+The etl JVM ran at 256 MiB in both runs and its median differs; the reports
+record the difference and do not explain it. Its comparison in the query phase
+is inconclusive in both runs because it collects too rarely. The candidate run
+applied the engine and retrieval values through a line appended to the component
+`conf` file; `AA_JAVA_HEAPSIZE` sets one value for all four JVMs.
+
+Raw retrieval of single large waveform events, one client, and engine
+subscriptions of the same waveforms ([array report](reports/heap-array-cases-20261126/README.md),
+guest with 3.6 GiB of memory):
+
+| Waveform | Elements | Retrieval at 256 MiB | 384 MiB | 512 MiB | Engine subscription |
+| --- | --- | --- | --- | --- | --- |
+| `laser` | 1.4 million | delivered | delivered | delivered | archived at 512 MiB (preparation case) |
+| `airy` | 4.9 million | failed (HTTP 500) | delivered | delivered | archived 6 of 6 at 256 MiB and at 512 MiB |
+| `bound` | 5.5 million | failed (HTTP 500) | failed (HTTP 500) | delivered | archived 5 of 6 at 256 MiB, 6 of 6 at 512 MiB |
+| `airy` and `bound` together | | not a case | not a case | not a case | archived 0 of 6 at 256 MiB; 4 of 6 at 512 MiB, one attempt ended by a kernel out-of-memory kill and one was not run |
+
+With four clients requesting these events at once, every retrieval heap in the
+report gave a mix of delivered, refused (HTTP 503) and failed requests,
+including 512 MiB.
+
+Not established: the smallest heap that suffices for the engine and retrieval
+JVMs (256 MiB and 1 GiB were run at the 100 PV load, nothing in between or
+below), whether 256 MiB is safe for the etl JVM under load, the 500 and 903 PV
+stages at these heaps, other client counts and query windows, and the large
+waveforms at 1 GiB.
 
 Set `AA_JAVA_HEAPSIZE` in `../CONFIG_SITE.local` when the measured workload
 needs a different heap. Both heap options follow this value; for example,

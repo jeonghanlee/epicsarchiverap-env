@@ -102,12 +102,12 @@ The counts of `fast` (one event per 10 seconds) and `slow` (one per 60 seconds) 
 
 The observation ran as planned and every collected signal is normal: no watchdog alert, no restart of any JVM, no Full collection, no evacuation failure, all queries answered, and the ETL moved the data between the stores without error. The owner's verdict for the 48-hour observation (T3) is **Passed**.
 
-Reading of the measured values at the heap of 256 MiB for each JVM (post-collection heap is observed occupancy, not the complete live set):
+Reading of the measured values at the heap of 256 MiB for each JVM (post-collection heap is observed occupancy, not the complete live set). The rows of mgmt, engine and etl cover the whole-run interval, `R` to `R` + 48 h, which includes the first 6 hours of warm-up; the two retrieval rows cover the no-query and the query interval.
 
 | JVM | Post-collection heap after Young collections, median / maximum (MiB) | Heap before a collection, maximum (MiB) | Humongous regions at once, maximum (1 MiB each) |
 | :--- | :--- | :--- | :--- |
-| mgmt | 64 / 65 | 219 | 6 |
-| engine | 41 / 45 | 195 | 1 |
+| mgmt | 64 / 65 | 219 | 15 |
+| engine | 41 / 45 | 195 | 11 |
 | etl | 34 / 41 | 239 (93 percent of 256) | 83 |
 | retrieval, no query | 33 / 33 | 185 | 1 |
 | retrieval, four clients | 30 / 37 | 189 | 5 |

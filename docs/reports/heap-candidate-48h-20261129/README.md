@@ -24,7 +24,7 @@ Every event of the schedule ran at its planned time (13 events, each 0 s late; `
 
 Settings of the analysis: Young collections required for all four JVMs, at least 5 events per bin, heap-change tolerance 2 MiB and growth-rate tolerance 0.5 MiB per hour, continuing growth only when both are exceeded. The analysis ran on two separate copies of the logs (SHA-256 identical to the manifest of block 9, and each a prefix of the log on the guest) for each interval, and the two outputs of every interval are identical (`analysis-*.json` is the output of one copy).
 
-Bins of equal duration: event count, median heap after collection in MiB. Classes with no event in the interval are not listed.
+Bins of equal duration: event count, median heap after collection in MiB. Only the classes with a computed or inconclusive trend are listed; Remark and Cleanup pauses are not listed because the analysis computes no trend for them.
 
 ### No-query interval, R + 6 h to R + 42 h (36 hours)
 | JVM | Class | Events | Bin 1 / bin 2 / bin 3 / bin 4 | Trend |
