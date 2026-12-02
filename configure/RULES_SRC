@@ -24,7 +24,7 @@ help:
 default: help
 
 .PHONY: init clone update deinit distclean checkout srcupdate
-## Clone and update Source
+## Clone the source repository at SRC_TAG and update its submodules
 init: clone update
 
 # gitclone use '-C' option, so git version should be more than 1.8.5. CentOS7 git is imcompatiable.
@@ -38,17 +38,18 @@ update:
 checkout:
 	$(QUIET)cd $(SRC_PATH) && git checkout $(SRC_TAG)
 
+## Check out SRC_TAG in the existing clone and update its submodules
 srcupdate: checkout update
 
 deinit: distclean
 
-## Clean
+## Remove the source clone
 distclean:
 	$(call distclean, $(SRC_PATH))
 
 .PHONY: info.mvn clean.mvn build.mvn copy.sitespecific mkdir.wars
 
-## Maven and Java
+## Show the Maven Wrapper and Java versions that the build uses
 info.mvn:
 	$(QUIET)echo "-------------------------------------------------------------"
 	$(QUIET)echo ">>> MAVEN information"
@@ -60,7 +61,7 @@ info.mvn:
 	$(QUIET)$(JAVA_PATH)/java -version
 	$(QUIET)echo "-------------------------------------------------------------"
 
-## Clean
+## Run the Maven clean goal in the source clone
 clean.mvn: info.mvn
 	cd $(SRC_PATH) && ARCHAPPL_SITEID=$(ARCHAPPL_SITEID) JAVA_HOME=$(JAVA_HOME) $(MAVEN_CMD) $(MAVEN_FLAGS) clean && cd ..
 
@@ -69,23 +70,23 @@ clean.mvn: info.mvn
 ## issues. It requires the significant work to change the sources codes,
 ## So, I am good for cd && solution.
 ## 2025-06-03
-## Build (tests skipped -- CI at https://github.com/jeonghanlee/epicsarchiverap-maven runs the suite)
+## Build the WAR files with clean package and the unit tests skipped
 build.mvn: info.mvn copy.sitespecific
 	cd $(SRC_PATH) && ARCHAPPL_SITEID=$(ARCHAPPL_SITEID) JAVA_HOME=$(JAVA_HOME) $(MAVEN_CMD) $(MAVEN_FLAGS) clean package -DskipTests && cd ..
 
-## Build 2
+## Build the WAR files with package, without clean and with the unit tests
 build.mvn2: info.mvn copy.sitespecific
 	cd $(SRC_PATH) && ARCHAPPL_SITEID=$(ARCHAPPL_SITEID) JAVA_HOME=$(JAVA_HOME) $(MAVEN_CMD) $(MAVEN_FLAGS) package && cd ..
 
-## Build 3
+## Build as build.mvn2 with the Maven debug output (-X)
 build.mvn3: info.mvn copy.sitespecific
 	cd $(SRC_PATH) && ARCHAPPL_SITEID=$(ARCHAPPL_SITEID) JAVA_HOME=$(JAVA_HOME) $(MAVEN_CMD) $(MAVEN_FLAGS) package -X && cd ..
 
-## Build 4 
+## Run the Maven war exploded goal in the source clone
 build.war: info.mvn copy.sitespecific
 	cd $(SRC_PATH) && ARCHAPPL_SITEID=$(ARCHAPPL_SITEID) JAVA_HOME=$(JAVA_HOME) $(MAVEN_CMD) $(MAVEN_FLAGS) war:exploded && cd ..
 
-## Build 4 
+## Print the Maven dependency tree of the source
 build.mvndeps: info.mvn copy.sitespecific
 	cd $(SRC_PATH) && ARCHAPPL_SITEID=$(ARCHAPPL_SITEID) JAVA_HOME=$(JAVA_HOME) $(MAVEN_CMD) $(MAVEN_FLAGS) dependency:tree && cd ..
 
@@ -100,9 +101,9 @@ copy.sitespecific: | FORCE
 .PHONY: conf build
 
 
-## Conf and Build
+## Run conf, then build the WAR files with build.mvn
 build: conf build.mvn
 
-## Configuration
+## Render the appliance configuration files and prepare the storage folders
 conf: conf.archapplproperties conf.storage
 

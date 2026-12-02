@@ -2,11 +2,17 @@
 ### Toolchain paths (overridable via CONFIG_SITE.local or configure/os/*.mk)
 ## The JDK is the distro package from configure/os/<os>.pkgs; Maven comes
 ## from the source repository's Maven Wrapper (see MAVEN_CMD in CONFIG_SRC).
+
+# Directory of JDK 21; the preset of the operating system under configure/os changes it where the path differs.
 JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+# Major version of Tomcat; with TOMCAT_MINOR_VER it selects the archive that tomcat.get downloads.
 TOMCAT_MAJOR_VER:=9
+# Directory that the tomcat.* targets and the installers install Tomcat into.
 TOMCAT_INSTALL_LOCATION=$(AA_INSTALL_PATH)/tomcat$(TOMCAT_MAJOR_VER)
+# Tomcat that the instances run from (CATALINA_HOME in archappl.conf); set it apart from TOMCAT_INSTALL_LOCATION to use an externally installed Tomcat 9.
 TOMCAT_HOME=$(TOMCAT_INSTALL_LOCATION)
 
+# Directory of the java command.
 JAVA_PATH=$(JAVA_HOME)/bin
 
 ### MariaDB defaults (overridable via CONFIG_SITE.local)
@@ -14,14 +20,22 @@ JAVA_PATH=$(JAVA_HOME)/bin
 ## to non-loopback hosts must be configured manually
 ## Local-only admin path (make db.secure/addAdmin/create); replaced by the
 ## provisioning operator. The application connection uses DB_HOST_NAME (127.0.0.1).
+
+# Host of the local administrative connection, rendered into the database settings file. Ignored for sqlite.
 DB_ADMIN_HOST=localhost
+# Address of the MariaDB server, rendered into the database settings file. Ignored for sqlite.
 DB_HOST_IPADDR=127.0.0.1
+# TCP port of the MariaDB server. Ignored for sqlite and when DB_SOCKET is set.
 DB_HOST_PORT=3306
+# Host of the MariaDB server in the connection of the appliance; the TCP installer requires 127.0.0.1. Ignored for sqlite.
 DB_HOST_NAME=127.0.0.1
+# Name of the administrative account that prepares the database and the application account. Ignored for sqlite.
 DB_ADMIN=admin
 ## Temporary value for a first trial; set the password of the host in ../CONFIG_SITE.local. Ignored for sqlite.
 DB_ADMIN_PASS=admin
+# Name of the configuration database. Ignored for sqlite.
 DB_NAME=archappl
+# Name of the application account that the appliance connects with. Ignored for sqlite.
 DB_USER=archappl
 ## Temporary value for a first trial; set the password of the host in ../CONFIG_SITE.local. Ignored for sqlite.
 DB_USER_PASS=archappl
@@ -35,31 +49,50 @@ DB_BACKEND:=mariadb
 ## appliance and aa-env's own clients, use that socket. Ignored for sqlite.
 DB_SOCKET:=
 
+# Host name or address in the component URLs and the cluster address of appliances.xml.
 ARCHAPPL_HOST_IPADDR=localhost
 
+# HTTP port of the mgmt instance.
 ARCHAPPL_MGMT_PORT:=17665
+# HTTP port of the engine instance.
 ARCHAPPL_ENGINE_PORT:=17666
+# HTTP port of the etl instance.
 ARCHAPPL_ETL_PORT:=17667
+# HTTP port of the retrieval instance.
 ARCHAPPL_RETRIEVAL_PORT:=17668
+# Tomcat shutdown port of the mgmt instance; -1 disables the port.
 ARCHAPPL_SHUTDOWN_MGMT_PORT:=-1
+# Tomcat shutdown port of the engine instance; -1 disables the port.
 ARCHAPPL_SHUTDOWN_ENGINE_PORT:=-1
+# Tomcat shutdown port of the etl instance; -1 disables the port.
 ARCHAPPL_SHUTDOWN_ETL_PORT:=-1
+# Tomcat shutdown port of the retrieval instance; -1 disables the port.
 ARCHAPPL_SHUTDOWN_RETRIEVAL_PORT:=-1
+# Cluster address of the appliance in appliances.xml.
 ARCHAPPL_CLUSTER_INETPORT=$(ARCHAPPL_HOST_IPADDR):16670
 
 ### ArchiverAppliance Configuration Path
 
+# Parent directory of the installation directory and of Tomcat.
 AA_INSTALL_PATH=/opt
+# Installation directory of the appliance.
 AA_INSTALL_LOCATION=${AA_INSTALL_PATH}/${APPNAME}
+# Folder of the templates that the conf targets render.
 AA_SITE_TEMPLATE_PATH=$(TOP)/site-template
 
 # Derived paths expand when used, after the local configuration includes.
+
+# Installation directory as the instance scripts name it.
 ARCHAPPL_TOP=$(AA_INSTALL_LOCATION)
+# Name of the site; the build copies the site folder to src/sitespecific/<name> of the source clone.
 ARCHAPPL_SITEID:=als
 ## No file of this repository reads ARCHAPPL_VERSION; a site value has no effect.
 ARCHAPPL_VERSION:=$(SRC_VERSION)-$(ARCHAPPL_SITEID)
+# Folder of the source clone into which the build writes the WAR files.
 ARCHAPPL_WARS_TARGET_PATH=$(TOP)/$(SRC_PATH)/target
+# Site folder of this repository that the build copies into the source clone.
 ARCHAPPL_SITEID_TEMPATE_PATH=$(AA_SITE_TEMPLATE_PATH)/siteid
+# Folder of the three rendered files that every WAR file carries as defaults.
 ARCHAPPL_SITEID_CLASSPATHFILES_PATH=$(ARCHAPPL_SITEID_TEMPATE_PATH)/classpathfiles
 
 ## Maven command-line flags, such as -B or -gs /absolute/path/settings.xml.
@@ -71,24 +104,29 @@ MAVEN_FLAGS:=
 ## The combined 2 GiB is not a process-memory cap; allow additional memory for
 ## JVM native allocations, MariaDB and the OS. Validate with the intended PV load.
 ## Override AA_JAVA_HEAPSIZE in ../CONFIG_SITE.local for the measured workload.
+
+# Heap of each of the four JVMs, used for Xms and Xmx. The default suits a test host; set the value for the measured workload in ../CONFIG_SITE.local.
 AA_JAVA_HEAPSIZE="256M"
+# Metaspace limit of each of the four JVMs.
 AA_JAVA_MAXMETASPACE="256M"
-# https://stackoverflow.com/questions/58991966/what-java-security-egd-option-is-for
-# https://www.openssl.org/blog/blog/2017/08/12/random/
-# AA_JAVA_OPTS="-Djava.security.egd=file:/dev/./urandom"
-# For Java 21, we don't need this anymore.
-# A single option may be quoted. Write several options without quotes after the
-# equal sign; quotes around several options break make conf.archappl.
+# Additional JVM options of the four instances. A single option may be quoted. Write several options without
+# quotes after the equal sign; quotes around several options break make conf.archappl.
 AA_JAVA_OPTS=""
 #
+# Service account that owns the installed files and runs the instances.
 AA_USERID:=tomcat
+# Group of the service account.
 AA_GROUPID:=$(AA_USERID)
 
 ## Storage folders, rendered into $(ARCHAPPL_POLICIES) and archappl.conf
-#
+
+# Archive root; the three store folders and the SQLite file lie below it by default.
 ARCHAPPL_STORAGE_TOP=/arch
+# Folder of the short term store (STS).
 ARCHAPPL_SHORT_TERM_FOLDER=$(ARCHAPPL_STORAGE_TOP)/sts/ArchiverStore
+# Folder of the medium term store (MTS).
 ARCHAPPL_MEDIUM_TERM_FOLDER=$(ARCHAPPL_STORAGE_TOP)/mts/ArchiverStore
+# Folder of the long term store (LTS).
 ARCHAPPL_LONG_TERM_FOLDER=$(ARCHAPPL_STORAGE_TOP)/lts/ArchiverStore
 ## Usage percent of the store's filesystem at or above which the launcher's
 ## health check reports FAIL storage-threshold. Set it in ../CONFIG_SITE.local.
@@ -99,34 +137,48 @@ ARCHAPPL_STORAGE_ALARM_PERCENT:=85
 ARCHAPPL_HEALTH_STARTING_SECONDS:=10
 ## SQLite database file of the sqlite backend, on the archive volume.
 ARCHAPPL_SQLITE_FILE=$(ARCHAPPL_STORAGE_TOP)/config/archappl.sqlite
+
 ## Store partition granularity and ETL hold per tier, rendered into
 ## $(ARCHAPPL_POLICIES). A granularity must be one of the PartitionGranularity
 ## names in the source (PARTITION_5MIN, PARTITION_15MIN, PARTITION_30MIN,
 ## PARTITION_HOUR, PARTITION_DAY, PARTITION_MONTH, PARTITION_YEAR); a hold must
 ## be a positive integer. A test host shortens the chain in ../CONFIG_SITE.local.
+
+# Partition granularity of the STS, a PartitionGranularity name such as PARTITION_HOUR.
 ARCHAPPL_STS_GRANULARITY:=PARTITION_HOUR
+# Hold of the STS, a positive integer; the number of further STS partitions that elapse before a file moves to the MTS.
 ARCHAPPL_STS_HOLD:=2
+# Partition granularity of the MTS, a PartitionGranularity name such as PARTITION_DAY.
 ARCHAPPL_MTS_GRANULARITY:=PARTITION_DAY
+# Hold of the MTS, a positive integer; the number of further MTS partitions that elapse before a file moves to the LTS.
 ARCHAPPL_MTS_HOLD:=2
+# Partition granularity of the LTS, a PartitionGranularity name such as PARTITION_YEAR.
 ARCHAPPL_LTS_GRANULARITY:=PARTITION_YEAR
 
-## archappl.properties
-## We only have three variables for the space holder for the future expansion
-#
+## Values rendered into archappl.properties
+
+# Shortest sampling period in seconds that an archive request may ask for.
 ARCHAPPL_MINIMUM_SAMPLING_PERIOD:=0.1
+# Seconds of samples that the engine buffers in memory before it writes them to the STS.
 ARCHAPPL_SECONDS_TO_BUFFER:=10
-## Seconds of write delay a sample buffer absorbs; the engine raises a value below 1.0 to 1.0
+## Seconds of write delay a sample buffer absorbs; the engine raises a value below 1.0 to 1.0.
 ARCHAPPL_SAMPLE_BUFFER_MARGIN_SECONDS:=10.0
 
 
+# Identity of the appliance in appliances.xml.
 ARCHAPPL_SINGLE_IDENTITY=appliance0
+
 ## Files that are installed into $(AA_INSTALL_LOCATION). The three files that are
 ## rendered into the classpathfiles folder (appliances.xml, archappl.properties and
 ## policies.py) are also packed into WEB-INF/classes of every WAR file as defaults.
-#
+
+# File name of the appliance list.
 ARCHAPPL_APPLIANCES:=appliances.xml
+# File name of the environment file that the control script and the instances read.
 ARCHAPPL_CONF:=archappl.conf
+# File name of the policy file.
 ARCHAPPL_POLICIES:=policies.py
+# File name of the properties file.
 ARCHAPPL_PROPERTIES:=archappl.properties
 ## Root level of the WAR and Tomcat log4j2 configurations, exported to the
 ## JVMs through archappl.conf; set it in ../CONFIG_SITE.local.
@@ -134,31 +186,30 @@ ARCHAPPL_ROOT_LOGGER_LEVEL:=INFO
 ## A site log4j2 configuration outside the WAR; empty keeps the WAR's own file.
 ## Set it in ../CONFIG_SITE.local to an absolute path on the appliance host.
 ARCHAPPL_LOG4J_SITE_FILE:=
-## $(AA_INSTALL_LOCATION)/*/conf
-#
+
+# File name of the database resource file in the conf folder of each instance.
 ARCHAPPL_CONTEXT_XML:=context.xml
 ## Source of $(ARCHAPPL_CONTEXT_XML) for the sqlite backend.
 ARCHAPPL_CONTEXT_SQLITE_XML:=context-sqlite.xml
+# File name of the start script of an instance.
 ARCHAPPL_TOMCAT_STARTUP:=startup.sh
+# File name of the stop script of an instance.
 ARCHAPPL_TOMCAT_SHUTDOWN:=shutdown.sh
+# File name of the foreground run script of an instance.
 ARCHAPPL_TOMCAT_RUN:=run.sh
+# File name of the environment script of an instance.
 ARCHAPPL_TOMCAT_SETENV:=setenv.sh
 ## log4j-api, log4j-core, log4j-appserver and log4j-jul, written by the source
 ## build next to the WARs; each instance loads them from $(CATALINA_BASE)/log4j.
 ARCHAPPL_TOMCAT_LOG4J_PATH=$(ARCHAPPL_WARS_TARGET_PATH)/tomcat-log4j
+# File name of the control script in the installation directory.
 ARCHAPPL_MAIN_SCRIPT:=archappl.bash
 
 
-# SYSTEDM Required and After Service List
-# This is After and Required services for the systemd archiver appliance systemd service.
-# mariadb.service was defined in there, but sometimes, we need to check our directories where
-# our data will be saved.
-# one can check the mounting service name through  `systemctl list-units --type=mount`
-# Here is the example for the ALS environment
-# CONFIG_SITE.local can be used to hold this information locally
-# Each service need one space between them, and backslash must be double backslash
-#
-# SYSTEMD_SERVICES=archappl.mount home-als1.mount remote-als\\x2dsw.mount
+# Additional systemd units that the appliance service requires and starts after, such as the mount units of the
+# store folders. Separate the names with one space and write a backslash as two backslashes. The command
+# systemctl list-units --type=mount lists the mount units. Example for a site:
+# archappl.mount home-als1.mount remote-als\\x2dsw.mount
 SYSTEMD_SERVICES:=
 
 # These allow developers to override the CONFIG_SITE variable

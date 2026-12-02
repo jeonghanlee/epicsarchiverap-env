@@ -1,3 +1,4 @@
+## Print the command that installs the operating system packages
 install.pkgs:
 	$(QUIET)echo "Please run: sudo bash scripts/install_os_packages.bash"
 
@@ -6,14 +7,17 @@ req_storage_RULES:=$(addprefix conf., $(req_storage_RULES_NAMES))
 
 # Creates the archive root and each configured tier for the service account.
 # Placement warnings cover every path, including tiers outside the archive root.
+## Create the archive root and the three store folders for the service account
 conf.storage:
 	@echo "\n>>> Preparing $(ARCHAPPL_STORAGE_TOP) .... "
 	@$(SUDO) $(INSTALL) -d "$(ARCHAPPL_STORAGE_TOP)" "$(ARCHAPPL_SHORT_TERM_FOLDER)" "$(ARCHAPPL_MEDIUM_TERM_FOLDER)" "$(ARCHAPPL_LONG_TERM_FOLDER)"
 	@$(SUDO) chown -R $(AA_USERID):$(AA_GROUPID) "$(ARCHAPPL_STORAGE_TOP)" "$(ARCHAPPL_SHORT_TERM_FOLDER)" "$(ARCHAPPL_MEDIUM_TERM_FOLDER)" "$(ARCHAPPL_LONG_TERM_FOLDER)"
 	@$(SUDOBASH) 'for path in "$(ARCHAPPL_STORAGE_TOP)" "$(ARCHAPPL_SHORT_TERM_FOLDER)" "$(ARCHAPPL_MEDIUM_TERM_FOLDER)" "$(ARCHAPPL_LONG_TERM_FOLDER)"; do bash "$(TOP)/scripts/check_storage_placement.bash" "$$path" "$(HOME)" || exit $$?; done'
 
+## Show the tree of the archive root to depth LEVEL
 conf.storage.show:
 	@tree -pugL $(LEVEL) $(ARCHAPPL_STORAGE_TOP);
 
+## Delete the archive root with all archived data
 conf.storage.rm:
 	-rm -rf $(ARCHAPPL_STORAGE_TOP)

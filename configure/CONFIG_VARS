@@ -5,12 +5,14 @@
 #CF_FULL_URL:=$(CF_PRTO)://$(CF_URL)
 
 ### One may not need to change the following variables
-### SRC_GITURL used for git clone
+
+# Address of the source repository that make init clones.
 SRC_GITURL:=$(SRC_URL)/$(SRC_NAME)
-### CF_SRC_PATH used for a local directory which is a clone git repository
+# Folder of the source clone under the root of the checkout.
 SRC_PATH:=$(SRC_NAME)-src
 
 #DOCURL:=https://docs.payara.fish/community/docs/$(SRC_VERSION)/README.html
+# Address in the Documentation line of the appliance unit file.
 DOCURL:=$(SRC_GITURL)
 
 # NOTE: CATALINA_OPTS is defined in CONFIG_SRC against AA_JAVA_*; see CONFIG_SRC.

@@ -11,6 +11,7 @@ show_systemd_RULES:=$(addsuffix .show, $(conf_systemd_RULES))
 install_systemd_RULES:=$(addprefix install., $(systemd_RULES_NAMES))
 show_install_systemd_RULES:=$(addsuffix .show, $(install_systemd_RULES))
 
+## Stop the monitor, render and install the four systemd files, and reload systemd
 sd_install: sd_health_stop conf.systemd
 	$(QUIET)$(MAKE) install.systemd
 	$(QUIET)$(SUDO) systemctl daemon-reload
@@ -23,10 +24,13 @@ sd_install: sd_health_stop conf.systemd
 conf.install: $(conf_systemd_RULES) src_version
 .PHONY: conf.override conf.systemd0 install.override install.systemd0
 
+## Render the four systemd files in the checkout
 conf.systemd: $(conf_systemd_RULES)
 
+## Show the rendered systemd files of the checkout
 conf.systemd.show: $(show_systemd_RULES)
 
+## Install the rendered systemd files; it renders nothing
 install.systemd: $(install_systemd_RULES)
 
 # install runs this first, so that a missing or stale rendering stops it before
@@ -39,6 +43,7 @@ install.rendered: $(SYSTEMD_OVERRIDE_FILENAME).in $(SYSTEMD_FILENAME).in $(APPNA
 	$(call require_rendered,$(basename $(word 3,$^)),$(word 3,$^),conf.install)
 	$(call require_rendered,$(basename $(word 4,$^)),$(word 4,$^),conf.install)
 
+## Show the installed systemd files
 install.systemd.show: $(show_install_systemd_RULES)
 
 # The conf.* rules remove the rendered file before they write it, so that a
@@ -147,42 +152,52 @@ sd_health_status:
 	$(QUIET)systemctl status --no-pager $(SYSTEMD_HEALTH_TIMER) $(SYSTEMD_HEALTH_SERVICE) || test $$? -eq 3
 #
 #	
+## Show the systemd status of the appliance service
 sd_status:
 	$(QUIET) systemctl status -l $(SYSTEMD_FILENAME) | cat -b
 
 #
+## Start the appliance service and the health timer
 sd_start:
 	$(QUIET)$(SUDO) systemctl start $(SYSTEMD_FILENAME)
 	$(QUIET)$(SUDO) systemctl start $(SYSTEMD_HEALTH_TIMER)
 #
 # We ignore its error
+## Stop the appliance service; a stop error is ignored
 sd_stop:
 	-$(QUIET)$(SUDO) systemctl stop $(SYSTEMD_FILENAME)
 #
 #
+## Restart the appliance service and start the health timer
 sd_restart:
 	$(QUIET)$(SUDO) systemctl restart $(SYSTEMD_FILENAME)
 	$(QUIET)$(SUDO) systemctl start $(SYSTEMD_HEALTH_TIMER)
 #
 # We ignore its error
+## Remove the health units and the unit file of the appliance service
 sd_clean: sd_health_clean
 	$(if $(wildcard $(SYSTEMD_PATH)/$(SYSTEMD_FILENAME)), $(QUIET)$(SUDO) rm -f $(SYSTEMD_PATH)/$(SYSTEMD_FILENAME))
 #
 #
+## Reload systemd and enable the appliance service and the health timer
 sd_enable:
 	$(QUIET)$(SUDO) systemctl daemon-reload
 	$(QUIET)$(SUDO) systemctl enable $(SYSTEMD_FILENAME) $(SYSTEMD_HEALTH_TIMER)
 #
 #
+## Disable the health timer and the appliance service
 sd_disable: sd_health_disable
 	$(if $(wildcard $(SYSTEMD_PATH)/$(SYSTEMD_FILENAME)), $(SUDO) systemctl disable $(SYSTEMD_FILENAME))
 #
 #
+## Run the startup action of the installed control script, without systemd
 start:
 	$(QUIET) $(AA_INSTALL_LOCATION)/$(ARCHAPPL_MAIN_SCRIPT) startup
 
+## Run the shutdown action of the installed control script, without systemd
 stop:
 	$(QUIET) $(AA_INSTALL_LOCATION)/$(ARCHAPPL_MAIN_SCRIPT) shutdown
 
+## Run the status action of the installed control script
 status:
 	$(QUIET) $(AA_INSTALL_LOCATION)/$(ARCHAPPL_MAIN_SCRIPT) status

@@ -1,12 +1,15 @@
 #
-#
+# Minor and patch version of Tomcat.
 TOMCAT_MINOR_VER:=0.122
+# Full version of Tomcat.
 TOMCAT_VER:=$(TOMCAT_MAJOR_VER).$(TOMCAT_MINOR_VER)
+# File name under which tomcat.get saves the Tomcat archive in the checkout.
 TOMCAT_SRC:=apache-tomcat-$(TOMCAT_VER).tar.gz
-#
+# Download address of the Tomcat archive.
 TOMCAT_URL:="https://repo.maven.apache.org/maven2/org/apache/tomcat/tomcat/$(TOMCAT_VER)/tomcat-$(TOMCAT_VER).tar.gz"
-#
+# HTTP port that tomcat.update writes into the server.xml of the installed Tomcat in place of 8080.
 TOMCAT_DEFAULT_PORT:=8083
+# File name of the Tomcat server configuration.
 TOMCAT_DEFAULT_SERVER_XML:=server.xml
-#
+# Unit name of the separate Tomcat service that the tomcat.sd_ targets manage.
 TOMCAT_SYSTEMD:=tomcat.service

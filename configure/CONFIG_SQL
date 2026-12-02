@@ -1,51 +1,55 @@
-#
+# Folder of the schema files in the source clone.
 SQL_TOP_PATH:=$(SRC_PATH)/src/main/org/epics/archiverappliance/config/persistence
-#
+# Folder of the schema copies that sql.update writes.
 SQL_SITE_PATH:=$(AA_SITE_TEMPLATE_PATH)/sql
-#
+# File name of the database settings file that db.conf renders.
 SQL_CONFIG_FILE:=mariadb.conf
 #
-## We use the hard-coded file name instead of $DB_NAME_mysql.sql
-## AA Original SQL
+# MariaDB schema of the source.
 SQL_AA_ORIG_SQL:=$(SQL_TOP_PATH)/archappl_mysql.sql
-# This file doesn't have any archappl (DB_NAME) within
-# ALS-U Updated SQL with DEFAULT CHARSET=utf8mb4
+# Copy of the MariaDB schema with every CREATE TABLE guarded by IF NOT EXISTS and DEFAULT CHARSET=utf8mb4.
 SQL_AA_UPDATE_SQL:=$(SQL_SITE_PATH)/archappl_mysql_updated.sql
-## SQLite schema and aa-env's copy with every CREATE guarded by IF NOT EXISTS
+# SQLite schema of the source.
 SQL_AA_ORIG_SQLITE:=$(SQL_TOP_PATH)/archappl_sqlite.sql
+# Copy of the SQLite schema with every CREATE guarded by IF NOT EXISTS.
 SQL_AA_UPDATE_SQLITE:=$(SQL_SITE_PATH)/archappl_sqlite_updated.sql
 #
 ## Backends DB_BACKEND accepts; the MariaDB unit dependency applies to mariadb only.
 DB_BACKENDS:=mariadb sqlite
+# Unit of the database server that the appliance service requires; empty for sqlite.
 DB_SYSTEMD_UNIT=$(if $(filter mariadb,$(DB_BACKEND)),mariadb.service,)
 #
+# Command of the SQLite client.
+SQLITE_CMD:=sqlite3
 ## sqlite3 runs as the service account so the database and its WAL files stay
 ## writable by the appliance: runuser for a root-run build, where sudo may be
 ## absent, and sudo otherwise.
-SQLITE_CMD:=sqlite3
 ifeq "$(shell id -u)" "0"
 SQLITE_RUN_AS:=runuser -u $(AA_USERID) --
 else
 SQLITE_RUN_AS:=sudo -u $(AA_USERID)
 endif
 #
-## https://mariadb.com/kb/en/about-mariadb-connector-j/
-# For MySQL : com.mysql.jdbc.Driver
-## We only need to put the JDBC driver into mgmt/WEP_INF/lib
+# https://mariadb.com/kb/en/about-mariadb-connector-j/
+
+# Class of the JDBC driver; only the mgmt WAR carries it in WEB-INF/lib.
 JDBC_DATASOURCE_CLASSNAME=org.mariadb.jdbc.Driver
-## For MySQL : mysql
+# Database type in the JDBC connection URL.
 JDBC_DB_TYPE=mariadb
-## Shouldn't change it, beceause mgmt/WEP_INF/web.xml has the hard-coded RES_TYPE
+# Resource type of the data source; WEB-INF/web.xml of mgmt fixes it, so it is not changed.
 JDBC_RES_TYPE=javax.sql.DataSource
+# Account of the JDBC connection.
 JDBC_DB_USER=$(DB_USER)
+# Password of the JDBC connection.
 JDBC_DB_USER_PASS=$(DB_USER_PASS)
-## localhost is prefered
-## {}/conf/context.xml
+# Host of the JDBC connection over TCP.
 JDBC_DB_HOSTNAME=$(DB_HOST_NAME)
+# Port of the JDBC connection over TCP.
 JDBC_DB_PORTNUM=$(DB_HOST_PORT)
+# Database of the JDBC connection.
 JDBC_DB_NAME=$(DB_NAME)
 ## Connection URL of the MariaDB resource: TCP, or the DB_SOCKET socket, whose
-## clients MariaDB names localhost
+## clients MariaDB names localhost.
 ifeq ($(strip $(DB_SOCKET)),)
 JDBC_DB_URL=jdbc:$(JDBC_DB_TYPE)://$(JDBC_DB_HOSTNAME):$(JDBC_DB_PORTNUM)/$(JDBC_DB_NAME)
 else

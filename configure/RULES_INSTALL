@@ -94,6 +94,7 @@ src_uninstall:
 	$(QUIET)$(SUDO) rm -rf $(AA_INSTALL_LOCATION)/
 
 # Don't need to run src_postrm
+## Stop and disable the appliance, then remove its unit files and the installation directory
 uninstall: sd_stop sd_disable sd_clean
 	$(QUIET)echo "Removing $(AA_INSTALL_LOCATION)..."
 	$(QUIET)$(SUDO) rm -rf $(AA_INSTALL_LOCATION)/
@@ -103,6 +104,7 @@ uninstall: sd_stop sd_disable sd_clean
 .PHONY: src_version src_preinst src_postrm clean
 
 # Tomcat Service is already in the system
+## Create the service group and the service account when they are absent
 src_preinst:
 	$(QUIET)$(SUDO) bash $(AA_SITE_TEMPLATE_PATH)/usergroup.postinst "configure" "$(AA_USERID)" "$(AA_GROUPID)"
 
@@ -118,6 +120,7 @@ src_version: FORCE
 	$(QUIET)echo -n "- SRC GIT  VERSION : "            >> $(AA_SITE_TEMPLATE_PATH)/.versions
 	$(QUIET)cd $(SRC_PATH) && git log  --oneline -1    >> $(AA_SITE_TEMPLATE_PATH)/.versions
 
+## Remove the rendered source commit record .versions from the checkout
 clean:
 	rm -rf $(AA_SITE_TEMPLATE_PATH)/.versions
 

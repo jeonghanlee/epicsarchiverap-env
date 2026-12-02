@@ -1,10 +1,10 @@
 .PHONY: patch.apply patch.revert patch.make
 
-## Apply Patch Files
+## Apply the patch files of patch/ that start with SRC_TAG to the source clone
 patch.apply:
 	$(QUIET) $(call patch_src)
 
-## Revert Patch Files
+## Revert the patch files of patch/ in the source clone
 patch.revert:
 	$(QUIET) $(call revert_patch_src)
 

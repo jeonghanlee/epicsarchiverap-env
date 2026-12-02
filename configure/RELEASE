@@ -1,18 +1,19 @@
 
+# Name of the appliance; it names the installation directory, the source repository and the systemd units.
 APPNAME:=epicsarchiverap-maven
 
 ## Where the Source repository SRC_URL/SRC_NAME
-#
+
+# Address of the account or organization that holds the source repository.
 SRC_URL=https://github.com/jeonghanlee
 #SRC_URL=https://github.com/archiver-appliance
+# Name of the source repository.
 SRC_NAME:=${APPNAME}
 
 
-## Which the source tag / branch / hash id would like to use
 #SRC_TAG:=b069bd8
 #SRC_TAG:=32db8e4810489fca280c360b657ed360f7ada116
 #SRC_TAG:=734f31f
-## Placeholder for the site-specific version control
 ## SRC_TAG names the tag of the source release that the installer fetches and builds.
 ## origin/master follows the branch tip; a bare branch name keeps an outdated local branch.
 #SRC_TAG:=61e1b4c5c819fc2473b27e2046cbab80fecc558c

@@ -12,10 +12,13 @@ show_properties_RULES:=$(addsuffix .show, $(conf_properties_RULES))
 
 RULES_VARS+=conf.archapplproperties conf.archapplproperties.show
 
+## Render appliances.xml, archappl.properties, policies.py, context.xml and archappl.conf
 conf.archapplproperties: $(conf_properties_RULES)
 
+## Show the five rendered configuration files
 conf.archapplproperties.show: $(show_properties_RULES)
 
+## Render appliances.xml and copy it to the classpath folder of the site
 conf.appliances: $(ARCHAPPL_APPLIANCES).in | mkdir.sitesidpath
 	$(QUIET)echo ">>> Generate $(basename $<) from $<"
 	$(QUIET)sed -e "s|@ARCHAPPL_SINGLE_IDENTITY@|$(ARCHAPPL_SINGLE_IDENTITY)|g" \
@@ -33,6 +36,7 @@ conf.appliances: $(ARCHAPPL_APPLIANCES).in | mkdir.sitesidpath
 conf.appliances.show: $(ARCHAPPL_APPLIANCES).in
 	@cat -b $(basename $<)
 
+## Render archappl.properties and copy it to the classpath folder of the site
 conf.properties: $(ARCHAPPL_PROPERTIES).in  | mkdir.sitesidpath
 	$(QUIET)echo ">>> Generate $(basename $<) from $<"
 	$(QUIET)sed -e "s|@ARCHAPPL_MINIMUM_SAMPLING_PERIOD@|$(ARCHAPPL_MINIMUM_SAMPLING_PERIOD)|g" \
@@ -59,6 +63,7 @@ define check_store_hold
 	$(if $(shell printf '%s' '$(2)' | grep -Eq '^[1-9][0-9]*$$' && echo ok),,$(error $(1) must be a positive integer (got '$(2)')))
 endef
 
+## Check the store settings, render policies.py and copy it to the classpath folder of the site
 conf.policies: $(ARCHAPPL_POLICIES).in  | mkdir.sitesidpath
 	$(call check_store_granularity,ARCHAPPL_STS_GRANULARITY,$(ARCHAPPL_STS_GRANULARITY))
 	$(call check_store_granularity,ARCHAPPL_MTS_GRANULARITY,$(ARCHAPPL_MTS_GRANULARITY))
@@ -85,6 +90,7 @@ conf.policies.show: $(ARCHAPPL_POLICIES).in
 	@cat -b $(basename $<)
 
 # Renders $(ARCHAPPL_CONTEXT_XML) from the template of the selected backend.
+## Render context.xml from the template of the selected backend
 conf.context: export RENDER_JDBC_DATASOURCE_CLASSNAME = $(JDBC_DATASOURCE_CLASSNAME)
 conf.context: export RENDER_JDBC_RES_TYPE = $(JDBC_RES_TYPE)
 conf.context: export RENDER_JDBC_DB_USER = $(JDBC_DB_USER)
@@ -101,6 +107,7 @@ conf.context: $(ARCHAPPL_CONTEXT_XML).in $(ARCHAPPL_CONTEXT_SQLITE_XML).in
 conf.context.show: $(ARCHAPPL_CONTEXT_XML).in
 	@cat -b $(basename $<)
 
+## Render archappl.conf
 conf.archappl: export RENDER_JDBC_DB_NAME = $(JDBC_DB_NAME)
 conf.archappl: $(ARCHAPPL_CONF).in
 	$(QUIET) echo ">>> Generate $(basename $<) from $<"

@@ -28,6 +28,7 @@ endif
 
 env: vars
 # Print interesting VARIABLES : also make PRINT.$(EACH_VARIABLE)
+## Print the variables and their values; FILTER=<prefix> selects by name
 vars: _header
 	$(foreach v, $(SRC_VARIABLES), $(info $(v) = $($(v)))) @#noop
 
@@ -59,6 +60,7 @@ FORCE:
 
 .PHONY : exist
 
+## Show the tree of the installation directory to depth LEVEL
 exist:
 ifeq (, $(shell which tree))
 	$(if $(wildcard $(AA_INSTALL_LOCATION)), @ ls -d $(AA_INSTALL_LOCATION) && find $(AA_INSTALL_LOCATION)/ -maxdepth $(LEVEL) | sed -e "s/[^-][^\/]*\// |/g" -e "s/|\([^ ]\)/:---\1/")

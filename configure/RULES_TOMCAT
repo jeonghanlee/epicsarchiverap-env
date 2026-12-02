@@ -21,6 +21,7 @@ tomcat.get:
 	$(QUIET)echo "\n>>> Preparing $(TOMCAT_URL) .... "
 	$(QUIET)wget -c -O "$(TOMCAT_SRC)" $(TOMCAT_URL)
 
+## Remove the service account and TOMCAT_INSTALL_LOCATION
 tomcat.uninstall: tomcat.postrm
 	$(QUIET)echo "Removing $(TOMCAT_INSTALL_LOCATION)..."
 	$(QUIET)$(SUDO) rm -rf $(TOMCAT_INSTALL_LOCATION)/
@@ -41,6 +42,7 @@ tomcat.installaction: tomcat.src_install tomcat.update
 	$(QUIET)$(SUDO) chmod 755 $(TOMCAT_INSTALL_LOCATION)/bin
 	$(QUIET)$(SUDO) chmod 644 $(TOMCAT_INSTALL_LOCATION)/bin/*.jar
 
+## Create the service account, extract Tomcat into TOMCAT_INSTALL_LOCATION and set its default port
 tomcat.install: tomcat.preinst tomcat.src_install tomcat.update
 	$(QUIET)$(SUDO) chown -R $(AA_USERID):$(AA_GROUPID) $(TOMCAT_INSTALL_LOCATION)
 	$(QUIET)$(SUDO) chmod -R 755 $(TOMCAT_INSTALL_LOCATION)/lib
@@ -73,6 +75,7 @@ tomcat.postrm:
 	$(QUIET)$(SUDO) bash $(AA_SITE_TEMPLATE_PATH)/usergroup.postrm "purge" "$(AA_USERID)"
 
 
+## Show the tree of TOMCAT_INSTALL_LOCATION to depth LEVEL
 tomcat.exist:
 ifeq (, $(shell which tree))
 	$(if $(wildcard $(TOMCAT_INSTALL_LOCATION)), @ ls -d $(TOMCAT_INSTALL_LOCATION) && find $(TOMCAT_INSTALL_LOCATION)/ -maxdepth $(LEVEL) | sed -e "s/[^-][^\/]*\// |/g" -e "s/|\([^ ]\)/:---\1/")
@@ -134,30 +137,35 @@ tomcat.sd_disable:
 
 .PHONY: centos8.conf rocky8.conf rocky10.conf centos7.conf debian12.conf debian13.conf ubuntu24.conf ubuntu26.conf
 
+## Replace configure/CONFIG_SITE.local with the include line of the ubuntu26 preset
 ubuntu26.conf:
 	$(QUIET)echo ">>> Generating $(TOP)/configure/CONFIG_SITE.local"
 	$(QUIET)-rm -f $(TOP)/configure/CONFIG_SITE.local
 	$(QUIET)echo "include \$$(TOP)/configure/os/ubuntu26.mk" > $(TOP)/configure/CONFIG_SITE.local
 	$(QUIET)cat -b $(TOP)/configure/CONFIG_SITE.local
 
+## Replace configure/CONFIG_SITE.local with the include line of the rocky10 preset
 rocky10.conf:
 	$(QUIET)echo ">>> Generating $(TOP)/configure/CONFIG_SITE.local"
 	$(QUIET)-rm -f $(TOP)/configure/CONFIG_SITE.local
 	$(QUIET)echo "include \$$(TOP)/configure/os/rocky10.mk" > $(TOP)/configure/CONFIG_SITE.local
 	$(QUIET)cat -b $(TOP)/configure/CONFIG_SITE.local
 
+## Replace configure/CONFIG_SITE.local with the include line of the ubuntu24 preset
 ubuntu24.conf:
 	$(QUIET)echo ">>> Generating $(TOP)/configure/CONFIG_SITE.local"
 	$(QUIET)-rm -f $(TOP)/configure/CONFIG_SITE.local
 	$(QUIET)echo "include \$$(TOP)/configure/os/ubuntu24.mk" > $(TOP)/configure/CONFIG_SITE.local
 	$(QUIET)cat -b $(TOP)/configure/CONFIG_SITE.local
 
+## Replace configure/CONFIG_SITE.local with the include line of the debian13 preset
 debian13.conf:
 	$(QUIET)echo ">>> Generating $(TOP)/configure/CONFIG_SITE.local"
 	$(QUIET)-rm -f $(TOP)/configure/CONFIG_SITE.local
 	$(QUIET)echo "include \$$(TOP)/configure/os/debian13.mk" > $(TOP)/configure/CONFIG_SITE.local
 	$(QUIET)cat -b $(TOP)/configure/CONFIG_SITE.local
 
+## Replace configure/CONFIG_SITE.local with the include line of the debian12 preset
 debian12.conf:
 	$(QUIET)echo ">>> Generating $(TOP)/configure/CONFIG_SITE.local"
 	$(QUIET)-rm -f $(TOP)/configure/CONFIG_SITE.local
@@ -170,6 +178,7 @@ centos7.conf: rocky8.conf
 ## Legacy alias: CentOS 8 is not supported; the target selects the rocky8 preset.
 centos8.conf: rocky8.conf
 
+## Replace configure/CONFIG_SITE.local with the include line of the rocky8 preset
 rocky8.conf:
 	$(QUIET)echo ">>> Generating $(TOP)/configure/CONFIG_SITE.local"
 	$(QUIET)-rm -f $(TOP)/configure/CONFIG_SITE.local
