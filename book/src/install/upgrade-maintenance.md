@@ -198,7 +198,7 @@ Complete this inventory on the installed host before changing it:
    sudo env DB_BACKEND="$db_backend" ./scripts/mariadb_setup.bash dbBackup
    ```
 
-   Despite its filename, this helper dispatches to both backends. SQLite uses `.backup` and validates a self-contained copy; copying only a live SQLite main file is not a backup. MariaDB produces a compressed SQL dump. Both helpers require the appliance and health units to be inactive.
+   Despite its filename, this helper dispatches to both backends. SQLite uses `.backup` and validates a self-contained copy; copying only a live SQLite main file is not a backup. MariaDB produces a compressed SQL dump. Both helpers require the appliance and health units to be inactive. [Backup and restore actions of the configuration database](../operate/database-maintenance.md) lists the files and the rules of a restore.
 
    Record the exact output filename and native status. Copy the completed backup into the private recovery set, verify readability and integrity, and preserve its ownership. The DB backup contains configuration/registration data, not the archived samples in STS/MTS/LTS.
 

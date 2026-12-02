@@ -12,6 +12,8 @@ The appliance keeps every process variable (PV) in up to three stores. Samples g
 
 The folders come from `ARCHAPPL_STORAGE_TOP` (`/arch`) and the variables `ARCHAPPL_SHORT_TERM_FOLDER`, `ARCHAPPL_MEDIUM_TERM_FOLDER` and `ARCHAPPL_LONG_TERM_FOLDER`. The partitions come from `ARCHAPPL_STS_GRANULARITY`, `ARCHAPPL_MTS_GRANULARITY` and `ARCHAPPL_LTS_GRANULARITY`. All of them live in `configure/CONFIG_SITE`.
 
+A partition is one of `PARTITION_5MIN`, `PARTITION_15MIN`, `PARTITION_30MIN`, `PARTITION_HOUR`, `PARTITION_DAY`, `PARTITION_MONTH` and `PARTITION_YEAR`. The target `make conf.policies` stops before it writes `policies.py` when a partition is another word, or when `ARCHAPPL_STS_HOLD` or `ARCHAPPL_MTS_HOLD` is not a positive integer. It does not check that the partitions grow from STS to LTS.
+
 A store is described by a uniform resource locator (URL) of the `pb://` form. The template `site-template/policies.py.in` builds the three URLs and the generated `policies.py` carries them:
 
 | Part of the URL | Meaning (from the storage plugin of the source) |
@@ -40,6 +42,32 @@ The function `determinePolicy` in `policies.py` returns the sampling and the sto
 
 A name that contains `Controlled` sets the control PV `EPICS:ArchiverAppliance:Enable`, so that the PV is archived only while that PV allows it. A request without a policy name, or with `Default`, gets 1 s `MONITOR` and the three unreduced stores.
 
-For a record type, `policies.py` also lists the fields archived with the PV. For `ai` and `calc`, for example, they are `HIHI`, `HIGH`, `LOW`, `LOLO`, `LOPR` and `HOPR`.
+For a record type, `policies.py` also lists the fields archived with the PV. A PV of a record type that the table does not name gets no field list.
 
-The page [Storage policy parameters](../configure/policy-parameters.md) lists every parameter that a store URL accepts. The page [The data journey of a file from STS to LTS](data-journey.md) explains when ETL moves a file and what `hold` and `gather` select.
+| Record type | Fields |
+| :--- | :--- |
+| `ai`, `calc`, `calcout`, `longin`, `dfanout`, `sub` | `HIHI`, `HIGH`, `LOW`, `LOLO`, `LOPR`, `HOPR` |
+| `ao`, `longout` | The six fields above, `DRVH` and `DRVL` |
+| `motor` | The six fields above, `VELO` and `RBV` |
+
+A field of the list `HIHI`, `HIGH`, `LOW`, `LOLO`, `LOPR`, `HOPR`, `DRVH` and `DRVL` is stored inside the data of the PV. Another field, such as `VELO` or `RBV`, becomes an archive request of its own for `<pv_name>.<field>`.
+
+## What the two sampling methods store
+
+Both methods receive the monitor events of the PV. Neither reads the PV at each period.
+
+| Method | Which events it stores | What the sampling period does |
+| :--- | :--- | :--- |
+| `MONITOR` | Every event | It sizes the sample buffer and does not limit the rate |
+| `SCAN` | An event whose time stamp is at least the period times `scanJitterFactor` (0.95 by default) after the last stored one. A timer stores the latest skipped event once that time has passed | It sets the least distance between two stored samples. A stored value is not repeated to fill a later period |
+
+The engine drops an event under either method in these cases:
+
+- Its time stamp is before 1991-01-01, or is not later than the last stored one.
+- Its time stamp is more than 1800 seconds after the engine clock. From the second sample after a start or a reconnect, the same limit holds for a time stamp before the engine clock.
+- The sample buffer is full: the oldest buffered sample is lost.
+- Its data type differs from the buffered samples. The engine then pauses the PV.
+
+The 1800 seconds are the property `org.epics.archiverappliance.engine.epics.server_ioc_drift_seconds`, and the factor is `org.epics.archiverappliance.engine.epics.scanJitterFactor`.
+
+The page [Storage policy parameters](../configure/policy-parameters.md) lists every parameter that a store URL accepts. The page [The data journey of a file from STS to LTS](data-journey.md) explains when ETL moves a file and what `hold` and `gather` select. The page [The path of `policies.py` from the template to a PV](policy-loading.md) explains when a change of the file applies, and [Operators at retrieval and in a store](operators.md) explains `reducedata`.

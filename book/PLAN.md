@@ -10,7 +10,7 @@ The workflow `.github/workflows/book.yml` builds the book with mdBook 0.5.4 and 
 
 - One page has one type: concept, procedure, reference or tutorial. The title form follows the type: a noun phrase for concept and reference, an imperative for procedure and tutorial.
 - A procedure page has an introduction, Prerequisites when there are any, numbered one-action steps and a Verification section.
-- A command is published only after it ran as shown on a host. A page whose commands cannot run on the available host does not show them; it says so in its introduction.
+- A command is published only after it ran as shown on a host. A page whose commands cannot run on the available host does not show them.
 - Reference tables that restate code (variables, make targets, script options, judgement thresholds) are generated from the code by a script under `book/scripts/`, so the page and the code cannot differ.
 - Headings use sentence case and 3 to 11 words. `SUMMARY.md` reaches every page.
 
@@ -25,6 +25,8 @@ Verification classes: **H** the commands run on this host as shown; **S** they r
 | Components of the appliance | concept | `site-template/appliances.xml.in`, `archappl.conf.in`, `mgmt.conf`, `engine.conf`, `etl.conf`, `retrieval.conf`, `configure/CONFIG_TOMCAT` | H: `make -s print-*`, the generated `appliances.xml` |
 | Storage tiers and the movement of data | concept | `site-template/policies.py.in`, `configure/CONFIG_SITE` (`ARCHAPPL_*_GRANULARITY`, `ARCHAPPL_STS_HOLD`, `ARCHAPPL_MTS_HOLD`; `gather=1` is fixed in the template) | H: generated `policies.py` |
 | The data journey of a file from STS to LTS | concept | `etl/common/ETLPassDriver`, `ETLPassTicker`, `PBThreeTierETLPVLookup`, `ETLJob` and `PlainPBStoragePlugin.getETLStreams` of the selected source; `site-template/policies.py.in` | H: runs of the real classes under a simulated clock, listed on the page |
+| The path of `policies.py` from the template to a PV | concept | `DefaultConfigService`, `ArchivePVState`, `DataRetrievalServlet`, `PBThreeTierETLPVLookup` of the selected source; `site-template/archappl.conf.in`, `configure/RULES_INSTALL` | H: read of the code; no command is shown |
+| Operators at retrieval and in a store | concept | `PlainPBStoragePlugin`, `ETLJob`, `DataRetrievalServlet`, `retrieval/postprocessors` of the selected source | H: read of the code; no command is shown |
 | Build and install stages of the repository | concept | `Makefile`, `configure/RULES*`, `make -n install` | H: `make -n` output |
 | Ways a site changes the appliance | concept | `configure/CONFIG_SITE`, `CONFIG_SITE.local`, `site-template/siteid`, `RULES_SRC` | H |
 
@@ -67,6 +69,7 @@ Verification classes: **H** the commands run on this host as shown; **S** they r
 | Journal identifiers of the components | procedure | `configure/CONFIG_SYSTEMD`, `RULES_SYSTEMD` | S |
 | Change a log level at run time | procedure | `scripts/archappl.bash loglevel` | S |
 | Storage use reporting | procedure | `scripts/archappl.bash storage`, `check_storage_placement.bash` | S |
+| Backup and restore actions of the configuration database | reference | `scripts/mariadb_setup.bash`, `database_common.bash`, `sqlite_database.bash` | S: no command is shown |
 
 ### Part 6: Use the management interface
 
@@ -108,13 +111,13 @@ The book has no tutorial. A tutorial would repeat "Install an appliance with SQL
 
 ## Status
 
-All 32 pages of this plan are written from the code and from commands run on the author's host. The classes of the plan hold as follows.
+All 35 pages of this plan are written from the code and from commands run on the author's host. The classes of the plan hold as follows.
 
 | Class | Pages | What ran |
 | :--- | :--- | :--- |
 | H | Part 1, Part 3, Part 4, the appendices | The commands ran as shown on the author's host |
-| S | Operate pages, Browse PVs page procedure | Not run against an appliance: the host serves a live archive. The pages state this and quote the script source |
-| P | Part 2 install pages | `--plan` and read-only commands ran; the pages state that the install step was not run |
+| S | Operate pages, Browse PVs page procedure | Not run against an appliance: the author's host serves a live archive. The output strings come from the script source |
+| P | Part 2 install pages | `--plan` and read-only commands ran; the install step was not run on the author's host |
 
 The generated pages are regenerated with `bash book/scripts/generate-all.bash` and checked with `bash book/scripts/check-generated.bash`.
 

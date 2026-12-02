@@ -45,6 +45,7 @@ The terms below are the names that the repository and the source use. Each defin
 | move | Append the samples of a source file to a file of the destination, then delete the source file |
 | MTS | The medium term store, between the short and the long term store |
 | offset | 5 minutes times (transition number + 1), added to the multiples of the cadence to give the pass start times |
+| operator | A named computation that turns the samples of a PV into fewer values, such as `mean_3600`; a retrieval request, `reducedata` or `pp` names it |
 | over | A partition is over when its time span has ended |
 | overrun | A pass that ends after the next scheduled time of its transition; the scheduled times inside the pass are skipped |
 | part | A source file that is appended to a destination file is one part of that file |
@@ -71,6 +72,7 @@ The terms below are the names that the repository and the source use. Each defin
 | STS | The short term store, which receives the samples that `engine` writes |
 | TCP | Transmission Control Protocol; one of the two ways the MariaDB installers reach the database, over the loopback address |
 | transition | The move from one store to the next: STS to MTS, and MTS to LTS |
+| type information | The record of an archived PV in the table `PVTypeInfo` of the configuration database; it holds the stores and the sampling that the policy gave the PV |
 | URL | Uniform resource locator; the `pb://` form of a store is such a locator |
 | VM | Virtual machine |
 | WAR | The web application archive that the source build produces for each component |

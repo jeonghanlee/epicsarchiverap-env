@@ -33,4 +33,4 @@ The management pages take their color, font and spacing from the custom properti
 
 ## Build for another site
 
-A build for another site uses another folder with the same layout. Set `ARCHAPPL_SITEID` and `ARCHAPPL_SITEID_TEMPATE_PATH` (spelled as the configuration spells it) in `../CONFIG_SITE.local`, as in [Override a setting for one host](override-setting.md).
+A build for another site uses another folder with the same layout. Set `ARCHAPPL_SITEID` and `ARCHAPPL_SITEID_TEMPATE_PATH` (spelled as the configuration spells it) in `../CONFIG_SITE.local`, as in [Override a setting for one host](override-setting.md). The three installers pass `ARCHAPPL_SITEID=als` to every Make step, and a value on the command line wins over a local file. A build for another site therefore uses the Make targets and not an installer.

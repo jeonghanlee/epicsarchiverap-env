@@ -45,6 +45,33 @@ Each instance writes to the journal through its own `systemd-cat` with the ident
 
 When an instance or its `systemd-cat` helper ends, the service stops the other instances in the stop order and ends with a failure status. The journal shows the first sign as `archappl-<component>: process <pid> is gone`. The unit has `Restart=no`, so the appliance stays down until you run `make sd_restart`.
 
+## Settings of the service unit
+
+`make sd_install` renders the unit from `site-template/systemd/epicsarchiverap-maven.service.in`.
+
+| Setting | Value | Effect |
+| :--- | :--- | :--- |
+| `After`, `Requires` | `mariadb.service` with the MariaDB backend, and each unit of `SYSTEMD_SERVICES` | The appliance starts after these units, and systemd stops it when one of them is stopped. With SQLite the unit names no database service |
+| `Type` | `simple` | The launcher `archappl.bash service` is the main process. systemd 239 has no `Type=exec` |
+| `KillMode` | `mixed` | A stop sends `SIGTERM` to the launcher alone, which stops the instances in the stop order. Processes that remain after `TimeoutStopSec` receive `SIGKILL` |
+| `TimeoutStopSec` | `SYSTEMD_TIMEOUT_STOP_SECONDS` | 300 seconds by default. A stop that reaches the limit ends the consolidation of ETL early |
+| `Restart` | `no` | systemd does not start a failed appliance again |
+| `Alias` | `archappl.service` | An enabled unit also answers to this name |
+
+The unit has no `ExecStop` line: the launcher handles the stop signal itself.
+
+## Actions on the health monitor
+
+The health monitor is the pair `epicsarchiverap-maven-health.timer` and `epicsarchiverap-maven-health.service`. An enabled timer starts at boot and with the appliance service. The targets below act on the monitor alone; none of them stops or disables the appliance service.
+
+| Target | What it does |
+| :--- | :--- |
+| `make sd_health_stop` | Stops the timer and a running check. A unit that is not installed is skipped |
+| `make sd_health_disable` | Runs `sd_health_stop`, then removes the enable links of the timer |
+| `make sd_health_clean` | Runs `sd_health_disable`, then removes the two unit files and reloads systemd |
+
+A stop that fails ends the target before anything is removed. `make sd_install`, `make sd_enable` and `make sd_start`, in this order, install, enable and start the monitor again.
+
 ## Actions of the control script without systemd
 
 The actions `startup`, `shutdown` and `restart` of `archappl.bash` start and stop the instances without systemd. The targets `make start` and `make stop` call `startup` and `shutdown` of the installed script. Do not use these actions while the systemd unit manages the appliance.

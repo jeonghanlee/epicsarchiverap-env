@@ -7,6 +7,8 @@
 - [Components of the appliance](understand/components.md)
 - [Storage tiers and the movement of data](understand/storage-tiers.md)
 - [The data journey of a file from STS to LTS](understand/data-journey.md)
+- [The path of `policies.py` from the template to a PV](understand/policy-loading.md)
+- [Operators at retrieval and in a store](understand/operators.md)
 - [Build and install stages of the repository](understand/build-and-install.md)
 - [Ways a site changes the appliance](understand/site-changes.md)
 
@@ -41,6 +43,7 @@
 - [Journal identifiers of the components](operate/logs.md)
 - [Change a log level at run time](operate/loglevel.md)
 - [Storage use reporting](operate/storage.md)
+- [Backup and restore actions of the configuration database](operate/database-maintenance.md)
 
 # Use the management interface
 

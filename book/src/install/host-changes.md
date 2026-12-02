@@ -14,6 +14,16 @@ Paths and names on this page are the defaults. `make -s print-<variable>` prints
 - The SQLite installer leaves out the packages `mariadb`, `mariadb-*` and `libmariadb-*`. The MariaDB installers install them.
 - The list includes `chrony`. On Debian 13, `chrony` provides and conflicts with `time-daemon`, so installing it can replace another time daemon.
 
+The installer selects the preset of the operating system with `make <os>.conf`. The values that differ are:
+
+| Operating system | Preset | `JAVA_HOME` | Default MariaDB socket |
+| :--- | :--- | :--- | :--- |
+| Debian 13 | `debian13` | `/usr/lib/jvm/java-21-openjdk-amd64` | `/run/mysqld/mysqld.sock` |
+| Ubuntu 24.04, Ubuntu 26.04 | `ubuntu24`, `ubuntu26` | `/usr/lib/jvm/java-21-openjdk-amd64` | `/run/mysqld/mysqld.sock` |
+| Rocky Linux 8, Rocky Linux 10.2 | `rocky8`, `rocky10` | `/usr/lib/jvm/java-21-openjdk` | `/var/lib/mysql/mysql.sock` |
+
+A Rocky preset changes `JAVA_HOME` only while it holds the default of `configure/CONFIG_SITE`; a site value stays. The socket installer uses the socket of the table when neither `--socket` nor `DB_SOCKET` names one.
+
 ## The service account
 
 - The installer creates the group and the system user that `AA_GROUPID` and `AA_USERID` name (`tomcat` by default) when they are missing.
@@ -50,6 +60,8 @@ Tomcat lives in `TOMCAT_INSTALL_LOCATION` (`/opt/tomcat9`).
 - It gives the folder to the service account with `chown -R` and sets the modes of `lib` and `bin`.
 - For a replacement, it stops the appliance after the download and the checksum check. It then moves the existing folder to `/opt/tomcat9.backup.<random>/tomcat`. The backup stays on the host.
 - With `--tomcat existing`, the installer uses the existing Tomcat as it is. When the Tomcat folder is missing, it stops with `Existing Tomcat is missing`.
+- Before it uses an existing Tomcat, it checks as the service account that `bin/catalina.sh` can be executed and read, that `bin/setclasspath.sh` can be read, and that `lib/catalina.jar` can be inspected. A failed check stops the installer with a message that names the file.
+- A replacement needs `TOMCAT_HOME` equal to `TOMCAT_INSTALL_LOCATION`, as a real folder without symbolic links in its path. The installer refuses a Tomcat folder that contains, or lies inside, the checkout, the source clone, the installation directory, the archive root, a store or the SQLite file.
 
 ## The systemd unit files
 
