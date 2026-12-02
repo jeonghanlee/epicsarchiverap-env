@@ -33,8 +33,9 @@ The configuration files under `configure/` set the values that decide which sour
 | Configure the appliance | Which variables exist, where to override them, what the site folder holds and which files an installation creates |
 | Operate the appliance | The start and stop actions, how to check its health, the journal identifiers of its logs, how to change a log level, and how storage use is reported |
 | Use the management interface | What the pages show, what the System pages judge and how to find and pause a PV |
-| Test the environment | How to run the local suite and what the virtual machine tests do |
 | Appendices | The make targets, the options of the scripts and the glossary |
+
+The book covers the installation and the operation of an appliance. The tests of the repository itself are described in [`tests/README.md`](https://github.com/jeonghanlee/epicsarchiverap-env/blob/maven/tests/README.md).
 
 ## How to read this book
 
@@ -44,4 +45,4 @@ The reference pages that restate the configuration, the make targets, the script
 
 ## Why the book has no tutorial
 
-A tutorial would repeat the procedure "Install an appliance with SQLite" and then "Archive a test PV and check the stored samples" step for step. The installation changes the host and needs root privilege and systemd, so a tutorial would have to repeat that work on every host. The two procedures are the path from an empty host to a verified appliance.
+A tutorial would repeat the procedure "Install an appliance with SQLite or MariaDB" and then "Archive a test PV and check the stored samples" step for step. The installation changes the host and needs root privilege and systemd, so a tutorial would have to repeat that work on every host. The two procedures are the path from an empty host to a verified appliance.

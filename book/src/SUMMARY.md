@@ -13,9 +13,7 @@
 # Install and verify an appliance
 
 - [Prepare the host for the appliance](install/prepare-host.md)
-- [Install an appliance with SQLite](install/sqlite.md)
-- [Install an appliance with MariaDB over a Unix socket](install/mariadb-uds.md)
-- [Install an appliance with MariaDB over TCP](install/mariadb-tcp.md)
+- [Install an appliance with SQLite or MariaDB](install/appliance.md)
 - [Archive a test PV and check the stored samples](install/verify-pv.md)
 - [Reinstall or upgrade an appliance](install/reinstall.md)
 - [Upgrade an appliance during a maintenance window](install/upgrade-maintenance.md)
@@ -49,12 +47,6 @@
 - [The pages of the management interface](interface/pages.md)
 - [Judgements of the System pages](interface/judgements.md)
 - [Find and pause a PV on the Browse PVs page](interface/browse-page.md)
-
-# Test the environment
-
-- [Run the local test suite](test/run-local.md)
-- [Test groups of the local suite](test/phases.md)
-- [VM verification operations](test/vm.md)
 
 # Appendices
 

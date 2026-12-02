@@ -96,23 +96,6 @@ Failure or interruption stops this IOC and attempts to pause its PV.
 Evidence, PV registration and stored samples are always retained; nothing is deleted.
 ```
 
-## The test runner
-
-This script runs the local test phases and the virtual machine operations.
-
-```bash
-bash tests/run-all-tests.bash --help
-```
-
-The command prints:
-
-```text
-Usage: run-all-tests.bash [--local|--phase=1|--phase=2]
-Guest installation: --case --config FILE --work NEW_DIRECTORY
-Run --case --help for prerequisites, checks and native exit statuses.
-VM creation and lifecycle belong to cloud-provision.
-```
-
 ## The appliance control script
 
 This script is installed into the installation directory. In a checkout, where `archappl.conf` is not present yet, it also prints an error about the missing file before the usage; the usage below is its output.

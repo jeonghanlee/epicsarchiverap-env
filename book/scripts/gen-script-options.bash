@@ -44,10 +44,6 @@ HEADER
         "This script starts a loopback soft IOC, registers one unique PV and checks the stored samples." \
         "bash scripts/verify-local-pv.bash --help" \
         bash scripts/verify-local-pv.bash --help
-    section "The test runner" \
-        "This script runs the local test phases and the virtual machine operations." \
-        "bash tests/run-all-tests.bash --help" \
-        bash tests/run-all-tests.bash --help
     section "The appliance control script" \
         "This script is installed into the installation directory. In a checkout, where \`archappl.conf\` is not present yet, it also prints an error about the missing file before the usage; the usage below is its output." \
         "bash scripts/archappl.bash help" \

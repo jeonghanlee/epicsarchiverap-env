@@ -15,21 +15,21 @@ git clone --branch 2.0.1 https://github.com/jeonghanlee/epicsarchiverap-env.git
 cd epicsarchiverap-env
 ```
 
-Then follow the page [Install an appliance with SQLite](https://jeonghanlee.github.io/epicsarchiverap-env/install/sqlite.html), or start with the plan, which lists every step without running it:
+Then follow the page [Install an appliance with SQLite or MariaDB](https://jeonghanlee.github.io/epicsarchiverap-env/install/appliance.html), or start with the plan, which lists every step without running it:
 
 ```bash
 bash scripts/install-local-sqlite.bash --plan
 ```
 
-Run an installer as the ordinary checkout owner with `sudo` rights; it uses `sudo` for the privileged steps and installs the packages it needs, JDK 21 among them. Each installer supports `--plan`.
+Run an installer as the ordinary checkout owner with `sudo` rights; it uses `sudo` for the privileged steps and installs the packages it needs, JDK 21 among them. Each installer supports `--plan`, and the same page describes the three.
 
-| Configuration database | Installer script | Page |
-| :--- | :--- | :--- |
-| SQLite | `scripts/install-local-sqlite.bash` | [Install an appliance with SQLite](https://jeonghanlee.github.io/epicsarchiverap-env/install/sqlite.html) |
-| MariaDB over a Unix socket | `scripts/install-local-mariadb-uds.bash` | [Install an appliance with MariaDB over a Unix socket](https://jeonghanlee.github.io/epicsarchiverap-env/install/mariadb-uds.html) |
-| MariaDB over TCP | `scripts/install-local-mariadb-tcp.bash` | [Install an appliance with MariaDB over TCP](https://jeonghanlee.github.io/epicsarchiverap-env/install/mariadb-tcp.html) |
+| Configuration database | Installer script |
+| :--- | :--- |
+| SQLite | `scripts/install-local-sqlite.bash` |
+| MariaDB over a Unix socket | `scripts/install-local-mariadb-uds.bash` |
+| MariaDB over TCP | `scripts/install-local-mariadb-tcp.bash` |
 
-A MariaDB installer reads the passwords of the database accounts, `DB_ADMIN_PASS` and `DB_USER_PASS`, from `../CONFIG_SITE.local`. The defaults are fixed values for a first trial, so set both before the first run, as the page of the installer describes.
+A MariaDB installer reads the passwords of the database accounts, `DB_ADMIN_PASS` and `DB_USER_PASS`, from `../CONFIG_SITE.local`. The defaults are fixed values for a first trial, so set both before the first run, as the page describes.
 
 After the installation, the management interface is at `http://localhost:17665/mgmt/ui/index.html`. The installer checks the four JVMs, the storage use, the component startup states and the appliance information. An optional test archives a PV and reads the stored samples back; it needs EPICS Base with `softIoc` and `caget`.
 

@@ -18,7 +18,7 @@ The terms below are the names that the repository and the source use. Each defin
 | completed | An STS file whose partition is over, or an MTS file that is full |
 | component | One of the four web applications of the appliance: `mgmt`, `engine`, `etl`, `retrieval` |
 | consolidate | Move the data of a store into the next store when the application stops (`consolidateOnShutdown`) or on request |
-| CSV | Comma-separated values; the retrieval format whose sample rows the VM test compares |
+| CSV | Comma-separated values; the retrieval format in which the PV verification script saves the stored samples |
 | driver | The unit of the ETL scheduler for one pair of transition and cadence; its passes run the jobs of all PVs of that pair |
 | drop-in | A systemd file in a `<unit>.service.d/` folder that adds settings to a unit; the installer writes `override.conf` for `tomcat9.service` |
 | eligible | A candidate that the pass moves: its first sample is at or before the gather boundary and the oldest candidate that holds a sample has passed the hold boundary |
@@ -38,7 +38,7 @@ The terms below are the names that the repository and the source use. Each defin
 | instance | One of the four Tomcat instances of the appliance, the same as a component: `mgmt`, `engine`, `etl` or `retrieval`; each has its own folder under `AA_INSTALL_LOCATION` |
 | IOC | Input/output controller: a process that serves process variables to the control system; a soft IOC does so without hardware |
 | JDK | Java Development Kit; the repository requires version 21, named by `JAVA_HOME` |
-| JSON | JavaScript Object Notation; the format of the VM case inputs and result records |
+| JSON | JavaScript Object Notation; the format of the answers of the management interface |
 | JVM | Java virtual machine; each of the four instances runs in its own |
 | LTS | The long term store, the last store of the chain |
 | mgmt | The component that accepts management requests, runs the archive request workflow and serves the management pages |
@@ -72,6 +72,5 @@ The terms below are the names that the repository and the source use. Each defin
 | TCP | Transmission Control Protocol; one of the two ways the MariaDB installers reach the database, over the loopback address |
 | transition | The move from one store to the next: STS to MTS, and MTS to LTS |
 | URL | Uniform resource locator; the `pb://` form of a store is such a locator |
-| VM | Virtual machine; the fresh guest on which the VM verification operations run |
-| VM test runner | The script `tests/vm/install.pl`; it runs one guest-side installation and data-verification case through the shipped installer, PV verifier, and evidence comparisons |
+| VM | Virtual machine |
 | WAR | The web application archive that the source build produces for each component |
