@@ -17,17 +17,17 @@ Each target runs from the repository checkout that installed the appliance. The 
 
 ## Output of the status target
 
-The target pipes `systemctl status -l` through `cat -b`, which numbers every non-blank line. The following lines are an excerpt of the `systemctl status` output on a running appliance, shown without those numbers. The Java command lines of the four instances and the resource lines are left out:
+The target pipes `systemctl status -l` through `cat -b`, which numbers every non-blank line. The following lines are an excerpt of the `systemctl status` output on a running appliance, shown without those numbers. The `Invocation` and `Docs` lines, the resource lines `Tasks`, `Memory` and `CPU`, and the Java command lines of the four instances are left out:
 
 ```text
 ● epicsarchiverap-maven.service - EPICS Archiver Appliance for als
      Loaded: loaded (/opt/epicsarchiverap-maven/archappl.bash; enabled; preset: enabled)
-     Active: active (running) since Sat 2026-09-12 21:34:29 PDT; 2 days ago
-   Main PID: 34519 (bash)
+     Active: active (running) since Wed 2026-12-02 08:41:01 PST; 3min 13s ago
+   Main PID: 6365 (bash)
      CGroup: /system.slice/epicsarchiverap-maven.service
-             ├─34519 /bin/bash /opt/epicsarchiverap-maven/archappl.bash service
-             ├─37602 /bin/cat
-             ├─86316 /usr/lib/jvm/java-21-openjdk-amd64/bin/java ...
+             ├─6365 /bin/bash /opt/epicsarchiverap-maven/archappl.bash service
+             ├─6389 /bin/cat
+             ├─6390 /usr/lib/jvm/java-21-openjdk-amd64/bin/java ...
 ```
 
 The service runs `archappl.bash service` as its main process. Each of the four instances is one `java` process in the same control group, started with its own `/bin/cat` helper process.

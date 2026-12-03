@@ -24,14 +24,14 @@ The control script verifies that the four Java virtual machine (JVM) processes b
    engine pid=<pid> PRESENT verified-process-presence
    etl pid=<pid> PRESENT verified-process-presence
    retrieval pid=<pid> PRESENT verified-process-presence
-   storage path=<storage_top> mount=/ use=33% threshold=85% PRESENT
-   storage path=<storage_top>/sts/ArchiverStore mount=/ use=33% threshold=85% PRESENT
-   storage path=<storage_top>/mts/ArchiverStore mount=/ use=33% threshold=85% PRESENT
-   storage path=<storage_top>/lts/ArchiverStore mount=/ use=33% threshold=85% PRESENT
+   storage path=<storage_top> mount=/ use=16% threshold=85% PRESENT
+   storage path=<storage_top>/sts/ArchiverStore mount=/ use=16% threshold=85% PRESENT
+   storage path=<storage_top>/mts/ArchiverStore mount=/ use=16% threshold=85% PRESENT
+   storage path=<storage_top>/lts/ArchiverStore mount=/ use=16% threshold=85% PRESENT
    health PRESENT all-four-processes-verified; application-readiness-not-checked
    ```
 
-   A checkout has no `archappl.conf` next to the script, so the check cannot inspect anything there. In a checkout, the action prints `ERROR unreadable-or-invalid-configuration` for each component and for the storage path, then `health ERROR inspection-incomplete`, and exits with `2`.
+   A checkout has no `archappl.conf` next to the script, so the check cannot inspect anything there. In a checkout, the action first prints `ERROR: unreadable or invalid shell configuration: <checkout>/scripts/archappl.conf`, with `<checkout>` for the path of the checkout. It then prints `ERROR unreadable-or-invalid-configuration` for each component and for the storage path, then `health ERROR inspection-incomplete`, and exits with `2`.
 
 2. Read the verdict line. The page [Health check results](health-results.md) lists every line and its reason.
 

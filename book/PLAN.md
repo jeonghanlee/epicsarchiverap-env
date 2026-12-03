@@ -111,13 +111,13 @@ The book has no tutorial. A tutorial would repeat "Install an appliance with SQL
 
 ## Status
 
-All 35 pages of this plan are written from the code and from commands run on the author's host. The classes of the plan hold as follows.
+All 35 pages of this plan are written from the code and from commands that ran on the author's host or on a disposable guest. The classes of the plan hold as follows.
 
 | Class | Pages | What ran |
 | :--- | :--- | :--- |
 | H | Part 1, Part 3, Part 4, the appendices | The commands ran as shown on the author's host |
-| S | Operate pages, Browse PVs page procedure | Not run against an appliance: the author's host serves a live archive. The output strings come from the script source |
-| P | Part 2 install pages | `--plan` and read-only commands ran; the install step was not run on the author's host |
+| S | Operate pages, Browse PVs page procedure | The commands ran on a disposable Debian 13 guest with an appliance of the SQLite installer. The steps of the Browse PVs page that need a browser did not run. Its `getPVStatus` call ran for an archived PV and for a PV that is not archived; the `Paused` answer after the browser steps was not observed |
+| P | Part 2 install pages | `--plan` and read-only commands ran on the author's host. The install steps ran on disposable guests. On Debian 13, one guest for each installer (SQLite, MariaDB over a socket, MariaDB over TCP): the package script, a first installation, a run without a difference and the maintenance upgrade procedure to a newer source commit. On each of the two MariaDB guests the first run of the installer stopped with exit status 2 on a network failure, in the source clone and in the Maven download, and left no `configure/CONFIG_INSTALL.local`; the next run completed the installation. On Rocky Linux 8, one guest: the package script and, with the MariaDB socket installer, a first installation and a run without a difference. On the Debian 13 socket guest also one run with `--tomcat replace` and the soft IOC test. In the upgrade run of the SQLite guest the optional soft IOC test failed once while the installer reported `Installation completed.`; four later runs of the test on that guest passed, and the cause was not found. Not run: Rocky Linux 10.2 and Ubuntu, the recovery section of the upgrade page, a schema or storage change, and the PV checks of the upgrade procedure on the MariaDB guests |
 
 The generated pages are regenerated with `bash book/scripts/generate-all.bash` and checked with `bash book/scripts/check-generated.bash`.
 
@@ -128,9 +128,8 @@ Found while writing, outside the book:
 - `scripts/archappl.bash` listed `h` as "this screen" in its usage while the `h` case did nothing; the argument is removed from the usage and is now an unknown argument, and `help` prints the usage.
 - The help text of the Makefile took the second line of a two-line comment as the description of `copy.ui`; the comment was rewritten so the description is one line.
 - The `<os>.conf` targets delete `configure/CONFIG_SITE.local` and rewrite it, and the installers run them first; site values belong in `../CONFIG_SITE.local`.
+- After an installation with the SQLite installer, a `make` call without `DB_BACKEND` used the repository default `mariadb`, so `make sd_install` wrote a unit that requires `mariadb.service` and `make sd_start` failed. The installers keep their selection in `configure/CONFIG_INSTALL.local`, which such a call reads.
 
 ## Open items
 
-- Run the S class pages against a disposable appliance and add the captured output.
-- Run the install steps of the P class pages on a disposable VM.
 - GitHub Actions deployment, last. The workflow runs `make init` first: the generated judgements page and its check read the source clone.

@@ -20,20 +20,20 @@ The action reads the `archappl.conf` next to the script, so it runs from the ins
 bash <install_location>/archappl.bash storage
 ```
 
-The following lines are an excerpt of its output, with `ARCHAPPL_STORAGE_TOP` shown as `<storage_top>` and the folders below the store roots left out:
+The output starts with an empty line. The following lines are an excerpt of the rest, with `ARCHAPPL_STORAGE_TOP` shown as `<storage_top>` and the folders below the store roots left out:
 
 ```text
->>>> Storage Status at 2610120125
+>>>> Storage Status at 2612020844
 
-2.1M	2026-10-11 17:10	<storage_top>/lts/ArchiverStore
-2.1M	2026-10-11 17:10	<storage_top>/lts
-2.3M	2026-10-11 17:10	<storage_top>/mts/ArchiverStore
-2.3M	2026-10-11 17:10	<storage_top>/mts
-40K	2026-10-10 10:38	<storage_top>/config
-28K	2026-10-11 01:05	<storage_top>/sts/ArchiverStore
-32K	2026-10-11 01:05	<storage_top>/sts
-4.4M	2026-10-11 17:10	<storage_top>
-4.4M	2026-10-11 17:10	total
+4.0K	2026-12-02 08:40	<storage_top>/lts/ArchiverStore
+8.0K	2026-12-02 08:40	<storage_top>/lts
+116K	2026-12-02 08:43	<storage_top>/config
+4.0K	2026-12-02 08:40	<storage_top>/mts/ArchiverStore
+8.0K	2026-12-02 08:40	<storage_top>/mts
+16K	2026-12-02 08:44	<storage_top>/sts/ArchiverStore
+20K	2026-12-02 08:44	<storage_top>/sts
+156K	2026-12-02 08:44	<storage_top>
+156K	2026-12-02 08:44	total
 ```
 
 The header carries the time in the form `yymmddHHMM`. Each line has the size, the latest modification time in the folder, and the path. `du` prints a folder after its contents, so the last two lines are the storage top and the total.
