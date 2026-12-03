@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: jeonghanlee/epicsarchiverap-env; no GitHub milestone 2.0.2 and no open issue (observed 2026-12-03 via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1 to M4 are accepted and their implementation is authorized (2026-12-03). M2 is In progress: its changelog entries and both checks are recorded, and its commit and landing evidence are open. No row is Ready. Every commit, push, tag and release object keeps its own authority. M1 is Blocked until the tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1). The state before the reset of 2026-12-03 is the commit named under History.
+Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1 to M4 are accepted and their implementation is authorized (2026-12-03). M2 is Complete. No row is Ready. Every commit, push, tag and release object keeps its own authority. M1 is Blocked until the tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1). The state before the reset of 2026-12-03 is the commit named under History.
 
 ## Milestone
 
-Assigned work: 4 M rows and 1 G row. Complete 0, In progress 1, Not started 2, Blocked 1, Open gate 1. No row is Ready.
+Assigned work: 4 M rows and 1 G row. Complete 1, In progress 0, Not started 2, Blocked 1, Open gate 1. No row is Ready.
 
 ### Work
 
@@ -19,7 +19,7 @@ Assigned work: 4 M rows and 1 G row. Complete 0, In progress 1, Not started 2, B
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Source | G1 | Source tag 2026-11 exists | External gate | Open | No | | The tag `2026-11` is published in jeonghanlee/epicsarchiverap-maven; [detail](#g1---source-tag-2026-11-exists) |
 | Source | M1 | Select the source tag 2026-11 | Milestone | Blocked | No | G1, D4 | `SRC_TAG` is `2026-11`, the generated pages match the source at that tag, and the local suite passes; [detail](#m1---select-the-source-tag-2026-11) |
-| Documents | M2 | Complete the changelog since 2.0.1 | Milestone | In progress | No | | `[Unreleased]` of `CHANGELOG.md` holds every change since `2.0.1` that a user of the repository sees; [detail](#m2---complete-the-changelog-since-201) |
+| Documents | M2 | Complete the changelog since 2.0.1 | Milestone | Complete | No | | `[Unreleased]` of `CHANGELOG.md` holds every change since `2.0.1` that a user of the repository sees; [detail](#m2---complete-the-changelog-since-201) |
 | Documents | M3 | Update the statements that name the default source tag | Milestone | Not started | No | M1 | No hand-written statement names `2026-10` as the default of `SRC_TAG`; [detail](#m3---update-the-statements-that-name-the-default-source-tag) |
 | Release | M4 | Release 2.0.2 | Milestone | Not started | No | M1, M2, M3, D3 | The annotated tag `2.0.2` and the GitHub release exist and every Release Verification row is Pass; [detail](#m4---release-202) |
 
@@ -143,7 +143,7 @@ Last Compared: never
 Origin: 2.0.2 / M2
 Identity History: none
 GitHub Issue: none
-Status: In progress
+Status: Complete
 
 ##### Summary
 
@@ -191,7 +191,9 @@ Superseded Plan Artifacts: none
 | T2 | 2026-12-03T16:11Z | The author's host, `maven` at `d4c22f6` with the changelog entries uncommitted | Pass | Each statement of the 23 entries was read against the tree: 32 searches and dry runs of the named rules, options, messages, files and values (among them `make -n db.create DB_BACKEND=sqlite`, the `--help` of the three installers and the non-comment difference of `configure/` and `site-template/` against `2.0.1`). The two entries of the database targets under SQLite were read against `git show 2.0.1:configure/RULES_SQL` and the dry runs `make -n db.secure DB_BACKEND=sqlite` (exit status 2) and `make -n db.conf DB_BACKEND=sqlite` (exit status 0); the entry of the Perl tests against the phase table of `tests/README.md`. The exit status 1 of the refusal of `configure/CONFIG_SITE.local` was read from `tests/README.md` and the book page; the test was not run for this check |
 ##### Closure Evidence
 
-- none
+- Commit `cdf848d05e467880ecedcafbadcd28ae2f1f8590` carries the entries and the records of T1 and T2. Observed 2026-12-03T17:42Z after `git fetch`: `origin/maven` is at that commit, and `git diff` of `CHANGELOG.md` and `docs/milestone-2.0.2.md` between the commit and `origin/maven` is empty.
+- Review acceptance: 2026-12-03, a second-person review of the entries and of this closure record left no open finding. No external condition remains.
+- No linked issue.
 
 ##### GitHub Projection
 
