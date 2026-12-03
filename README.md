@@ -4,7 +4,7 @@ This repository provides the configuration environment for the [EPICS Archiver A
 
 The source repository builds with Maven and stays close to the community version of the Archiver Appliance. See that repository for the build system and its differences.
 
-**Release**: [2.0.1](https://github.com/jeonghanlee/epicsarchiverap-env/releases/tag/2.0.1); the changes are in [CHANGELOG.md](CHANGELOG.md). Current work is tracked in the [work register](docs/milestone-cc2113c.md); the implementation status and observed verification results before its reset on 2026-12-01 are in the [earlier register](https://github.com/jeonghanlee/epicsarchiverap-env/blob/cc2113cb6c35571161de37cda48d972b70299a31/docs/milestone-9576820.md).
+**Release**: [2.0.1](https://github.com/jeonghanlee/epicsarchiverap-env/releases/tag/2.0.1); the changes are in [CHANGELOG.md](CHANGELOG.md). Current work is tracked in the [work register](docs/milestone-2.0.2.md); the implementation status and observed verification results before its reset on 2026-12-01 are in the [earlier register](https://github.com/jeonghanlee/epicsarchiverap-env/blob/cc2113cb6c35571161de37cda48d972b70299a31/docs/milestone-9576820.md).
 
 ## Install and look at an appliance on this host
 
