@@ -36,6 +36,7 @@ A Rocky preset changes `JAVA_HOME` only while it holds the default of `configure
 
 - Before any change, the installer checks `configure/CONFIG_SITE.local` and stops unless it is absent or holds only the generated include. The step `make <os>.conf` then deletes and rewrites that file.
 - The installer renders the generated files and creates the lock file `work/.local-install.lock`.
+- The installer writes `configure/CONFIG_INSTALL.local`, which Git ignores, after it has applied the schema, storage and file changes of the run, or when it finds the installation up to date. The file holds the selected `DB_BACKEND`, the `DB_SOCKET` of a MariaDB installer and `ARCHAPPL_SITEID`. A `make` call in the checkout that has no `DB_BACKEND` on its command line reads the file, so that it addresses the installed appliance. For these three variables the file replaces the values of `../CONFIG_SITE.local` until the next installer run, which replaces the file. A run that stops earlier leaves the file as it was. Without the file, `make` uses the values of `../CONFIG_SITE.local` and of `configure/CONFIG_SITE`.
 - On the first run it clones the source repository `epicsarchiverap-maven-src`. On every run it fetches and builds the source.
 - The build replaces `epicsarchiverap-maven-src/src/sitespecific/<site_id>` with a copy of `site-template/siteid`. The placeholder `<site_id>` is `ARCHAPPL_SITEID`; the installers pass `als` to every make step.
 - `make conf.install` writes `site-template/.versions`.

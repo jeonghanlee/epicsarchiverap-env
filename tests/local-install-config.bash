@@ -521,6 +521,65 @@ function run_t4 {
     group_report 'T4 direct OS targets' "$failed_before" "$runs"
 }
 
+# Prints one Make variable of a case checkout, read by a Make call that has no DB_BACKEND on its command line.
+function plain_make_value {
+    timeout --kill-after=5 "$CASE_TIMEOUT" make --no-print-directory -s -C "$1" "print-$2" 2> /dev/null
+}
+
+# T6: each installer plans the file of its selection and writes nothing; Make reads that file when the call has
+# no DB_BACKEND on its command line; an installer ignores the file of an earlier run.
+function run_t6 {
+    local installer name case_dir expected socket failed_before=$TEST_FAILED runs=0 written value stale='/stale/earlier.sock'
+    case "$(host_preset)" in
+        debian13|ubuntu24|ubuntu26) socket='/run/mysqld/mysqld.sock' ;;
+        rocky8|rocky10) socket='/var/lib/mysql/mysql.sock' ;;
+        *) mark_incomplete 'T6: this host is not a supported installer host'; return 0 ;;
+    esac
+    for installer in "${INSTALLERS[@]}"; do
+        case "$installer" in
+            sqlite) expected=$'ARCHAPPL_SITEID:=als\nDB_BACKEND:=sqlite' ;;
+            mariadb-uds) expected=$'ARCHAPPL_SITEID:=als\nDB_BACKEND:=mariadb\nDB_SOCKET:='"$socket" ;;
+            mariadb-tcp) expected=$'ARCHAPPL_SITEID:=als\nDB_BACKEND:=mariadb\nDB_SOCKET:=' ;;
+        esac
+        name="t6/$installer"
+        case_dir="$EVIDENCE/cases/$name"
+        new_checkout "$case_dir"
+        value=$(plain_make_value "$case_dir/co" DB_BACKEND)
+        assert_that 'without the file Make reports the repository default mariadb' "DB_BACKEND=$value" [ "$value" == mariadb ]
+        run_case "$name" "$case_dir" "install-local-$installer.bash" --plan
+        trace_usable || continue
+        written=$(sed -n 's/^+   //p' "$CASE_DIR/stdout.txt")
+        assert_that 'the plan exits 0' "status $CASE_RC" [ "$CASE_RC" -eq 0 ]
+        assert_that 'the plan names configure/CONFIG_INSTALL.local' 'the write line is missing' \
+            grep -q '^+ write .*/configure/CONFIG_INSTALL\.local$' "$CASE_DIR/stdout.txt"
+        assert_that "the plan lists the selection of $installer" "$written" [ "$written" == "$expected" ]
+        assert_unchanged
+        assert_plan_in_trace
+        printf '%s\n' "$written" > "$case_dir/co/configure/CONFIG_INSTALL.local"
+        value=$(plain_make_value "$case_dir/co" DB_BACKEND)
+        assert_that 'with the planned lines Make reports the selected backend' "DB_BACKEND=$value" \
+            [ "DB_BACKEND:=$value" == "$(sed -n 2p <<< "$expected")" ]
+        if [[ "$installer" == mariadb-uds ]]; then
+            value=$(plain_make_value "$case_dir/co" DB_SOCKET)
+            assert_that 'with the planned lines Make reports the selected socket' "DB_SOCKET=$value" [ "$value" == "$socket" ]
+            name='t6/mariadb-uds-earlier-file'
+            case_dir="$EVIDENCE/cases/$name"
+            new_checkout "$case_dir"
+            printf 'DB_BACKEND:=mariadb\nDB_SOCKET:=%s\n' "$stale" > "$case_dir/co/configure/CONFIG_INSTALL.local"
+            value=$(plain_make_value "$case_dir/co" DB_SOCKET)
+            assert_that 'Make reads the socket of the earlier file' "DB_SOCKET=$value" [ "$value" == "$stale" ]
+            run_case "$name" "$case_dir" install-local-mariadb-uds.bash --plan
+            trace_usable || continue
+            assert_that 'the installer selects the OS socket, not the earlier one' 'the socket line differs' \
+                grep -Fxq -- "MariaDB socket: $socket" "$CASE_DIR/stdout.txt"
+            assert_unchanged
+            runs=$((runs + 1))
+        fi
+        runs=$((runs + 1))
+    done
+    group_report 'T6 selection kept for later Make calls' "$failed_before" "$runs"
+}
+
 # Successful installer execs recorded in every trace below an evidence directory.
 function child_installer_execs {
     if [[ ! -d "$1/cases" ]]; then return 0; fi
@@ -652,6 +711,7 @@ function main {
         run_t2
         run_t3
         run_t4
+        run_t6
         if [[ "$MODE" == local ]]; then check_dispatch; fi
     fi
     CURRENT='pristine'

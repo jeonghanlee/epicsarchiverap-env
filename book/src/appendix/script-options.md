@@ -36,6 +36,7 @@ Existing appliance payloads are replaced; database contents and stores remain.
 
 Use ../CONFIG_SITE.local for storage, Tomcat and service-account settings.
 The selected DB_BACKEND, transport and ARCHAPPL_SITEID=als apply to all Make steps.
+They are kept in configure/CONFIG_INSTALL.local for Make calls after the installation.
 Source inputs must be clean; the generated als site and ignored build outputs are allowed.
 MariaDB starts its service and creates or updates the configured database and accounts.
 Existing admin and application accounts receive configured passwords and grants.

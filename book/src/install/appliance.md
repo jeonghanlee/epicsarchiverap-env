@@ -67,6 +67,9 @@ For MariaDB only:
    + sudo -- make --no-print-directory -C <checkout> ARCHAPPL_SITEID=als DB_BACKEND=sqlite sql.show
    + sudo -- make --no-print-directory -C <checkout> ARCHAPPL_SITEID=als DB_BACKEND=sqlite conf.storage
    + sudo -- make --no-print-directory -C <checkout> ARCHAPPL_SITEID=als DB_BACKEND=sqlite install
+   + write <checkout>/configure/CONFIG_INSTALL.local
+   +   ARCHAPPL_SITEID:=als
+   +   DB_BACKEND:=sqlite
    + make --no-print-directory -C <checkout> ARCHAPPL_SITEID=als DB_BACKEND=sqlite sd_start
    Wait up to 180 seconds for process health, four startup states and http://localhost:17665/mgmt/bpl/getApplianceInfo
    Show the management UI, four component URLs, health result and appliance information.
@@ -75,7 +78,9 @@ For MariaDB only:
 
    The repository path and the operating system in your output are those of your host, and the source pin is the value of `SRC_TAG`. On a host without Tomcat, the plan lists `tomcat.get`, the check of the archive against its Apache SHA-512 and `tomcat.install` after the `srcupdate` line. When the checkout owner cannot execute an existing Tomcat, the plan prints the two choices of step 4 there.
 
-   A MariaDB plan has the same stages with `DB_BACKEND=mariadb` and a `DB_SOCKET` value on every make line. Its header and its database step differ. With `mariadb-uds`, the header shows `Backend: mariadb`, `MariaDB socket: /run/mysqld/mysqld.sock` and `Prepare DB/accounts: 1` in place of the `Backend:` and `SQLite:` lines. These lines replace the three `sql.*` lines:
+   The line `+ write` names the file `configure/CONFIG_INSTALL.local`, and the two lines below it are the selection that the installer writes into that file after one comment line. [Changes that the installer makes on the host](host-changes.md#changes-in-the-checkout) describes the file.
+
+   A MariaDB plan has the same stages with `DB_BACKEND=mariadb` and a `DB_SOCKET` value on every make line. The selection below `+ write` has `DB_BACKEND:=mariadb` and a third line, `DB_SOCKET:=/run/mysqld/mysqld.sock` with `mariadb-uds` or an empty `DB_SOCKET:=` with `mariadb-tcp`. The header and the database step of the plan differ. With `mariadb-uds`, the header shows `Backend: mariadb`, `MariaDB socket: /run/mysqld/mysqld.sock` and `Prepare DB/accounts: 1` in place of the `Backend:` and `SQLite:` lines. These lines replace the three `sql.*` lines:
 
    ```text
    + sudo -- systemctl start mariadb.service

@@ -42,11 +42,16 @@ DB_USER_PASS=archappl
 ## Configuration database backend: mariadb or sqlite. Set it in
 ## ../CONFIG_SITE.local; a default defined after the local includes below
 ## would override the site's value.
+## After an installer run, configure/CONFIG_INSTALL.local holds the backend of
+## that installer and replaces the site's value.
 DB_BACKEND:=mariadb
 ## MariaDB transport: empty connects over TCP to DB_HOST_NAME:DB_HOST_PORT; a
 ## Unix domain socket path (for example /var/lib/mysql/mysql.sock on Rocky 8,
 ## /run/mysqld/mysqld.sock on Debian 13) makes every MariaDB connection, the
 ## appliance and aa-env's own clients, use that socket. Ignored for sqlite.
+## After a MariaDB installer run, configure/CONFIG_INSTALL.local holds the
+## socket of that installer, empty for the TCP installer, and replaces the
+## site's value.
 DB_SOCKET:=
 
 # Host name or address in the component URLs and the cluster address of appliances.xml.
@@ -85,6 +90,8 @@ AA_SITE_TEMPLATE_PATH=$(TOP)/site-template
 # Installation directory as the instance scripts name it.
 ARCHAPPL_TOP=$(AA_INSTALL_LOCATION)
 # Name of the site; the build copies the site folder to src/sitespecific/<name> of the source clone.
+# After an installer run, configure/CONFIG_INSTALL.local holds the site name als, which the installers pass, and
+# replaces the site's value.
 ARCHAPPL_SITEID:=als
 ## No file of this repository reads ARCHAPPL_VERSION; a site value has no effect.
 ARCHAPPL_VERSION:=$(SRC_VERSION)-$(ARCHAPPL_SITEID)
@@ -217,3 +224,11 @@ SYSTEMD_SERVICES:=
 # file itself.
 -include $(TOP)/../CONFIG_SITE.local
 -include $(TOP)/configure/CONFIG_SITE.local
+
+# Selection of the installer run that last installed the appliance or found it up to date: DB_BACKEND, the DB_SOCKET
+# of a MariaDB installer and ARCHAPPL_SITEID. A Make call in this checkout then addresses the installed appliance.
+# The selection replaces the values of the two files above until the next installer run. A DB_BACKEND given on the
+# Make command line replaces the whole selection, and the installers always give one.
+ifneq ($(origin DB_BACKEND),command line)
+-include $(TOP)/configure/CONFIG_INSTALL.local
+endif
