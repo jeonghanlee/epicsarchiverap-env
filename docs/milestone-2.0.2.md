@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: jeonghanlee/epicsarchiverap-env; no GitHub milestone 2.0.2 and no open issue (observed 2026-12-03 via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1 to M4 are accepted and their implementation is authorized (2026-12-03). Start M2, the only Ready row. Every commit, push, tag and release object keeps its own authority. M1 is Blocked until the tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1). The state before the reset of 2026-12-03 is the commit named under History.
+Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1 to M4 are accepted and their implementation is authorized (2026-12-03). M2 is In progress: its changelog entries and both checks are recorded, and its commit and landing evidence are open. No row is Ready. Every commit, push, tag and release object keeps its own authority. M1 is Blocked until the tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1). The state before the reset of 2026-12-03 is the commit named under History.
 
 ## Milestone
 
-Assigned work: 4 M rows and 1 G row. Complete 0, In progress 0, Not started 3, Blocked 1, Open gate 1. M2 is Ready.
+Assigned work: 4 M rows and 1 G row. Complete 0, In progress 1, Not started 2, Blocked 1, Open gate 1. No row is Ready.
 
 ### Work
 
@@ -19,7 +19,7 @@ Assigned work: 4 M rows and 1 G row. Complete 0, In progress 0, Not started 3, B
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Source | G1 | Source tag 2026-11 exists | External gate | Open | No | | The tag `2026-11` is published in jeonghanlee/epicsarchiverap-maven; [detail](#g1---source-tag-2026-11-exists) |
 | Source | M1 | Select the source tag 2026-11 | Milestone | Blocked | No | G1, D4 | `SRC_TAG` is `2026-11`, the generated pages match the source at that tag, and the local suite passes; [detail](#m1---select-the-source-tag-2026-11) |
-| Documents | M2 | Complete the changelog since 2.0.1 | Milestone | Not started | Yes | | `[Unreleased]` of `CHANGELOG.md` holds every change since `2.0.1` that a user of the repository sees; [detail](#m2---complete-the-changelog-since-201) |
+| Documents | M2 | Complete the changelog since 2.0.1 | Milestone | In progress | No | | `[Unreleased]` of `CHANGELOG.md` holds every change since `2.0.1` that a user of the repository sees; [detail](#m2---complete-the-changelog-since-201) |
 | Documents | M3 | Update the statements that name the default source tag | Milestone | Not started | No | M1 | No hand-written statement names `2026-10` as the default of `SRC_TAG`; [detail](#m3---update-the-statements-that-name-the-default-source-tag) |
 | Release | M4 | Release 2.0.2 | Milestone | Not started | No | M1, M2, M3, D3 | The annotated tag `2.0.2` and the GitHub release exist and every Release Verification row is Pass; [detail](#m4---release-202) |
 
@@ -143,7 +143,7 @@ Last Compared: never
 Origin: 2.0.2 / M2
 Identity History: none
 GitHub Issue: none
-Status: Not started
+Status: In progress
 
 ##### Summary
 
@@ -187,9 +187,8 @@ Superseded Plan Artifacts: none
 
 | Label | Observed At | Environment | Result | Evidence |
 | --- | --- | --- | --- | --- |
-| T1 | Not run | The author's host | Pending | none |
-| T2 | Not run | The author's host | Pending | none |
-
+| T1 | 2026-12-03T09:27Z | The author's host, `maven` at `d4c22f6` with the changelog entries uncommitted | Pass | `git log 2.0.1..d4c22f6` restricted to the paths of the Completion Criteria lists 34 commits. Covered by an entry: `45d2076`, `169bf50`, `c4b27bc`, `de8301c`, `ce6142f`, `84e9b44`, `588c7d3`, `0c9b041`, `6049646`, `c902c01`, `2dbcdea`, `c67ddf3`, `f96eed7`, `2baf640`, `d1ca12a`, `54ee5ab`, `5da67a8`, `4a7829e`, `03cd731`, `5feb60d`, `c6b79b3`, `ac05c9a`, `c428110`, `dd6be8e`, `69a0fe7`, `b63ecae`, `177d33f`, `dae10bd`, `2dfdca0`. Not seen by a user: `9576820` (the generated pages no longer hold the path of the checkout that generated them), `de8b53a`, `3c56087` and `d4c22f6` (the link of `README.md` and of `docs/README.vmtests.md` to the work register), `23ba2b0` (`book/PLAN.md`, which is not rendered) |
+| T2 | 2026-12-03T16:11Z | The author's host, `maven` at `d4c22f6` with the changelog entries uncommitted | Pass | Each statement of the 23 entries was read against the tree: 32 searches and dry runs of the named rules, options, messages, files and values (among them `make -n db.create DB_BACKEND=sqlite`, the `--help` of the three installers and the non-comment difference of `configure/` and `site-template/` against `2.0.1`). The two entries of the database targets under SQLite were read against `git show 2.0.1:configure/RULES_SQL` and the dry runs `make -n db.secure DB_BACKEND=sqlite` (exit status 2) and `make -n db.conf DB_BACKEND=sqlite` (exit status 0); the entry of the Perl tests against the phase table of `tests/README.md`. The exit status 1 of the refusal of `configure/CONFIG_SITE.local` was read from `tests/README.md` and the book page; the test was not run for this check |
 ##### Closure Evidence
 
 - none
