@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: jeonghanlee/epicsarchiverap-env; no GitHub milestone 2.0.2 and no open issue (observed 2026-12-03 via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1, M2 and M3 are accepted and their implementation is authorized (2026-12-03). M2 and M6 are Complete. M7 is In progress: its plan is accepted and its implementation is authorized (2026-12-04); T1 and T2 are Pass; M7 closes when its Closure Evidence holds the landing evidence of its change. The plan of M4 names M7 since D7 and is accepted and its implementation is authorized (2026-12-04). No row is Ready. Every commit, push, tag and release object keeps its own authority. M1 is Blocked until the tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1). The state before the reset of 2026-12-03 is the commit named under History.
+Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1, M2 and M3 are accepted and their implementation is authorized (2026-12-03). M2, M6 and M7 are Complete. The plan of M4 names M7 since D7 and is accepted and its implementation is authorized (2026-12-04). No row is Ready. Every commit, push, tag and release object keeps its own authority. M1 is Blocked until the tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1). The state before the reset of 2026-12-03 is the commit named under History.
 
 ## Milestone
 
-Assigned work: 6 M rows and 1 G row. Complete 2, In progress 1, Not started 2, Blocked 1, Open gate 1. No row is Ready.
+Assigned work: 6 M rows and 1 G row. Complete 3, In progress 0, Not started 2, Blocked 1, Open gate 1. No row is Ready.
 
 ### Work
 
@@ -22,7 +22,7 @@ Assigned work: 6 M rows and 1 G row. Complete 2, In progress 1, Not started 2, B
 | Documents | M2 | Complete the changelog since 2.0.1 | Milestone | Complete | No | | `[Unreleased]` of `CHANGELOG.md` holds every change since `2.0.1` that a user of the repository sees; [detail](#m2---complete-the-changelog-since-201) |
 | Documents | M3 | Update the statements that name the default source tag | Milestone | Not started | No | M1 | No hand-written statement names `2026-10` as the default of `SRC_TAG`; [detail](#m3---update-the-statements-that-name-the-default-source-tag) |
 | Configuration | M6 | Set the pvAccess environment of the instances | Milestone | Complete | No | D6 | `archappl.conf` carries eight pvAccess variables with `EPICS_PVA_ENABLE_IPV6=NO` and an IPv4-only `EPICS_PVAS_INTF_ADDR_LIST`, and an installed appliance starts its pvAccess servers and archives a PV over pvAccess on IPv4 only; [detail](#m6---set-the-pvaccess-environment-of-the-instances) |
-| Documents | M7 | Name pvAccess in the pages that describe the instance environment | Milestone | In progress | No | D7 | The three book pages that describe the environment of the instances name the pvAccess variables beside the Channel Access ones; [detail](#m7---name-pvaccess-in-the-pages-that-describe-the-instance-environment) |
+| Documents | M7 | Name pvAccess in the pages that describe the instance environment | Milestone | Complete | No | D7 | The three book pages that describe the environment of the instances name the pvAccess variables beside the Channel Access ones; [detail](#m7---name-pvaccess-in-the-pages-that-describe-the-instance-environment) |
 | Release | M4 | Release 2.0.2 | Milestone | Not started | No | M1, M2, M3, M6, M7, D3 | The annotated tag `2.0.2` and the GitHub release exist and every Release Verification row is Pass; [detail](#m4---release-202) |
 
 ### Decisions
@@ -367,7 +367,7 @@ Last Compared: never
 Origin: 2.0.2 / M7
 Identity History: none
 GitHub Issue: none
-Status: In progress
+Status: Complete
 
 ##### Summary
 
@@ -418,7 +418,9 @@ Superseded Plan Artifacts: none
 
 ##### Closure Evidence
 
-- none
+- Commit `9135bcbbdb9cc75382bf9e1c811532883898b396` carries the three changed passages and the records of T1 and T2. Observed 2026-12-04T20:03Z after `git fetch`: `origin/maven` is at that commit, and `git diff` of the four paths of the commit between the commit and `origin/maven` is empty.
+- Review acceptance: 2026-12-04, two second-person passes of the change. The finding of the first was applied before the commit, and the second left no finding. No external condition remains.
+- No linked issue.
 
 ##### GitHub Projection
 
