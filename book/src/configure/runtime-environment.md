@@ -17,6 +17,8 @@ EPICS_CA_ADDR_LIST=127.0.0.1
 EPICS_CA_AUTO_ADDR_LIST=NO
 ```
 
+A file in `config.d` replaces a pvAccess variable of `archappl.conf`, such as `EPICS_PVA_ENABLE_IPV6`, the same way. A setting of the pvAccess library that `archappl.conf` does not carry also belongs in `config.d`. The page [Configuration variables and their defaults](variables.md) lists the eight pvAccess variables that `archappl.conf` carries.
+
 The files are sourced shell code and execute as the account running the launcher or wrapper. Keep write access limited to trusted operators and use assignment statements for settings. Keep the files readable by the service account.
 
 ## Configuration loading order

@@ -9,7 +9,7 @@ The files `configure/CONFIG_SITE`, `CONFIG_SRC`, `CONFIG_VARS`, `CONFIG_SQL`, `C
 1. `../CONFIG_SITE.local`, in the directory that holds the checkout.
 2. `configure/CONFIG_SITE.local`, in the checkout.
 
-`CONFIG_VARS` includes `CONFIG_VARS.local` from the same two places, `CONFIG_EPICSENV` includes `CONFIG_EPICSENV.local`, and `RELEASE` includes `RELEASE.local`. The Channel Access settings of a site, such as `EPICS_CA_ADDR_LIST`, belong in `../CONFIG_EPICSENV.local`. An assignment in a local file wins over the default, as long as the variable is not defined again after the include.
+`CONFIG_VARS` includes `CONFIG_VARS.local` from the same two places, `CONFIG_EPICSENV` includes `CONFIG_EPICSENV.local`, and `RELEASE` includes `RELEASE.local`. The Channel Access and pvAccess settings of a site, such as `EPICS_CA_ADDR_LIST` and `EPICS_PVA_ADDR_LIST`, belong in `../CONFIG_EPICSENV.local`. An assignment in a local file wins over the default, as long as the variable is not defined again after the include.
 
 The operating system target `<os>.conf` (for example `debian13.conf`) deletes `configure/CONFIG_SITE.local` and writes one line into it, the include of `configure/os/<os>.mk`. The installers run this target after a check of that file: an installer stops before any other step, also with `--plan`, unless `configure/CONFIG_SITE.local` is absent or holds only that one generated line. A site therefore keeps its own values in `../CONFIG_SITE.local`, next to the checkout, where no target rewrites them.
 

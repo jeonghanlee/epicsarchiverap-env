@@ -53,4 +53,4 @@ The reader of `appliances.xml` in the source (`AppliancesList`) refuses two appl
 
 ## Settings the components share
 
-The file `archappl.conf` is generated from `archappl.conf.in` and installed into `AA_INSTALL_LOCATION`. It holds the environment that every instance reads: the Java and Tomcat locations, the paths of `appliances.xml`, `policies.py` and `archappl.properties`, the appliance identity, the ports, the storage folders and the `EPICS_CA_*` settings of the Channel Access client.
+The file `archappl.conf` is generated from `archappl.conf.in` and installed into `AA_INSTALL_LOCATION`. It holds the environment that every instance reads: the Java and Tomcat locations, the paths of `appliances.xml`, `policies.py` and `archappl.properties`, the appliance identity, the ports, the storage folders, the `EPICS_CA_*` settings of the Channel Access client and the `EPICS_PVA_*` and `EPICS_PVAS_*` settings of pvAccess.

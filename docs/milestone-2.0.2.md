@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: jeonghanlee/epicsarchiverap-env; no GitHub milestone 2.0.2 and no open issue (observed 2026-12-03 via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1, M2 and M3 are accepted and their implementation is authorized (2026-12-03). M2 and M6 are Complete. The plan of M4 names the eight names of M6 / T1 and is accepted and its implementation is authorized (2026-12-04). No row is Ready. Every commit, push, tag and release object keeps its own authority. M1 is Blocked until the tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1). The state before the reset of 2026-12-03 is the commit named under History.
+Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1, M2 and M3 are accepted and their implementation is authorized (2026-12-03). M2 and M6 are Complete. M7 is In progress: its plan is accepted and its implementation is authorized (2026-12-04); T1 and T2 are Pass; M7 closes when its Closure Evidence holds the landing evidence of its change. The plan of M4 names M7 since D7 and is accepted and its implementation is authorized (2026-12-04). No row is Ready. Every commit, push, tag and release object keeps its own authority. M1 is Blocked until the tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1). The state before the reset of 2026-12-03 is the commit named under History.
 
 ## Milestone
 
-Assigned work: 5 M rows and 1 G row. Complete 2, In progress 0, Not started 2, Blocked 1, Open gate 1. No row is Ready.
+Assigned work: 6 M rows and 1 G row. Complete 2, In progress 1, Not started 2, Blocked 1, Open gate 1. No row is Ready.
 
 ### Work
 
@@ -22,7 +22,8 @@ Assigned work: 5 M rows and 1 G row. Complete 2, In progress 0, Not started 2, B
 | Documents | M2 | Complete the changelog since 2.0.1 | Milestone | Complete | No | | `[Unreleased]` of `CHANGELOG.md` holds every change since `2.0.1` that a user of the repository sees; [detail](#m2---complete-the-changelog-since-201) |
 | Documents | M3 | Update the statements that name the default source tag | Milestone | Not started | No | M1 | No hand-written statement names `2026-10` as the default of `SRC_TAG`; [detail](#m3---update-the-statements-that-name-the-default-source-tag) |
 | Configuration | M6 | Set the pvAccess environment of the instances | Milestone | Complete | No | D6 | `archappl.conf` carries eight pvAccess variables with `EPICS_PVA_ENABLE_IPV6=NO` and an IPv4-only `EPICS_PVAS_INTF_ADDR_LIST`, and an installed appliance starts its pvAccess servers and archives a PV over pvAccess on IPv4 only; [detail](#m6---set-the-pvaccess-environment-of-the-instances) |
-| Release | M4 | Release 2.0.2 | Milestone | Not started | No | M1, M2, M3, M6, D3 | The annotated tag `2.0.2` and the GitHub release exist and every Release Verification row is Pass; [detail](#m4---release-202) |
+| Documents | M7 | Name pvAccess in the pages that describe the instance environment | Milestone | In progress | No | D7 | The three book pages that describe the environment of the instances name the pvAccess variables beside the Channel Access ones; [detail](#m7---name-pvaccess-in-the-pages-that-describe-the-instance-environment) |
+| Release | M4 | Release 2.0.2 | Milestone | Not started | No | M1, M2, M3, M6, M7, D3 | The annotated tag `2.0.2` and the GitHub release exist and every Release Verification row is Pass; [detail](#m4---release-202) |
 
 ### Decisions
 
@@ -34,6 +35,7 @@ Assigned work: 5 M rows and 1 G row. Complete 2, In progress 0, Not started 2, B
 | D4 | The release builds the source at the tag `2026-11` of jeonghanlee/epicsarchiverap-maven. The change of `SRC_TAG` waits for that tag as an external gate. | 2026-12-03 |
 | D5 | The assigned work of the release is four rows: the source tag, the changelog, the statements that name the default source tag, and the release itself. | 2026-12-03 |
 | D6 | The release also gives the instances eight pvAccess variables through `archappl.conf`: `EPICS_PVA_ADDR_LIST`, `EPICS_PVA_AUTO_ADDR_LIST`, `EPICS_PVA_NAME_SERVERS`, `EPICS_PVA_BROADCAST_PORT`, `EPICS_PVA_SERVER_PORT`, `EPICS_PVA_CONN_TMO`, `EPICS_PVA_ENABLE_IPV6` and `EPICS_PVAS_INTF_ADDR_LIST`. `EPICS_PVA_ENABLE_IPV6` is a Make variable with the default `NO`, and `EPICS_PVAS_INTF_ADDR_LIST` is a Make variable with the IPv4-only default `0.0.0.0 224.0.0.128,1@127.0.0.1`, because the source release `2026-11` does not start its pvAccess servers with `NO` and the default list of the library. The eighth variable was added on 2026-12-04 after M6 / T5 failed with seven. This adds a fifth work row to the four of D5. | 2026-12-04 |
+| D7 | The release also names pvAccess in the three book pages that describe the environment of the instances with Channel Access only. This adds a sixth work row. | 2026-12-04 |
 
 ### Milestone Details
 
@@ -360,6 +362,74 @@ Observed Labels: none
 Observed Milestone: none
 Last Compared: never
 
+#### M7 - Name pvAccess in the pages that describe the instance environment
+
+Origin: 2.0.2 / M7
+Identity History: none
+GitHub Issue: none
+Status: In progress
+
+##### Summary
+
+Since M6 the rendered `archappl.conf` carries eight pvAccess variables. Three hand-written book pages describe the environment of the instances with Channel Access only (observed 2026-12-04 at `d95a504`): `book/src/understand/components.md` lists what `archappl.conf` holds and ends with the `EPICS_CA_*` settings; `book/src/understand/site-changes.md` sends the Channel Access settings of a site to `../CONFIG_EPICSENV.local`; `book/src/configure/runtime-environment.md` shows `config.d` with a Channel Access example and does not say where a pvAccess setting goes.
+
+##### Scope
+
+- `book/src/understand/components.md`: the list of what `archappl.conf` holds names the pvAccess settings.
+- `book/src/understand/site-changes.md`: the sentence about `../CONFIG_EPICSENV.local` names the pvAccess settings beside the Channel Access ones.
+- `book/src/configure/runtime-environment.md`: one or two sentences that `config.d` replaces a pvAccess variable of `archappl.conf` and holds a setting of the pvAccess library that `archappl.conf` does not carry.
+
+Out of scope: `docs/README.install.md`, whose acquisition procedure uses a Channel Access IOC; the reports under `docs/reports/` and the earlier registers, which are records; a new page; a new shown command or configuration sample that needs a run on a guest; the generated page `book/src/configure/variables.md` (M6).
+
+##### Completion Criteria
+
+- Each of the three pages names pvAccess in the passage that describes the environment of the instances, and each new statement matches the shipped files.
+- `mdbook build book` succeeds and `bash book/scripts/check-generated.bash` reports no difference.
+
+##### Dependencies And Decisions
+
+- D7 names the three pages and the release.
+- The statements rest on the shipped files and on the records of M6: `site-template/archappl.conf.in` holds the eight lines; `configure/CONFIG_EPICSENV` includes `CONFIG_EPICSENV.local`; M6 / T5 records that `EPICS_PVA_ENABLE_IPV6=YES` in `config.d` changed the pvAccess socket of the engine JVM against the `NO` of `archappl.conf`. The trial recorded under M6 shows that `EPICS_PVAS_INTF_ADDR_LIST`, which only `config.d` held at that time, let the pvAccess servers of `mgmt` and `retrieval` start.
+- The pages get no entry of their own in `CHANGELOG.md`; they describe the change of the pvAccess entry.
+
+##### Implementation Plan
+
+Plan Status: accepted
+Plan Acceptance: 2026-12-04
+Implementation Authorization: 2026-12-04
+Superseded Plan Artifacts: none
+
+1. Change the three passages. T1 closes the statements.
+2. Run T2. A second-person pass of the changed passages precedes the commit.
+
+##### Test Plan
+
+| Label | Layer | Method | Environment | Expected Result |
+| --- | --- | --- | --- | --- |
+| T1 | Statements | A read of each changed passage against `site-template/archappl.conf.in`, `configure/CONFIG_EPICSENV`, the loader `scripts/archappl-config.bash` and the Verification Results of M6; `grep -n -i -E 'pvaccess\|EPICS_PVA'` of the three pages | The author's host | Each of the three pages has a match in the changed passage, and each new statement is true of the named file or record |
+| T2 | Book | `mdbook build book`; `bash book/scripts/check-generated.bash` | The author's host | The build succeeds and the check reports no difference |
+
+##### Verification Results
+
+| Label | Observed At | Environment | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| T1 | 2026-12-04T19:49Z | The author's host, `maven` at `d95a504` with the change uncommitted | Pass | Each of the three pages has one match in its changed passage. `site-template/archappl.conf.in` holds eight lines that begin with `EPICS_PVA_` or `EPICS_PVAS_`; `configure/CONFIG_EPICSENV` includes `../CONFIG_EPICSENV.local` after the eight defaults; M6 / T5 records that `EPICS_PVA_ENABLE_IPV6=YES` in `config.d` changed the pvAccess socket of the engine JVM, and the trial recorded under M6 that `EPICS_PVAS_INTF_ADDR_LIST`, held only by `config.d`, let the pvAccess servers of `mgmt` and `retrieval` start |
+| T2 | 2026-12-04T19:49Z | The author's host, `maven` at `d95a504` with the change uncommitted | Pass | `mdbook build book` and `bash book/scripts/check-generated.bash` both ended with exit status 0 |
+
+##### Closure Evidence
+
+- none
+
+##### GitHub Projection
+
+Title: Name pvAccess in the pages that describe the instance environment
+Labels: none
+GitHub Milestone: none
+Observed State: none
+Observed Labels: none
+Observed Milestone: none
+Last Compared: never
+
 #### M4 - Release 2.0.2
 
 Origin: 2.0.2 / M4
@@ -386,7 +456,7 @@ Out of scope: a release of the source repository; a GitHub milestone, because no
 
 ##### Dependencies And Decisions
 
-- M1, M2, M3 and M6 are Complete before the version changes.
+- M1, M2, M3, M6 and M7 are Complete before the version changes.
 - D3 names the release number.
 - Release Verification 2 and Release Verification 3 run on the candidate before the version changes. The release commit differs from that candidate only in `CHANGELOG.md` and `README.md`, which Release Verification 4 shows; Release Verification 6 installs from the tag.
 - The release is made on `maven` without a release branch. The six-case matrix of Release Verification 3 and the two cases of Release Verification 6 follow the accepted checks of release 2.0.1. Both are parts of this plan and are accepted with it.
@@ -396,9 +466,9 @@ Out of scope: a release of the source repository; a GitHub milestone, because no
 Plan Status: accepted
 Plan Acceptance: 2026-12-04
 Implementation Authorization: 2026-12-04
-Superseded Plan Artifacts: the plan accepted on 2026-12-03, in the commit `23c7ef1986e8c1fabc03d57cbc4debace1797fb1`, which did not name M6; the plan accepted on 2026-12-04 and never committed, which named seven names of M6 / T1
+Superseded Plan Artifacts: the plan accepted on 2026-12-04, in the commit `d95a504ff94ddeca8379dcdaf90d61f8ef882be7`, which did not name M7; the plan accepted on 2026-12-03, in the commit `23c7ef1986e8c1fabc03d57cbc4debace1797fb1`, which did not name M6; the plan accepted on 2026-12-04 and never committed, which named seven names of M6 / T1
 
-1. Run Release Verification 1 on the committed state after M1, M2, M3 and M6.
+1. Run Release Verification 1 on the committed state after M1, M2, M3, M6 and M7.
 2. Run Release Verification 2 and Release Verification 3 on that candidate.
 3. Change the fields of Version Changes and commit them: Release Execution 1.
 4. Run Release Verification 4.
