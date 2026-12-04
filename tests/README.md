@@ -426,6 +426,15 @@ NO_ANT_TREE_UNDER_TEST="${tree}" bash tests/no-ant.bash
 - Real database client failures and maintenance preconditions run in the
   disposable systemd guest suite. Local logic checks do not substitute sudo
   or claim to verify those privileged paths.
+- The real `conf.archappl` rule, run from the isolated copy, renders the eight
+  pvAccess variables `EPICS_PVA_ADDR_LIST`, `EPICS_PVA_AUTO_ADDR_LIST`,
+  `EPICS_PVA_NAME_SERVERS`, `EPICS_PVA_BROADCAST_PORT`,
+  `EPICS_PVA_SERVER_PORT`, `EPICS_PVA_CONN_TMO`, `EPICS_PVA_ENABLE_IPV6` and
+  `EPICS_PVAS_INTF_ADDR_LIST` with their shipped defaults,
+  `EPICS_PVA_ENABLE_IPV6=NO` and the IPv4-only server list among them, and
+  `EPICS_PVA_ENABLE_IPV6=YES` under a command-line override. A copy of the
+  rule without the substitution of `EPICS_PVA_ENABLE_IPV6` fails the same
+  comparison. No JVM is started.
 
 ### Native database and PV checks
 

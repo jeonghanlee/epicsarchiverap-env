@@ -102,6 +102,14 @@ An assignment with `:=` is evaluated once, where it is written. An assignment wi
 | `EPICS_CA_BEACON_PERIOD` | `=` | `15.0` | Beacon period in seconds. |
 | `EPICS_CA_REPEATER_PORT` | `=` | `5065` | Port of the Channel Access repeater. |
 | `EPICS_CA_SERVER_PORT` | `=` | `5064` | Port of the Channel Access servers that the engine searches. |
+| `EPICS_PVA_ADDR_LIST` | `=` | `(empty)` | pvAccess address list of the instances, written without quotes; empty leaves the search to the broadcast addresses. |
+| `EPICS_PVA_AUTO_ADDR_LIST` | `=` | `YES` | YES or NO; YES adds the broadcast addresses of the host interfaces to the pvAccess address list. |
+| `EPICS_PVA_NAME_SERVERS` | `=` | `(empty)` | pvAccess name servers that are searched over TCP, written without quotes; empty for none. |
+| `EPICS_PVA_BROADCAST_PORT` | `=` | `5076` | UDP port of the pvAccess search. |
+| `EPICS_PVA_SERVER_PORT` | `=` | `5075` | TCP port of a pvAccess server. |
+| `EPICS_PVA_CONN_TMO` | `=` | `30` | pvAccess connection timeout in whole seconds. |
+| `EPICS_PVA_ENABLE_IPV6` | `=` | `NO` | YES or NO; NO keeps pvAccess of the four instances on IPv4 and needs an EPICS_PVAS_INTF_ADDR_LIST without IPv6 addresses. |
+| `EPICS_PVAS_INTF_ADDR_LIST` | `=` | `0.0.0.0 224.0.0.128,1@127.0.0.1` | Addresses on which the pvAccess servers of mgmt and retrieval listen, written without quotes; the default is IPv4 only, where the library default 0.0.0.0 [::] 224.0.0.128,1@127.0.0.1 [ff02::42:1],1@::1 also names IPv6 addresses. |
 
 ## Variables set in configure/CONFIG_SYSTEMD
 

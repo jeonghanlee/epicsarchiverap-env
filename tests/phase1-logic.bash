@@ -1205,6 +1205,42 @@ else
     _record_fail "Mutant with the misspelled heading" "heading unchanged"
 fi
 
+# P1.29 The rendered archappl.conf carries the eight pvAccess variables with
+# their shipped defaults, and a Make command-line value replaces a default.
+# The real conf.archappl rule renders from the isolated copy made for P1.19. A
+# copy of the rule without one substitution must fail the same comparison.
+pva_expected='EPICS_PVA_ADDR_LIST=""
+EPICS_PVA_AUTO_ADDR_LIST=YES
+EPICS_PVA_NAME_SERVERS=""
+EPICS_PVA_BROADCAST_PORT=5076
+EPICS_PVA_SERVER_PORT=5075
+EPICS_PVA_CONN_TMO=30
+EPICS_PVA_ENABLE_IPV6=NO
+EPICS_PVAS_INTF_ADDR_LIST="0.0.0.0 224.0.0.128,1@127.0.0.1"'
+pva_lines() { grep -E '^EPICS_PVAS?_' "${conf_out}" || true; }
+rm -f "${conf_out}"
+conf_rc=0
+make -C "${unit_env}" -s conf.archappl > "${WORKSPACE}/conf-pva-default.txt" 2>&1 || conf_rc=$?
+assert_status "${conf_rc}" 0 "conf.archappl renders the pvAccess defaults"
+assert_eq "$(pva_lines)" "${pva_expected}" "archappl.conf carries the eight pvAccess variables with their defaults"
+rm -f "${conf_out}"
+conf_rc=0
+make -C "${unit_env}" -s conf.archappl EPICS_PVA_ENABLE_IPV6=YES > "${WORKSPACE}/conf-pva-ipv6.txt" 2>&1 || conf_rc=$?
+assert_status "${conf_rc}" 0 "conf.archappl renders with EPICS_PVA_ENABLE_IPV6=YES"
+assert_eq "$(pva_lines)" "${pva_expected/ENABLE_IPV6=NO/ENABLE_IPV6=YES}" "An EPICS_PVA_ENABLE_IPV6 override reaches archappl.conf"
+pva_rule="${unit_env}/configure/RULES_PROPERTIES"
+cp "${pva_rule}" "${WORKSPACE}/RULES_PROPERTIES.shipped"
+grep -v '@EPICS_PVA_ENABLE_IPV6@' "${WORKSPACE}/RULES_PROPERTIES.shipped" > "${pva_rule}"
+rm -f "${conf_out}"
+make -C "${unit_env}" -s conf.archappl > "${WORKSPACE}/conf-pva-mutant.txt" 2>&1 || true
+pva_mutant=$(pva_lines)
+cp "${WORKSPACE}/RULES_PROPERTIES.shipped" "${pva_rule}"
+if [[ "${pva_mutant}" != "${pva_expected}" && "${pva_mutant}" == *'EPICS_PVA_ENABLE_IPV6=@EPICS_PVA_ENABLE_IPV6@'* ]]; then
+    _record_pass "A rule without the EPICS_PVA_ENABLE_IPV6 substitution is seen by the check"
+else
+    _record_fail "Mutant without the EPICS_PVA_ENABLE_IPV6 substitution" "${pva_mutant}"
+fi
+
 phase_pass "Phase 1: Logic"
 
 # The exported Perl helpers run against real files, shell arguments and caller POD.

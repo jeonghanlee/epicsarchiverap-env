@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: jeonghanlee/epicsarchiverap-env; no GitHub milestone 2.0.2 and no open issue (observed 2026-12-03 via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1 to M4 are accepted and their implementation is authorized (2026-12-03). M2 is Complete. No row is Ready. Every commit, push, tag and release object keeps its own authority. M1 is Blocked until the tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1). The state before the reset of 2026-12-03 is the commit named under History.
+Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1, M2 and M3 are accepted and their implementation is authorized (2026-12-03). M2 is Complete. M6 is In progress: its plan was revised to eight variables (D6), accepted and authorized on 2026-12-04; T1 to T5 are Pass under that plan; M6 closes when its Closure Evidence holds the landing evidence of its change. The plan of M4 names the eight names of M6 / T1 and is accepted and its implementation is authorized (2026-12-04). No row is Ready. Every commit, push, tag and release object keeps its own authority. M1 is Blocked until the tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1). The state before the reset of 2026-12-03 is the commit named under History.
 
 ## Milestone
 
-Assigned work: 4 M rows and 1 G row. Complete 1, In progress 0, Not started 2, Blocked 1, Open gate 1. No row is Ready.
+Assigned work: 5 M rows and 1 G row. Complete 1, In progress 1, Not started 2, Blocked 1, Open gate 1. No row is Ready.
 
 ### Work
 
@@ -21,7 +21,8 @@ Assigned work: 4 M rows and 1 G row. Complete 1, In progress 0, Not started 2, B
 | Source | M1 | Select the source tag 2026-11 | Milestone | Blocked | No | G1, D4 | `SRC_TAG` is `2026-11`, the generated pages match the source at that tag, and the local suite passes; [detail](#m1---select-the-source-tag-2026-11) |
 | Documents | M2 | Complete the changelog since 2.0.1 | Milestone | Complete | No | | `[Unreleased]` of `CHANGELOG.md` holds every change since `2.0.1` that a user of the repository sees; [detail](#m2---complete-the-changelog-since-201) |
 | Documents | M3 | Update the statements that name the default source tag | Milestone | Not started | No | M1 | No hand-written statement names `2026-10` as the default of `SRC_TAG`; [detail](#m3---update-the-statements-that-name-the-default-source-tag) |
-| Release | M4 | Release 2.0.2 | Milestone | Not started | No | M1, M2, M3, D3 | The annotated tag `2.0.2` and the GitHub release exist and every Release Verification row is Pass; [detail](#m4---release-202) |
+| Configuration | M6 | Set the pvAccess environment of the instances | Milestone | In progress | No | D6 | `archappl.conf` carries eight pvAccess variables with `EPICS_PVA_ENABLE_IPV6=NO` and an IPv4-only `EPICS_PVAS_INTF_ADDR_LIST`, and an installed appliance starts its pvAccess servers and archives a PV over pvAccess on IPv4 only; [detail](#m6---set-the-pvaccess-environment-of-the-instances) |
+| Release | M4 | Release 2.0.2 | Milestone | Not started | No | M1, M2, M3, M6, D3 | The annotated tag `2.0.2` and the GitHub release exist and every Release Verification row is Pass; [detail](#m4---release-202) |
 
 ### Decisions
 
@@ -32,6 +33,7 @@ Assigned work: 4 M rows and 1 G row. Complete 1, In progress 0, Not started 2, B
 | D3 | The next release of this repository is 2.0.2. Its register replaces the register of the unversioned line by a reset. | 2026-12-03 |
 | D4 | The release builds the source at the tag `2026-11` of jeonghanlee/epicsarchiverap-maven. The change of `SRC_TAG` waits for that tag as an external gate. | 2026-12-03 |
 | D5 | The assigned work of the release is four rows: the source tag, the changelog, the statements that name the default source tag, and the release itself. | 2026-12-03 |
+| D6 | The release also gives the instances eight pvAccess variables through `archappl.conf`: `EPICS_PVA_ADDR_LIST`, `EPICS_PVA_AUTO_ADDR_LIST`, `EPICS_PVA_NAME_SERVERS`, `EPICS_PVA_BROADCAST_PORT`, `EPICS_PVA_SERVER_PORT`, `EPICS_PVA_CONN_TMO`, `EPICS_PVA_ENABLE_IPV6` and `EPICS_PVAS_INTF_ADDR_LIST`. `EPICS_PVA_ENABLE_IPV6` is a Make variable with the default `NO`, and `EPICS_PVAS_INTF_ADDR_LIST` is a Make variable with the IPv4-only default `0.0.0.0 224.0.0.128,1@127.0.0.1`, because the source release `2026-11` does not start its pvAccess servers with `NO` and the default list of the library. The eighth variable was added on 2026-12-04 after M6 / T5 failed with seven. This adds a fifth work row to the four of D5. | 2026-12-04 |
 
 ### Milestone Details
 
@@ -272,6 +274,89 @@ Observed Labels: none
 Observed Milestone: none
 Last Compared: never
 
+#### M6 - Set the pvAccess environment of the instances
+
+Origin: 2.0.2 / M6
+Identity History: none
+GitHub Issue: none
+Status: In progress
+
+##### Summary
+
+The rendered `archappl.conf` carries seven `EPICS_CA_*` variables and no `EPICS_PVA_*` variable (observed 2026-12-04 at `23c7ef1`: no file under `configure/`, `scripts/`, `site-template/` or `Makefile` holds the string `EPICS_PVA`). The pvAccess library of the appliance, `core-pva` 5.0.5, reads 19 settings in the initializer of `org.epics.pva.PVASettings`, each as a Java system property and then as an environment variable. With the default `EPICS_PVA_ENABLE_IPV6` of that library, the pvAccess client of the engine opens an IPv6 UDP search socket beside the IPv4 one. D6 gives the instances eight pvAccess variables and turns IPv6 off by default. The eighth, `EPICS_PVAS_INTF_ADDR_LIST`, names the addresses on which the pvAccess servers of `mgmt` and `retrieval` listen; its default in the library names IPv6 addresses, and with them and `EPICS_PVA_ENABLE_IPV6=NO` both servers fail to start.
+
+##### Scope
+
+- `configure/CONFIG_EPICSENV`: the variables `EPICS_PVA_ADDR_LIST`, `EPICS_PVA_AUTO_ADDR_LIST`, `EPICS_PVA_NAME_SERVERS`, `EPICS_PVA_BROADCAST_PORT`, `EPICS_PVA_SERVER_PORT`, `EPICS_PVA_CONN_TMO`, `EPICS_PVA_ENABLE_IPV6` and `EPICS_PVAS_INTF_ADDR_LIST`, each with a description. `EPICS_PVA_ENABLE_IPV6` defaults to `NO` and `EPICS_PVAS_INTF_ADDR_LIST` to `0.0.0.0 224.0.0.128,1@127.0.0.1`, the IPv4 part of the default of the library; the other six default to the value that the library uses when the variable is absent (empty, `YES`, empty, 5076, 5075, 30).
+- `site-template/archappl.conf.in` and the rule `conf.archappl` of `configure/RULES_PROPERTIES`: the eight lines, rendered like the `EPICS_CA_*` lines.
+- The generated page `book/src/configure/variables.md`, one entry under `[Unreleased]` of `CHANGELOG.md`, and one check of the rendering in phase 1 of the local suite with its line in `tests/README.md`.
+
+Out of scope: the other 11 settings of the library (beacon, buffer size, array formatting, server broadcast port, TLS), which a site sets in `config.d`; a value for one instance only that a reinstall keeps; a change of the source repository.
+
+##### Completion Criteria
+
+- `make conf.archappl` with the shipped configuration writes the eight variables with their defaults to `archappl.conf`, and a value from `../CONFIG_EPICSENV.local` or the Make command line replaces a default.
+- Each of the eight names is read by `org.epics.pva.PVASettings` of the `core-pva` jar in the built engine WAR.
+- On an installed appliance with the shipped defaults the four JVMs hold the eight variables in their environment, the pvAccess sockets of the engine JVM are IPv4 only, the journal of the service holds no exception of a pvAccess servlet, the pvAccess services of `mgmt` and `retrieval` answer, and a PV served over pvAccess is archived and retrieved.
+
+##### Dependencies And Decisions
+
+- D6 names the eight variables, the two defaults that differ from the library and the release.
+- The eight variables reach all four JVMs, because `archappl.conf` is common to the instances. With the defaults, the pvAccess servers of `mgmt` and `retrieval` listen on IPv4 only.
+- The default `EPICS_PVAS_INTF_ADDR_LIST` of the library is `0.0.0.0 [::] 224.0.0.128,1@127.0.0.1 [ff02::42:1],1@::1`. With it and `EPICS_PVA_ENABLE_IPV6=NO`, both servlets throw `Must have IPv6 enabled for IPv6 address!` at start (observed 2026-12-04T08:47Z on the guest of T5 under the plan of seven variables). The source release `2026-11` does not change this; the owner of the source repository moved the fix to the release after it (2026-12-04).
+- Observed 2026-12-04T08:56Z on the guest of T5, with `EPICS_PVAS_INTF_ADDR_LIST="0.0.0.0 224.0.0.128,1@127.0.0.1"` in `config.d` beside the seven variables: no servlet exception in the journal after the restart, `pvinfo` reaches `pvaMgmtService` and `pvaDataRetrievalService`, and the PV is archived and retrieved. This trial chose the default of the eighth variable; it is not a result of T5.
+- A site that sets `EPICS_PVA_ENABLE_IPV6=YES` and wants its pvAccess servers on IPv6 sets `EPICS_PVAS_INTF_ADDR_LIST` as well.
+- The rows of Verification Results were observed under the current plan on 2026-12-04 from 16:11Z; they replace the rows of the plan of seven variables.
+- This work does not depend on the source tag `2026-11`. M4 / Integrated Verification repeats T1 after M1, because another tag can carry another version of the library.
+
+##### Implementation Plan
+
+Plan Status: accepted
+Plan Acceptance: 2026-12-04
+Implementation Authorization: 2026-12-04
+Superseded Plan Artifacts: the plan of seven variables, accepted and authorized on 2026-12-04 and never committed; its T5 failed (observed 2026-12-04T08:47Z on the guest of T5 under the plan of seven variables), and its seven variables are part of the change of the current plan; the T5 method of the plan of eight variables before the owner limited the search of `pvinfo` to the guest on 2026-12-04, whose run of 16:26Z failed because another appliance on the test network answered the same names
+
+1. Add the eight variables and their descriptions to `configure/CONFIG_EPICSENV` after the `EPICS_CA_*` block; the description of `EPICS_PVA_ENABLE_IPV6` names the IPv4-only server list. T1 closes the names.
+2. Add the eight lines to `site-template/archappl.conf.in` and the eight substitutions to the rule `conf.archappl`. T2 closes the rendering.
+3. Add the check of the rendering to phase 1 and its line to `tests/README.md`. T2 and T4 close it.
+4. Generate `book/src/configure/variables.md` again with `bash book/scripts/generate-all.bash`. T3 closes it.
+5. Write the entry of `CHANGELOG.md` for the eight variables.
+6. Run T5 on a Debian 13 guest that the shipped SQLite installer installed from the changed checkout, with an empty `config.d`.
+
+##### Test Plan
+
+| Label | Layer | Method | Environment | Expected Result |
+| --- | --- | --- | --- | --- |
+| T1 | Names | `javap -p -c` of `org.epics.pva.PVASettings` from the `core-pva` jar under `WEB-INF/lib` of the built engine WAR; search the initializer for each of the eight names | The author's host with the source built at the selected `SRC_TAG` | The initializer loads each of the eight names as a string constant |
+| T2 | Rendering | One check in phase 1: `make conf.archappl` with the shipped defaults, then with `EPICS_PVA_ENABLE_IPV6=YES` on the Make command line. One mutation: without the substitution of `@EPICS_PVA_ENABLE_IPV6@` in the rule, the check fails | The author's host, a scratch copy of the checkout | The rendered file holds the eight lines with the defaults, then `EPICS_PVA_ENABLE_IPV6=YES`; the mutated copy fails the check |
+| T3 | Generated pages | `bash book/scripts/check-generated.bash`; `mdbook build book` | The author's host | No difference and a successful build |
+| T4 | Local suite | `EXPECTED_BRANCH=maven tests/run-all-tests.bash --local` | The author's host | Every local phase passes |
+| T5 | Installed appliance | One guest, the appliance installed by the shipped SQLite installer from the changed checkout, `config.d` empty, two starts. Start 1 with the defaults: read the eight variables from `/proc/<pid>/environ` of the four JVMs; list the UDP sockets of the engine, `mgmt` and `retrieval` JVMs with `ss -H -u -a -n -p`; search the journal of the service since the start for an exception of a pvAccess servlet; ask `pvaMgmtService` and `pvaDataRetrievalService` with `pvinfo` 10 times each, the search of `pvinfo` limited to the address of the guest (`EPICS_PVA_AUTO_ADDR_LIST=NO` and `EPICS_PVA_ADDR_LIST`), because another appliance on the test network serves the same names; archive a PV that an EPICS 7 soft IOC on the guest serves over pvAccess (name with the prefix `pva://`) and retrieve its samples. Start 2 with `EPICS_PVA_ENABLE_IPV6=YES` in `config.d`: list the UDP sockets of the engine JVM again | A Debian 13 guest with EPICS 7 for the soft IOC and `pvinfo` | Start 1: the eight variables in all four JVMs; the socket of the pvAccess search port 5076 in each of the three JVMs is bound to `0.0.0.0`; no servlet exception; each service answers 10 of 10; samples retrieved. Start 2: the socket of port 5076 in the engine JVM is bound to `*`, which shows that the socket check can fail |
+
+##### Verification Results
+
+| Label | Observed At | Environment | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| T1 | 2026-12-04T16:11Z | The author's host, `maven` at `23c7ef1` with the change uncommitted; the source built at the tag `2026-10` | Pass | `core-pva-5.0.5.jar` under `WEB-INF/lib` of the built engine WAR: the initializer of `org.epics.pva.PVASettings` loads each of the eight names once as a string constant |
+| T2 | 2026-12-04T17:10Z | The author's host, `maven` at `23c7ef1` with the change uncommitted | Pass | The five lines of the check P1.29 in the log of the run of T4: the eight defaults, the override `EPICS_PVA_ENABLE_IPV6=YES`, and the rule without the substitution, which the check sees |
+| T3 | 2026-12-04T17:07Z | The author's host, `maven` at `23c7ef1` with the change uncommitted | Pass | `bash book/scripts/check-generated.bash` and `mdbook build book` both ended with exit status 0 |
+| T4 | 2026-12-04T17:10Z | The author's host, `maven` at `23c7ef1` with the change uncommitted | Pass | `EXPECTED_BRANCH=maven tests/run-all-tests.bash --local` ended with exit status 0: `Phase 1: Logic (passed=285 failed=0)` and `Phase 2: Build wrapper (passed=14 failed=0)` |
+| T5 | 2026-12-04T16:50Z | A Debian 13.7 guest (2 vCPU, 4 GiB) that held an installation of the superseded plan, `maven` at `23c7ef1` with the change applied as a patch, the shipped SQLite installer run again with `--yes --tomcat existing`, the source at the tag `2026-10`, EPICS Base 7.0.10 for the soft IOC and `pvinfo` | Pass | Start 1 with the defaults and an empty `config.d` (16:47Z): the four JVMs hold the eight variables; the socket of port 5076 is bound to `0.0.0.0` in the engine, `mgmt` and `retrieval` JVMs; the journal since the start holds no servlet exception; `pvaMgmtService` and `pvaDataRetrievalService` each answered 10 of 10 with the search limited to the guest; `pva://M6:PVA:Counter` is `Being archived` with `usePVAccess` true and 61 samples of the last 60 seconds are retrieved. Start 2 with `EPICS_PVA_ENABLE_IPV6=YES` in `config.d` (16:49Z): the engine socket of port 5076 is bound to `*`, so the socket check can fail; both services answered 10 of 10 and the PV is archived. The earlier run of 16:26Z with an unlimited search failed, because another appliance on the test network answers the same two names: a packet capture showed one reply from the guest and two from that host for each search, and `pvinfo` timed out when a reply of that host came first |
+
+##### Closure Evidence
+
+- none
+
+##### GitHub Projection
+
+Title: Set the pvAccess environment of the instances
+Labels: none
+GitHub Milestone: none
+Observed State: none
+Observed Labels: none
+Observed Milestone: none
+Last Compared: never
+
 #### M4 - Release 2.0.2
 
 Origin: 2.0.2 / M4
@@ -298,7 +383,7 @@ Out of scope: a release of the source repository; a GitHub milestone, because no
 
 ##### Dependencies And Decisions
 
-- M1, M2 and M3 are Complete before the version changes.
+- M1, M2, M3 and M6 are Complete before the version changes.
 - D3 names the release number.
 - Release Verification 2 and Release Verification 3 run on the candidate before the version changes. The release commit differs from that candidate only in `CHANGELOG.md` and `README.md`, which Release Verification 4 shows; Release Verification 6 installs from the tag.
 - The release is made on `maven` without a release branch. The six-case matrix of Release Verification 3 and the two cases of Release Verification 6 follow the accepted checks of release 2.0.1. Both are parts of this plan and are accepted with it.
@@ -306,11 +391,11 @@ Out of scope: a release of the source repository; a GitHub milestone, because no
 ##### Implementation Plan
 
 Plan Status: accepted
-Plan Acceptance: 2026-12-03
-Implementation Authorization: 2026-12-03
-Superseded Plan Artifacts: none
+Plan Acceptance: 2026-12-04
+Implementation Authorization: 2026-12-04
+Superseded Plan Artifacts: the plan accepted on 2026-12-03, in the commit `23c7ef1986e8c1fabc03d57cbc4debace1797fb1`, which did not name M6; the plan accepted on 2026-12-04 and never committed, which named seven names of M6 / T1
 
-1. Run Release Verification 1 on the committed state after M1 to M3.
+1. Run Release Verification 1 on the committed state after M1, M2, M3 and M6.
 2. Run Release Verification 2 and Release Verification 3 on that candidate.
 3. Change the fields of Version Changes and commit them: Release Execution 1.
 4. Run Release Verification 4.
@@ -326,6 +411,7 @@ Superseded Plan Artifacts: none
 | M1 / T3 | A commit after M1 that changes `configure/`, `scripts/`, `site-template/`, `Makefile` or `tests/` | The local suite | Release Verification 2 | Every local phase passes on the candidate | pending |
 | M2 / T1 | A commit after the closure of M2 that changes a path of its Completion Criteria | The coverage of the changelog | Release Verification 2 | No commit of those paths in `2.0.1..<candidate>` is unmapped | pending |
 | M3 / T2 | A commit after M3 that changes `configure/RELEASE` or `book/` | The shown output of `SRC_TAG` and the book build | Release Verification 2 | The output equals the block of the page on the candidate | pending |
+| M6 / T1 | M1 changes `SRC_TAG`, and the built engine WAR can carry another version of `core-pva` | The names that `org.epics.pva.PVASettings` reads | Release Verification 2 | Each of the eight names is loaded by the initializer of the class in the WAR built at the candidate | pending |
 
 ##### Production Environment Tests
 
@@ -360,7 +446,7 @@ Superseded Plan Artifacts: none
 | Label | Layer | Timing | Method | Environment | Expected Result | Evidence Target |
 | --- | --- | --- | --- | --- | --- | --- |
 | Release Verification 1 | Version consistency | pre-change | The pre-checks of Version Changes; `make -s print-SRC_TAG`; `git status` of the candidate | The author's host, `maven` after M1 to M3 | The fields hold the Before values, `SRC_TAG` is `2026-11`, the tree is clean and equals `origin/maven` | The command output with the candidate commit |
-| Release Verification 2 | Integrated re-runs | pre-change | `bash book/scripts/check-generated.bash`; `mdbook build book`; `EXPECTED_BRANCH=maven tests/run-all-tests.bash --local`; `make -s print-SRC_TAG` against the block of `book/src/build/select-commit.md`; the mapping of M2 / T1 for the commits after the closure of M2 | The author's host, the candidate commit | No difference, a successful build, every local phase passes, the output equals the block, and no commit of the paths of M2 is unmapped | The run logs with the candidate commit |
+| Release Verification 2 | Integrated re-runs | pre-change | `bash book/scripts/check-generated.bash`; `mdbook build book`; `EXPECTED_BRANCH=maven tests/run-all-tests.bash --local`; `make -s print-SRC_TAG` against the block of `book/src/build/select-commit.md`; the mapping of M2 / T1 for the commits after the closure of M2; the names of M6 / T1 in the engine WAR built at the candidate | The author's host, the candidate commit | No difference, a successful build, every local phase passes, the output equals the block, no commit of the paths of M2 is unmapped, and the class loads each of the eight names | The run logs with the candidate commit |
 | Release Verification 3 | Installation and operation | pre-change | The six selected cases of `docs/README.vmtests.md` through the shipped VM driver | Six fresh guests, Debian 13 and Rocky Linux 8.10 | Every case ends with the verdict Passed | The evidence directory of each case |
 | Release Verification 4 | Version consistency | post-change | The post-checks of Version Changes; `git diff --stat <candidate> <release commit>` | The author's host, the release commit | The fields hold the Planned After values, and the release commit differs from the candidate of Release Verification 2 and Release Verification 3 only in the two files | The command output with the release commit |
 | Release Verification 5 | Release objects | post-release | `git ls-remote --tags origin refs/tags/2.0.2` with the peeled commit; `gh release view 2.0.2`; `gh run list --workflow book.yml --branch maven --limit 1` and the jobs of that run | `origin` and GitHub | The tag peels to the release commit and the release is published and latest. The latest run of the workflow `Appliance book` on `maven` succeeded in its three jobs; the release commit changes no path that starts the workflow, so that run belongs to an earlier commit of the candidate | The object identifiers and the run number |
