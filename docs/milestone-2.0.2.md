@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: jeonghanlee/epicsarchiverap-env; no GitHub milestone 2.0.2 and no open issue (observed 2026-12-03 via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1, M2 and M3 are accepted and their implementation is authorized (2026-12-03). M2, M6 and M7 are Complete. The plan of M4 names M7 since D7 and is accepted and its implementation is authorized (2026-12-04). No row is Ready. Every commit, push, tag and release object keeps its own authority. M1 is Blocked until the tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1). The state before the reset of 2026-12-03 is the commit named under History.
+Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1, M2 and M3 are accepted and their implementation is authorized (2026-12-03). M2, M6 and M7 are Complete. The plan of M4 names M7 since D7 and is accepted and its implementation is authorized (2026-12-04). No row is Ready. Every commit, push, tag and release object keeps its own authority. M1 is Blocked until the tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1). M8, the 903-PV day run on the version commit of the source release `2026-11`, was taken on 2026-12-05 (D8); its plan is accepted and its implementation is authorized (2026-12-05). The guest is delivered (G2 Complete) and M8 is In progress: continue with step 2 of its plan, the staging of the files and the installation on the guest. The state before the reset of 2026-12-03 is the commit named under History.
 
 ## Milestone
 
-Assigned work: 6 M rows and 1 G row. Complete 3, In progress 0, Not started 2, Blocked 1, Open gate 1. No row is Ready.
+Assigned work: 7 M rows and 2 G rows. Complete 4, In progress 1, Not started 2, Blocked 1, Open gate 1. No row is Ready.
 
 ### Work
 
@@ -23,6 +23,8 @@ Assigned work: 6 M rows and 1 G row. Complete 3, In progress 0, Not started 2, B
 | Documents | M3 | Update the statements that name the default source tag | Milestone | Not started | No | M1 | No hand-written statement names `2026-10` as the default of `SRC_TAG`; [detail](#m3---update-the-statements-that-name-the-default-source-tag) |
 | Configuration | M6 | Set the pvAccess environment of the instances | Milestone | Complete | No | D6 | `archappl.conf` carries eight pvAccess variables with `EPICS_PVA_ENABLE_IPV6=NO` and an IPv4-only `EPICS_PVAS_INTF_ADDR_LIST`, and an installed appliance starts its pvAccess servers and archives a PV over pvAccess on IPv4 only; [detail](#m6---set-the-pvaccess-environment-of-the-instances) |
 | Documents | M7 | Name pvAccess in the pages that describe the instance environment | Milestone | Complete | No | D7 | The three book pages that describe the environment of the instances name the pvAccess variables beside the Channel Access ones; [detail](#m7---name-pvaccess-in-the-pages-that-describe-the-instance-environment) |
+| Acceptance | G2 | Guest for the 903-PV day run is delivered | External gate | Complete | No | | The requesting session forwards the identity of one fresh guest and its read-only status command, and the guest answers a key login; [detail](#g2---guest-for-the-903-pv-day-run-is-delivered) |
+| Acceptance | M8 | Run the 903-PV day run on the version commit of source release 2026-11 | Milestone | In progress | No | G2, D8 | The record of the run with the result of every check is in `docs/reports` on `origin/maven`, and the requesting session holds the response; [detail](#m8---run-the-903-pv-day-run-on-the-version-commit-of-source-release-2026-11) |
 | Release | M4 | Release 2.0.2 | Milestone | Not started | No | M1, M2, M3, M6, M7, D3 | The annotated tag `2.0.2` and the GitHub release exist and every Release Verification row is Pass; [detail](#m4---release-202) |
 
 ### Decisions
@@ -36,6 +38,7 @@ Assigned work: 6 M rows and 1 G row. Complete 3, In progress 0, Not started 2, B
 | D5 | The assigned work of the release is four rows: the source tag, the changelog, the statements that name the default source tag, and the release itself. | 2026-12-03 |
 | D6 | The release also gives the instances eight pvAccess variables through `archappl.conf`: `EPICS_PVA_ADDR_LIST`, `EPICS_PVA_AUTO_ADDR_LIST`, `EPICS_PVA_NAME_SERVERS`, `EPICS_PVA_BROADCAST_PORT`, `EPICS_PVA_SERVER_PORT`, `EPICS_PVA_CONN_TMO`, `EPICS_PVA_ENABLE_IPV6` and `EPICS_PVAS_INTF_ADDR_LIST`. `EPICS_PVA_ENABLE_IPV6` is a Make variable with the default `NO`, and `EPICS_PVAS_INTF_ADDR_LIST` is a Make variable with the IPv4-only default `0.0.0.0 224.0.0.128,1@127.0.0.1`, because the source release `2026-11` does not start its pvAccess servers with `NO` and the default list of the library. The eighth variable was added on 2026-12-04 after M6 / T5 failed with seven. This adds a fifth work row to the four of D5. | 2026-12-04 |
 | D7 | The release also names pvAccess in the three book pages that describe the environment of the instances with Channel Access only. This adds a sixth work row. | 2026-12-04 |
+| D8 | This repository takes the 24-hour run of 903 PVs that the source repository asks for as the acceptance run of its release `2026-11` before the merge to `master`, and records it in `docs/reports`. The run comes before the source tag `2026-11`. This adds a seventh work row. | 2026-12-05 |
 
 ### Milestone Details
 
@@ -425,6 +428,117 @@ Superseded Plan Artifacts: none
 ##### GitHub Projection
 
 Title: Name pvAccess in the pages that describe the instance environment
+Labels: none
+GitHub Milestone: none
+Observed State: none
+Observed Labels: none
+Observed Milestone: none
+Last Compared: never
+
+#### G2 - Guest for the 903-PV day run is delivered
+
+Origin: 2.0.2 / G2
+GitHub Issue: none
+Status: Complete
+
+##### Summary
+
+The session of the source repository asked the session that owns the provisioner for one fresh guest for the run of M8: Debian 13, x86_64, 2 vCPU, 8 GiB of memory, 60 GiB of disk, no swap. That session is the requester of the guest and named the session of this repository as the only one that works on it. It forwards the identity of the guest and the read-only status command, and it sends the finished notice after this repository reports that its use of the guest is over. M8 starts on the guest only after the forward. This record does not hold the name or the address of the guest: the requesting session and the provisioning session hold them, and the read-only status command of the provisioner prints the address and the login.
+
+##### Completion Criteria
+
+- The requesting session has forwarded the identity of the guest and its read-only status command, and a key login to the guest succeeds.
+
+##### Verification Results
+
+| Observed At | Result | Evidence |
+| --- | --- | --- |
+| 2026-12-05 | Pending | The request for the run states that the provisioning session has not answered the guest request yet |
+| 2026-12-05T10:24Z | Pass | The requesting session forwarded the identity and the status command. The status command reports the guest running with SSH ready, and a key login as the admin account of the provisioner succeeded: `uname -m` prints `x86_64`, Debian 13.7, 2 vCPU, 7928 MiB of memory, no swap, a root filesystem of 59 GiB with 56 GiB free, sudo without a password, the time zone `America/Los_Angeles`, and HTTP 200 from GitHub and Maven Central |
+
+##### Closure Evidence
+
+- The forward and the login of 2026-12-05T10:24Z above. At the login the home folder of the account held only shell and SSH files; the provisioning session reports that nothing is installed on the guest.
+
+#### M8 - Run the 903-PV day run on the version commit of source release 2026-11
+
+Origin: 2.0.2 / M8
+Identity History: none
+GitHub Issue: none
+Status: In progress
+
+##### Summary
+
+The source repository jeonghanlee/epicsarchiverap-maven prepares its release `2026-11` on the branch `release-2026-11`. Its version commit is `86832e17e37ffdc857aa9e9228c1bb82dc5ed7a3` (observed 2026-12-05T10:15Z with `git ls-remote`: the branch is at that commit and no tag `2026-11` exists). Its session asked on 2026-12-05 for the 24-hour run of 903 PVs on an appliance that the installer of this repository builds from that commit, as the acceptance run before the merge to `master`. The procedure, the tools and the PV files are in `tests/soak-903pv`; the record of the run of 2026-11-20, `docs/reports/soak-903pv-20261120.md`, is the model of the record. D8 takes the run.
+
+##### Scope
+
+- One run by the procedure of `tests/soak-903pv/README.md` on one fresh guest: the installer of the newest commit of `maven` at the start of the run, `scripts/install-local-sqlite.bash` with `SRC_TAG` set to the version commit in the copy on the guest; the registration of 903 PVs; the collector for 24 hours; the measurements after the window.
+- The record `docs/reports/soak-903pv-<date of the registration>.md` and its results folder with a hash list, after the model of the run of 2026-11-20. The record names the installer commit, the source commit and the changed line of `configure/RELEASE`.
+- Observed values without a pass rule: memory, disk and CPU use of the guest in every cycle, the Tomcat version that the installer installs, `uname -m` of the guest, and the SHA-256 of the four built WARs beside the values of the bundle `aa-20261205-86832e17.tar.gz` that the requesting session states.
+- The response to the requesting session: the path and the commit of the record, the installer commit, the start and the end of the window in UTC, the result of each check, and the statement that the guest is no longer in use.
+
+Out of scope: a change of `configure/RELEASE` or of any shipped file in this repository (M1 selects the tag); a change of the tools or fixtures of `tests/soak-903pv`, unless the run cannot proceed without it, which is reported before it is made; the verdict on the release, which belongs to the owner of the source repository; the finished notice of the guest, which the requesting session sends; a second run.
+
+##### Completion Criteria
+
+- The record and its results folder are on `origin/maven`, and the record states the method and the result of each check of the pass condition of `tests/soak-903pv/README.md` and each observed value of the Scope.
+- `sha256sum -c` of the hash list of the results folder reports every file `OK`.
+- The requesting session holds the response of the Scope.
+
+##### Dependencies And Decisions
+
+- G2: Complete since 2026-12-05T10:24Z. The row was Blocked from its creation on 2026-12-05 until then and is In progress since step 1 of the plan ran.
+- D8 takes the run.
+- The run does not depend on M1 and changes no default: the pin to the version commit exists only in the copy on the guest. The source tag `2026-11` (G1) follows the merge that this run precedes.
+- The source at the version commit carries no fix for jeonghanlee/epicsarchiverap-maven#91, so the pvAccess defaults of M6 apply on the guest.
+- The requesting session states that the Maven workflow run 47492697550 on the version commit passed in its three jobs, and it states the size and the SHA-256 of the bundle and of its four WARs. These statements are not checked here; the record cites them as stated. The stated values: the bundle has 431950096 bytes and the SHA-256 `04537602af42f02849fb6d72ed744a93a42ab03fe4bfb2bb5a58170ac89a6223`; `mgmt.war` `e7171e8cd9b2d472a14a2e34b45621686ab503ec9af490f64f5983f72b12aac7`, `engine.war` `786a1deb035225cee26fda0619ab175976f186f0819fc020c9e2d964dc83267e`, `etl.war` `04969863d1a778ef4f1ff60e46e1f69bfee51a4f9d5fdad983dee19361e00bd0`, `retrieval.war` `4806d5c2f3b6b5161b1a51c9bdb08a8e24bf27b5125d058a1393a829d88ff338`.
+- The installer has no path for a prebuilt bundle, so the bundle is only the other side of the hash comparison. The built WARs carry the site id of the installer; the entry-by-entry comparison of `tools/compare-wars.py` needs the bundle file and is run only when the requesting session supplies it.
+- A check that fails is recorded as failed and reported to the owner and to the requesting session. The row then stays In progress; a rerun is a decision of the owners.
+
+##### Implementation Plan
+
+Plan Status: accepted
+Plan Acceptance: 2026-12-05
+Implementation Authorization: 2026-12-05
+Superseded Plan Artifacts: none
+
+The size of the run: one guest, one installation, one window of 24 hours with a collector cycle every 600 seconds from `T0` + 30 minutes to `T0` + 24 hours, one set of measurements after the window, and no planned rerun.
+
+1. Confirm G2: a key login, `uname -m`, the vCPU count, the memory, the disk and the absence of swap on the guest.
+2. Stage the files of step 2 of the procedure on the guest and install the appliance as step 3 says, from `git archive` of the newest commit of `maven`, with the pin to the version commit. T1 closes the installation.
+3. Hash the four built WARs and record them beside the stated values of the bundle.
+4. Start the IOC, read the 903 names, register them and note `T0`; wait until all 903 report `Being archived`.
+5. Check one collector cycle without evidence, schedule the collector and start the watchdog on the analysis host. T2 closes the window.
+6. After the window run the measurements of step 8 of the procedure. T3 closes them.
+7. Copy the run folder to the analysis host, write the record and the hash list. T4 closes the record. A second-person pass of the record precedes the commit.
+8. After the commit and the push, each under its own authority, send the response to the requesting session.
+
+##### Test Plan
+
+| Label | Layer | Method | Environment | Expected Result |
+| --- | --- | --- | --- | --- |
+| T1 | Installation | `bash scripts/install-local-sqlite.bash --plan`, then `-y`, in the copy of the installer commit with `SRC_TAG` set to the version commit; `git -C` of the source clone on the guest `rev-parse HEAD`; the units and the JVMs after the installation | The guest of G2 | The installer reports `Installation completed.`, the source clone is at `86832e17e37ffdc857aa9e9228c1bb82dc5ed7a3`, and the service is active with four JVMs |
+| T2 | Window | `tools/register.py`, `tools/poll_status.py 600`, then `tools/collect.py` as a transient user unit whose first cycle starts at `T0` + 30 minutes and whose last cycle starts at `T0` + 24 hours, with `<until>` set to `T0` + 24 hours + 10 minutes as step 6 of the procedure says; `tools/summarize.py 903 0` on the collector log | The guest of G2 with the soft IOC of `fixtures/ioc` | 903 PVs report `Being archived`; no error cycle; in every cycle C1 (units and four JVMs), C2 (903 archived), C3 (903 connected), C4 (six sample PVs at 99 percent or more), C5 (no dropped events) and C6 (no stale changing PV) pass |
+| T3 | After the window | `tools/final-measure.py <S> <E>` as root; `getInstanceMetrics`; `journalctl` of the health service for `T0` to `T0` + 24 hours with the time zone named | The guest of G2 | The whole-day retrieval of 16 PVs is complete (HTTP 200, at least 99 percent); the last closed hour of all 903 PVs is at least 99 percent, the 10 `deadband` PVs reported without a period rule; the folders show the earlier data in the MTS and only the latest hours in the STS; the health service has no `FAIL`, `ERROR`, `SKIP`, `STARTING` or `Failed` line |
+| T4 | Record | A read of the record against the collector log, the statistics, the output of `final-measure.py` and the Scope; `sha256sum -c` of the hash list | The author's host | Every stated value is the one in the kept results, every check and observed value of the Scope is present, and every file of the list is `OK` |
+
+##### Verification Results
+
+| Label | Observed At | Environment | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| T1 | Not run | The guest of G2 | Pending | none |
+| T2 | Not run | The guest of G2 | Pending | none |
+| T3 | Not run | The guest of G2 | Pending | none |
+| T4 | Not run | The author's host | Pending | none |
+
+##### Closure Evidence
+
+- none
+
+##### GitHub Projection
+
+Title: Run the 903-PV day run on the version commit of source release 2026-11
 Labels: none
 GitHub Milestone: none
 Observed State: none
