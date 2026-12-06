@@ -1,2 +1,7 @@
 * text=auto
 
+# Files whose SHA-256 is recorded or quoted keep their bytes (CRLF) in the repository.
+docs/reports/soak-903pv-20261120-evidence/soak-log.csv -text
+docs/reports/soak-903pv-20261205-evidence/soak-log.csv -text
+docs/reports/heap-array-cases-20261126/records/feeder-frames.log -text
+tests/soak-903pv/fixtures/pvs-all.csv -text
