@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: jeonghanlee/epicsarchiverap-env; no GitHub milestone 2.0.2 and no open issue (observed 2026-12-03 via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1, M2 and M3 are accepted and their implementation is authorized (2026-12-03). M2, M6 and M7 are Complete. The plan of M4 names M7 since D7 and is accepted and its implementation is authorized (2026-12-04). No row is Ready. Every commit, push, tag and release object keeps its own authority. M1 is Blocked until the tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1). M8, the 903-PV day run on the version commit of the source release `2026-11`, was taken on 2026-12-05 (D8); its plan is accepted and its implementation is authorized (2026-12-05). The guest is delivered (G2 Complete) and M8 is In progress: steps 1 to 7 of its plan ran: the window from the registration at 2026-12-05T10:40:00Z to the last cycle at 2026-12-06T10:40:35Z, the measurements after it, and the record `docs/reports/soak-903pv-20261205.md` with its results folder (T1 to T4 Pass). The record is not committed. The second-person pass of the record ran and its findings were applied. Continue with the commit and push of the record (each on the owner's trigger), and then step 8, the response to the requesting session; the times of the run are under Dependencies And Decisions of M8. The state before the reset of 2026-12-03 is the commit named under History.
+Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1, M2 and M3 are accepted and their implementation is authorized (2026-12-03). M2, M6, M7 and M8 are Complete. The plan of M4 names M7 since D7 and is accepted and its implementation is authorized (2026-12-04). No row is Ready. Every commit, push, tag and release object keeps its own authority. M1 is Blocked until the tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1). M8, the 903-PV day run on the version commit of the source release `2026-11`, was taken on 2026-12-05 (D8) and is Complete: the window ran from the registration at 2026-12-05T10:40:00Z to the last cycle at 2026-12-06T10:40:35Z, every check passed (T1 to T4 Pass), the record `docs/reports/soak-903pv-20261205.md` with its results folder is on `origin/maven`, and the requesting session holds the response. The next work is M1 after the tag `2026-11` exists (G1), then M3 and M4. The state before the reset of 2026-12-03 is the commit named under History.
 
 ## Milestone
 
-Assigned work: 7 M rows and 2 G rows. Complete 4, In progress 1, Not started 2, Blocked 1, Open gate 1. No row is Ready.
+Assigned work: 7 M rows and 2 G rows. Complete 5, Not started 2, Blocked 1, Open gate 1. No row is Ready.
 
 ### Work
 
@@ -24,7 +24,7 @@ Assigned work: 7 M rows and 2 G rows. Complete 4, In progress 1, Not started 2, 
 | Configuration | M6 | Set the pvAccess environment of the instances | Milestone | Complete | No | D6 | `archappl.conf` carries eight pvAccess variables with `EPICS_PVA_ENABLE_IPV6=NO` and an IPv4-only `EPICS_PVAS_INTF_ADDR_LIST`, and an installed appliance starts its pvAccess servers and archives a PV over pvAccess on IPv4 only; [detail](#m6---set-the-pvaccess-environment-of-the-instances) |
 | Documents | M7 | Name pvAccess in the pages that describe the instance environment | Milestone | Complete | No | D7 | The three book pages that describe the environment of the instances name the pvAccess variables beside the Channel Access ones; [detail](#m7---name-pvaccess-in-the-pages-that-describe-the-instance-environment) |
 | Acceptance | G2 | Guest for the 903-PV day run is delivered | External gate | Complete | No | | The requesting session forwards the identity of one fresh guest and its read-only status command, and the guest answers a key login; [detail](#g2---guest-for-the-903-pv-day-run-is-delivered) |
-| Acceptance | M8 | Run the 903-PV day run on the version commit of source release 2026-11 | Milestone | In progress | No | G2, D8 | The record of the run with the result of every check is in `docs/reports` on `origin/maven`, and the requesting session holds the response; [detail](#m8---run-the-903-pv-day-run-on-the-version-commit-of-source-release-2026-11) |
+| Acceptance | M8 | Run the 903-PV day run on the version commit of source release 2026-11 | Milestone | Complete | No | G2, D8 | The record of the run with the result of every check is in `docs/reports` on `origin/maven`, and the requesting session holds the response; [detail](#m8---run-the-903-pv-day-run-on-the-version-commit-of-source-release-2026-11) |
 | Release | M4 | Release 2.0.2 | Milestone | Not started | No | M1, M2, M3, M6, M7, D3 | The annotated tag `2.0.2` and the GitHub release exist and every Release Verification row is Pass; [detail](#m4---release-202) |
 
 ### Decisions
@@ -465,7 +465,7 @@ The session of the source repository asked the session that owns the provisioner
 Origin: 2.0.2 / M8
 Identity History: none
 GitHub Issue: none
-Status: In progress
+Status: Complete
 
 ##### Summary
 
@@ -488,7 +488,7 @@ Out of scope: a change of `configure/RELEASE` or of any shipped file in this rep
 
 ##### Dependencies And Decisions
 
-- G2: Complete since 2026-12-05T10:24Z. The row was Blocked from its creation on 2026-12-05 until then and is In progress since step 1 of the plan ran.
+- G2: Complete since 2026-12-05T10:24Z. M8 was Blocked from its creation on 2026-12-05 until then, and it was In progress from step 1 of the plan until its closure.
 - D8 takes the run.
 - The run does not depend on M1 and changes no default: the pin to the version commit exists only in the copy on the guest. The source tag `2026-11` (G1) follows the merge that this run precedes.
 - The source at the version commit carries no fix for jeonghanlee/epicsarchiverap-maven#91, so the pvAccess defaults of M6 apply on the guest.
@@ -536,7 +536,8 @@ The size of the run: one guest, one installation, one window of 24 hours with a 
 
 ##### Closure Evidence
 
-- none
+- The record `docs/reports/soak-903pv-20261205.md` and its results folder are on `origin/maven` since the commit `087903a`; the commit `fa70b10` stores the collector logs, the PV table and the feeder log of the earlier reports with their original line ends, so that `sha256sum -c SHA256SUMS` in each of `docs/reports/soak-903pv-20261120-evidence`, `docs/reports/soak-903pv-20261205-evidence`, `docs/reports/heap-array-cases-20261126` and `tests/soak-903pv` reports every file `OK` in a fresh extract of `HEAD` (observed 2026-12-06 after the push: 5, 5, 55 and 19 files).
+- The response of the Scope went to the requesting session on 2026-12-06T19:02Z with the outcome `completed`: the path of the record, the installer commit, the window, the result of each check and the statement that this session no longer uses the guest. The verdict on the release stays with the owner of the source repository. The guest stays with its provisioning session.
 
 ##### GitHub Projection
 
