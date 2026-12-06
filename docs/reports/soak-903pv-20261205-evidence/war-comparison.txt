@@ -1,0 +1,40 @@
+== mgmt.war: first entries=926 second entries=929; first size=107749739 second size=107770880
+  configuration files: 3
+   only in second: WEB-INF/classes/appliances.xml  first=None second=[(2753987995, 639)]
+   CRC or size differs: WEB-INF/classes/archappl.properties  first=[(1226538745, 13918)] second=[(3298069706, 8211)]
+   CRC or size differs: WEB-INF/classes/policies.py  first=[(202898785, 6597)] second=[(2342994747, 9617)]
+  UI files and logos: 9
+   CRC or size differs: ui/archive.html  first=[(2886401751, 6335)] second=[(3188701193, 6402)]
+   only in second: ui/comm/img/LBNLLogo.png  first=None second=[(1744903365, 24325)]
+   only in second: ui/comm/img/als.ico  first=None second=[(839246339, 1150)]
+   CRC or size differs: ui/external.html  first=[(143006999, 4125)] second=[(3726189601, 4192)]
+   CRC or size differs: ui/help.html  first=[(2158127188, 19942)] second=[(4076062431, 20009)]
+   CRC or size differs: ui/index.html  first=[(3510318435, 12848)] second=[(2498230495, 12915)]
+   CRC or size differs: ui/operations.html  first=[(4036234816, 7616)] second=[(1119540590, 7683)]
+   CRC or size differs: ui/retrieval.html  first=[(2532899073, 4899)] second=[(3755232860, 4966)]
+   CRC or size differs: ui/system.html  first=[(120625011, 3439)] second=[(110059624, 3506)]
+  everything else: 0
+== engine.war: first entries=825 second entries=826; first size=107376825 second size=107375367
+  configuration files: 3
+   only in second: WEB-INF/classes/appliances.xml  first=None second=[(2753987995, 639)]
+   CRC or size differs: WEB-INF/classes/archappl.properties  first=[(1226538745, 13918)] second=[(3298069706, 8211)]
+   CRC or size differs: WEB-INF/classes/policies.py  first=[(202898785, 6597)] second=[(2342994747, 9617)]
+  UI files and logos: 0
+  everything else: 0
+== etl.war: first entries=825 second entries=826; first size=107376859 second size=107375401
+  configuration files: 3
+   only in second: WEB-INF/classes/appliances.xml  first=None second=[(2753987995, 639)]
+   CRC or size differs: WEB-INF/classes/archappl.properties  first=[(1226538745, 13918)] second=[(3298069706, 8211)]
+   CRC or size differs: WEB-INF/classes/policies.py  first=[(202898785, 6597)] second=[(2342994747, 9617)]
+  UI files and logos: 0
+  everything else: 0
+== retrieval.war: first entries=894 second entries=897; first size=107748371 second size=107769255
+  configuration files: 3
+   only in second: WEB-INF/classes/appliances.xml  first=None second=[(2753987995, 639)]
+   CRC or size differs: WEB-INF/classes/archappl.properties  first=[(1226538745, 13918)] second=[(3298069706, 8211)]
+   CRC or size differs: WEB-INF/classes/policies.py  first=[(202898785, 6597)] second=[(2342994747, 9617)]
+  UI files and logos: 3
+   only in second: ui/comm/img/LBNLLogo.png  first=None second=[(1744903365, 24325)]
+   only in second: ui/comm/img/als.ico  first=None second=[(839246339, 1150)]
+   CRC or size differs: ui/viewer/archViewer.html  first=[(980863526, 9675)] second=[(3292172654, 9745)]
+  everything else: 0

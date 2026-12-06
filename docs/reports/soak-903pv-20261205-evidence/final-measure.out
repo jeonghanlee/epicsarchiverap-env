@@ -1,0 +1,47 @@
+observation start 2026-12-06T17:20:44Z
+versions: {"etl_version": "Archiver Appliance Version 86832e17, built 2026-12-05", "mgmt_version": "Archiver Appliance Version 86832e17, built 2026-12-05", "retrieval_version": "Archiver Appliance Version 86832e17, built 2026-12-05", "engine_version": "Archiver Appliance Version 86832e17, built 2026-12-05"}
+appliance: Archiver Appliance Version 86832e17, built 2026-12-05
+retrieval RSS before: 424 MB at 2026-12-06T17:20:44Z
+--- (a) six sample PVs: window 2026-12-05T10:42:00Z .. 2026-12-06T10:41:00Z (86340 s)
+  2026-12-06T17:20:44Z AASOAK:L1:CH001 status=200 complete=True events=86341 expected=86340 ratio=1.0000 MB=7.0 s=0.0 ok 
+  2026-12-06T17:20:44Z AASOAK:L2:CH300 status=200 complete=True events=86341 expected=86340 ratio=1.0000 MB=7.0 s=0.0 ok 
+  2026-12-06T17:20:44Z AASOAK:FAST:CH01 status=200 complete=True events=863401 expected=863400 ratio=1.0000 MB=69.7 s=0.3 ok 
+  2026-12-06T17:20:45Z AASOAK:L2F:CH100 status=200 complete=True events=863401 expected=863400 ratio=1.0000 MB=69.7 s=0.3 ok 
+  2026-12-06T17:20:45Z AASOAK:SLOW:CH01 status=200 complete=True events=8635 expected=8634 ratio=1.0001 MB=0.7 s=0.0 ok 
+  2026-12-06T17:20:51Z AASOAK:L2WF:CH01 status=200 complete=True events=86341 expected=86340 ratio=1.0000 MB=653.4 s=6.2 ok 
+--- (b) ten more PVs: window 2026-12-05T10:42:00Z .. 2026-12-06T10:41:00Z (86340 s)
+  2026-12-06T17:20:51Z AASOAK:L1:CH100 status=200 complete=True events=86341 expected=86340 ratio=1.0000 MB=7.0 s=0.0 ok 
+  2026-12-06T17:20:51Z AASOAK:L1:CH400 status=200 complete=True events=86341 expected=86340 ratio=1.0000 MB=7.0 s=0.0 ok 
+  2026-12-06T17:20:51Z AASOAK:L2:CH001 status=200 complete=True events=86341 expected=86340 ratio=1.0000 MB=7.0 s=0.0 ok 
+  2026-12-06T17:20:51Z AASOAK:L2:CH150 status=200 complete=True events=86341 expected=86340 ratio=1.0000 MB=7.0 s=0.0 ok 
+  2026-12-06T17:20:51Z AASOAK:L2F:CH001 status=200 complete=True events=863401 expected=863400 ratio=1.0000 MB=69.7 s=0.2 ok 
+  2026-12-06T17:20:51Z AASOAK:L2F:CH050 status=200 complete=True events=863401 expected=863400 ratio=1.0000 MB=69.7 s=0.2 ok 
+  2026-12-06T17:20:58Z AASOAK:L2WF:CH02 status=200 complete=True events=86341 expected=86340 ratio=1.0000 MB=653.4 s=6.7 ok 
+  2026-12-06T17:21:05Z AASOAK:L2WF:CH03 status=200 complete=True events=86341 expected=86340 ratio=1.0000 MB=653.4 s=6.7 ok 
+  2026-12-06T17:21:05Z AASOAK:FAST:CH10 status=200 complete=True events=863401 expected=863400 ratio=1.0000 MB=69.7 s=0.2 ok 
+  2026-12-06T17:21:05Z AASOAK:SLOW:CH10 status=200 complete=True events=8635 expected=8634 ratio=1.0001 MB=0.7 s=0.0 ok 
+retrieval RSS after: 425 MB at 2026-12-06T17:21:05Z
+--- (c) store folders of the sample PVs (STS, MTS, LTS)
+  AASOAK:L1:CH001 STS: files=3 bytes=186198 CH001:2026_12_06_15.pb .. CH001:2026_12_06_17.pb
+  AASOAK:L1:CH001 MTS: files=2 bytes=2242567 CH001:2026_12_05.pb .. CH001:2026_12_06.pb
+  AASOAK:L1:CH001 LTS: not readable (FileNotFoundError)
+  AASOAK:L2:CH300 STS: files=3 bytes=186203 CH300:2026_12_06_15.pb .. CH300:2026_12_06_17.pb
+  AASOAK:L2:CH300 MTS: files=2 bytes=2242548 CH300:2026_12_05.pb .. CH300:2026_12_06.pb
+  AASOAK:L2:CH300 LTS: not readable (FileNotFoundError)
+  AASOAK:FAST:CH01 STS: files=3 bytes=1836752 CH01:2026_12_06_15.pb .. CH01:2026_12_06_17.pb
+  AASOAK:FAST:CH01 MTS: files=2 bytes=22125970 CH01:2026_12_05.pb .. CH01:2026_12_06.pb
+  AASOAK:FAST:CH01 LTS: not readable (FileNotFoundError)
+  AASOAK:L2F:CH100 STS: files=3 bytes=1842853 CH100:2026_12_06_15.pb .. CH100:2026_12_06_17.pb
+  AASOAK:L2F:CH100 MTS: files=2 bytes=22201334 CH100:2026_12_05.pb .. CH100:2026_12_06.pb
+  AASOAK:L2F:CH100 LTS: not readable (FileNotFoundError)
+  AASOAK:SLOW:CH01 STS: files=3 bytes=18688 CH01:2026_12_06_15.pb .. CH01:2026_12_06_17.pb
+  AASOAK:SLOW:CH01 MTS: files=2 bytes=224598 CH01:2026_12_05.pb .. CH01:2026_12_06.pb
+  AASOAK:SLOW:CH01 LTS: not readable (FileNotFoundError)
+  AASOAK:L2WF:CH01 STS: files=3 bytes=67903419 CH01:2026_12_06_15.pb .. CH01:2026_12_06_17.pb
+  AASOAK:L2WF:CH01 MTS: files=2 bytes=818006587 CH01:2026_12_05.pb .. CH01:2026_12_06.pb
+  AASOAK:L2WF:CH01 LTS: not readable (FileNotFoundError)
+  storage metrics: [{"available_space_percent": "68.68", "name": "STS", "total_space": "58.85", "time_copy_data_into_store": "NaN", "available_space": "40.42", "time_copy_data_into_store_percent": "NaN"}, {"available_space_percent": "68.68", "name": "MTS", "total_space": "58.85", "time_copy_data_into_store": "0.78", "available_space": "40.42", "time_copy_data_into_store_percent": "0"}, {"available_space_percent": "68.68", "name": "LTS", "total_space": "58.85", "time_copy_data_into_store": "0.14", "available_space": "40.42", "time_copy_data_into_store_percent": "0"}]
+--- (e) all 903 PVs, last closed hour 2026-12-06T16:00:00Z .. 2026-12-06T17:00:00Z observed from 2026-12-06T17:21:05Z
+  PVs below 99% (period rule): 0
+  deadband group (change-driven, no period rule): 10 PVs, events min=59 max=74
+observation end 2026-12-06T17:21:12Z
