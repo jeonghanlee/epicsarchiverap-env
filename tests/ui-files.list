@@ -51,6 +51,7 @@ staticcontent/js/aa/chart/gestures.js
 staticcontent/js/aa/chart/layout.js
 staticcontent/js/aa/chart/legend.js
 staticcontent/js/aa/chart/options.js
+staticcontent/js/aa/chart/profile.js
 staticcontent/js/aa/chart/projection.js
 staticcontent/js/aa/chart/scales.js
 staticcontent/js/aa/chart/series.js

@@ -13,7 +13,7 @@ An assignment with `:=` is evaluated once, where it is written. An assignment wi
 | `APPNAME` | `:=` | `epicsarchiverap-maven` | Name of the appliance; it names the installation directory, the source repository and the systemd units. |
 | `SRC_URL` | `=` | `https://github.com/jeonghanlee` | Address of the account or organization that holds the source repository. |
 | `SRC_NAME` | `:=` | `${APPNAME}` | Name of the source repository. |
-| `SRC_TAG` | `:=` | `2026-10` | SRC_TAG names the tag of the source release that the installer fetches and builds. origin/master follows the branch tip; a bare branch name keeps an outdated local branch. |
+| `SRC_TAG` | `:=` | `2026-11` | SRC_TAG names the tag of the source release that the installer fetches and builds. origin/master follows the branch tip; a bare branch name keeps an outdated local branch. |
 
 ## Variables set in configure/CONFIG_SITE
 

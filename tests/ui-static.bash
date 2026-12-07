@@ -211,6 +211,8 @@ while IFS= read -r page; do
         case "${reference}" in
             comm/*) shared="staticcontent/${reference#comm/}" ;;
             ../comm/*) shared="staticcontent/${reference#../comm/}" ;;
+            # The build copies the menu script of the management pages to ui/js, beside the viewer folder.
+            ../js/menu.js) shared="mgmt/staticcontent/js/menu.js" ;;
         esac
         reference_key="${reference#../}"
         if [[ -f "${UI}/${resolved}" || -f "${UI}/${shared}" || "${SOURCE_FILES}" == *" ${reference_key} "* ]]; then
