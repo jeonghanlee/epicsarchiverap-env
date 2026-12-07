@@ -21,7 +21,7 @@ For every configuration database:
 - `configure/CONFIG_SITE.local` absent, or holding only the generated `include` line of a shipped preset. When the file holds anything else, the installer stops with status 1, also with `--plan`. Keep site settings in `../CONFIG_SITE.local`. The prerequisites of [Reinstall or upgrade an appliance](reinstall.md#prerequisites) describe the check and the recovery.
 - A source clone without changes to tracked files and without untracked files. The generated site folder and ignored build outputs are allowed; an ignored file under `src` or `.mvn` stops the installer.
 - The changes on the host and the network access that [Changes that the installer makes on the host](host-changes.md) lists.
-- Optional: an exported `EPICS_BASE` with `softIoc` and `caget`, for the soft input/output controller (IOC) test that the installer offers. Without it, the answer `y` to the test question stops the installer before it changes anything.
+- Optional: an exported `EPICS_BASE` with `softIoc` and `caget`, for the soft input/output controller (IOC) test that the installer offers; [Prepare EPICS Base without compiling](prepare-epics-base.md) installs it. Without it, the answer `y` to the test question stops the installer before it changes anything.
 
 With `--skip-packages`, the host must already have the JDK under `JAVA_HOME` and the other commands that the installer checks: `sudo`, `flock`, `curl`, `jq`, `unzip`, `sha512sum`, `systemctl` and `timeout`, plus `sqlite3`, `lsof` and `runuser` for SQLite or `mysql` for MariaDB. A host without Tomcat, or a run with `--tomcat replace`, also needs `wget`, which the installer does not check.
 

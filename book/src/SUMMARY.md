@@ -15,6 +15,7 @@
 # Install and verify an appliance
 
 - [Prepare the host for the appliance](install/prepare-host.md)
+- [Prepare EPICS Base without compiling](install/prepare-epics-base.md)
 - [Install an appliance with SQLite or MariaDB](install/appliance.md)
 - [Archive a test PV and check the stored samples](install/verify-pv.md)
 - [Reinstall or upgrade an appliance](install/reinstall.md)

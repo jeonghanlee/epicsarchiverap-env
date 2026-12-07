@@ -8,7 +8,7 @@ This page proves that a running appliance acquires, stores and returns data. The
 - The commands `curl`, `jq`, `timeout`, `date`, `awk`, `nohup`, `mktemp`, `mkdir`, `ln` and `cp`. The script stops with `Required executable not found: <tool>` when one is missing.
 - A running appliance, with the address of the `mgmt` bpl endpoint and the address of the retrieval application. With the default settings they are `http://localhost:17665/mgmt/bpl` and `http://localhost:17668/retrieval`.
 - The source clone of the appliance, `epicsarchiverap-maven-src` in the root of this checkout. The script reads `docs/book/src/samples/getDataToCsv.bash` from it; it is the third argument of step 2.
-- Experimental Physics and Industrial Control System (EPICS) Base with `softIoc` and `caget`, either exported as `EPICS_BASE` or named with `--epics-bin <epics_bin_dir>`.
+- Experimental Physics and Industrial Control System (EPICS) Base with `softIoc` and `caget`, either exported as `EPICS_BASE` or named with `--epics-bin <epics_bin_dir>`. [Prepare EPICS Base without compiling](prepare-epics-base.md) installs it.
 
 ## Steps
 
