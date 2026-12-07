@@ -5,7 +5,7 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 The source repository's POM defines build artifact names; this changelog records
 changes to the environment repository.
 
-## [Unreleased]
+## [2.0.2] - 2026-12-07
 
 ### Added
 - Local runtime environment overrides: `make install` creates the directory `config.d` beside `archappl.conf` under `AA_INSTALL_LOCATION` and installs the loader `archappl-config.bash`. The control script `archappl.bash` and the generated `startup.sh`, `shutdown.sh` and `run.sh` load `archappl.conf` and then every `config.d/*.conf` in bytewise file-name order. The files hold Bash assignments, and a reinstall keeps them. An unreadable or invalid file stops a start before an instance is touched (`ERROR: configuration preflight failed; no instance was touched`), and the health check reports `unreadable-or-invalid-configuration` or `configuration-load-failed`. See "Local runtime environment" in the book (`book/src/configure/runtime-environment.md`).
