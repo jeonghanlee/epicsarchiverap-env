@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: jeonghanlee/epicsarchiverap-env; no GitHub milestone 2.0.2 and no open issue (observed 2026-12-03 via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1, M2 and M3 are accepted and their implementation is authorized (2026-12-03). M2, M6, M7 and M8 are Complete. The plan of M4 names M7 since D7 and is accepted and its implementation is authorized (2026-12-04). Every commit, push, tag and release object keeps its own authority. The tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1 Complete, observed 2026-12-06T22:40Z), so M1 is Complete: its checks T1 to T4 passed and its change is on `origin/maven` as `3b315d0` (observed 2026-12-07T08:10Z). M8, the 903-PV day run on the version commit of the source release `2026-11`, was taken on 2026-12-05 (D8) and is Complete: the window ran from the registration at 2026-12-05T10:40:00Z to the last cycle at 2026-12-06T10:40:35Z, every check passed (T1 to T4 Pass), the record `docs/reports/soak-903pv-20261205.md` with its results folder is on `origin/maven`, and the requesting session holds the response. M3 is Ready; the next work is M3, then M4. The state before the reset of 2026-12-03 is the commit named under History.
+Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1, M2 and M3 are accepted and their implementation is authorized (2026-12-03). M2, M6, M7 and M8 are Complete. The plan of M4 names M7 since D7 and is accepted and its implementation is authorized (2026-12-04). Every commit, push, tag and release object keeps its own authority. The tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1 Complete, observed 2026-12-06T22:40Z), so M1 is Complete: its checks T1 to T4 passed and its change is on `origin/maven` as `3b315d0` (observed 2026-12-07T08:10Z). M8, the 903-PV day run on the version commit of the source release `2026-11`, was taken on 2026-12-05 (D8) and is Complete: the window ran from the registration at 2026-12-05T10:40:00Z to the last cycle at 2026-12-06T10:40:35Z, every check passed (T1 to T4 Pass), the record `docs/reports/soak-903pv-20261205.md` with its results folder is on `origin/maven`, and the requesting session holds the response. M3 is Complete: its checks T1 and T2 passed and its change is on `origin/maven` as `c4556cf` (observed 2026-12-07T08:36Z). M4 is Ready; the next work is M4. The state before the reset of 2026-12-03 is the commit named under History.
 
 ## Milestone
 
-Assigned work: 7 M rows and 2 G rows. Complete 7, Not started 2. M3 is the one Ready row.
+Assigned work: 7 M rows and 2 G rows. Complete 8, Not started 1. M4 is the one Ready row.
 
 ### Work
 
@@ -20,12 +20,12 @@ Assigned work: 7 M rows and 2 G rows. Complete 7, Not started 2. M3 is the one R
 | Source | G1 | Source tag 2026-11 exists | External gate | Complete | No | | The tag `2026-11` is published in jeonghanlee/epicsarchiverap-maven; [detail](#g1---source-tag-2026-11-exists) |
 | Source | M1 | Select the source tag 2026-11 | Milestone | Complete | No | G1, D4 | `SRC_TAG` is `2026-11`, the generated pages match the source at that tag, and the local suite passes; [detail](#m1---select-the-source-tag-2026-11) |
 | Documents | M2 | Complete the changelog since 2.0.1 | Milestone | Complete | No | | `[Unreleased]` of `CHANGELOG.md` holds every change since `2.0.1` that a user of the repository sees; [detail](#m2---complete-the-changelog-since-201) |
-| Documents | M3 | Update the statements that name the default source tag | Milestone | Not started | Yes | M1 | No hand-written statement names `2026-10` as the default of `SRC_TAG`; [detail](#m3---update-the-statements-that-name-the-default-source-tag) |
+| Documents | M3 | Update the statements that name the default source tag | Milestone | Complete | No | M1 | No hand-written statement names `2026-10` as the default of `SRC_TAG`; [detail](#m3---update-the-statements-that-name-the-default-source-tag) |
 | Configuration | M6 | Set the pvAccess environment of the instances | Milestone | Complete | No | D6 | `archappl.conf` carries eight pvAccess variables with `EPICS_PVA_ENABLE_IPV6=NO` and an IPv4-only `EPICS_PVAS_INTF_ADDR_LIST`, and an installed appliance starts its pvAccess servers and archives a PV over pvAccess on IPv4 only; [detail](#m6---set-the-pvaccess-environment-of-the-instances) |
 | Documents | M7 | Name pvAccess in the pages that describe the instance environment | Milestone | Complete | No | D7 | The three book pages that describe the environment of the instances name the pvAccess variables beside the Channel Access ones; [detail](#m7---name-pvaccess-in-the-pages-that-describe-the-instance-environment) |
 | Acceptance | G2 | Guest for the 903-PV day run is delivered | External gate | Complete | No | | The requesting session forwards the identity of one fresh guest and its read-only status command, and the guest answers a key login; [detail](#g2---guest-for-the-903-pv-day-run-is-delivered) |
 | Acceptance | M8 | Run the 903-PV day run on the version commit of source release 2026-11 | Milestone | Complete | No | G2, D8 | The record of the run with the result of every check is in `docs/reports` on `origin/maven`, and the requesting session holds the response; [detail](#m8---run-the-903-pv-day-run-on-the-version-commit-of-source-release-2026-11) |
-| Release | M4 | Release 2.0.2 | Milestone | Not started | No | M1, M2, M3, M6, M7, D3 | The annotated tag `2.0.2` and the GitHub release exist and every Release Verification row is Pass; [detail](#m4---release-202) |
+| Release | M4 | Release 2.0.2 | Milestone | Not started | Yes | M1, M2, M3, M6, M7, D3 | The annotated tag `2.0.2` and the GitHub release exist and every Release Verification row is Pass; [detail](#m4---release-202) |
 
 ### Decisions
 
@@ -39,6 +39,7 @@ Assigned work: 7 M rows and 2 G rows. Complete 7, Not started 2. M3 is the one R
 | D6 | The release also gives the instances eight pvAccess variables through `archappl.conf`: `EPICS_PVA_ADDR_LIST`, `EPICS_PVA_AUTO_ADDR_LIST`, `EPICS_PVA_NAME_SERVERS`, `EPICS_PVA_BROADCAST_PORT`, `EPICS_PVA_SERVER_PORT`, `EPICS_PVA_CONN_TMO`, `EPICS_PVA_ENABLE_IPV6` and `EPICS_PVAS_INTF_ADDR_LIST`. `EPICS_PVA_ENABLE_IPV6` is a Make variable with the default `NO`, and `EPICS_PVAS_INTF_ADDR_LIST` is a Make variable with the IPv4-only default `0.0.0.0 224.0.0.128,1@127.0.0.1`, because the source release `2026-11` does not start its pvAccess servers with `NO` and the default list of the library. The eighth variable was added on 2026-12-04 after M6 / T5 failed with seven. This adds a fifth work row to the four of D5. | 2026-12-04 |
 | D7 | The release also names pvAccess in the three book pages that describe the environment of the instances with Channel Access only. This adds a sixth work row. | 2026-12-04 |
 | D8 | This repository takes the 24-hour run of 903 PVs that the source repository asks for as the acceptance run of its release `2026-11` before the merge to `master`, and records it in `docs/reports`. The run comes before the source tag `2026-11`. This adds a seventh work row. | 2026-12-05 |
+| D9 | The links of `docs/README.md` and `docs/README.interface.md` to the interface pages of the source name the tag `2026-11`, and M3 changes them with the statements of the default source tag. | 2026-12-07 |
 
 ### Milestone Details
 
@@ -220,16 +221,17 @@ Last Compared: never
 Origin: 2.0.2 / M3
 Identity History: none
 GitHub Issue: none
-Status: Not started
+Status: Complete
 
 ##### Summary
 
-Hand-written statements name `2026-10` as the default of `SRC_TAG`: `book/src/index.md`, `book/src/appendix/glossary.md` (two rows), `book/src/build/select-commit.md` (the output of `make -s print-SRC_TAG`) and `docs/README.install.md` (observed 2026-12-03 at `23ba2b0`). After M1 they name a tag that is not the default.
+Hand-written statements name `2026-10` as the default of `SRC_TAG`: `book/src/index.md`, `book/src/appendix/glossary.md` (two rows), `book/src/build/select-commit.md` (the output of `make -s print-SRC_TAG`) and `docs/README.install.md` (observed 2026-12-03 at `23ba2b0`). After M1 they name a tag that is not the default. A search of 2026-12-07 at `4370d5e` found six more places: `book/src/build/build-wars.md` (an output block), the last paragraph of `book/src/build/select-commit.md`, `book/src/install/reinstall.md`, `book/src/install/appliance.md` (the `Source pin` line of the output of `bash scripts/install-local-sqlite.bash --plan --skip-packages`) and the links of `docs/README.md` and `docs/README.interface.md` to the interface pages of the source at the tag `2026-10`.
 
 ##### Scope
 
 - The statements above, and any other hand-written statement of `README.md`, `docs/README*.md` and `book/src` that names the default source tag.
 - The output block of `book/src/build/select-commit.md`, taken from a run of the command after M1.
+- The output blocks of `book/src/build/build-wars.md` and `book/src/install/appliance.md`, taken from a run after M1, and the links of `docs/README.md` and `docs/README.interface.md` to the interface pages of the source (D9).
 
 Out of scope: the generated pages (M1); `CHANGELOG.md`, whose released sections keep the tag of their release; the release link and the clone command of `README.md` (M4); a statement that cites a source commit as the evidence of a recorded run.
 
@@ -242,6 +244,7 @@ Out of scope: the generated pages (M1); `CHANGELOG.md`, whose released sections 
 ##### Dependencies And Decisions
 
 - M1: the statements change after `SRC_TAG` changes, so that the shown output comes from a run.
+- D9 adds the links to the interface pages of the source to the scope.
 
 ##### Implementation Plan
 
@@ -265,12 +268,13 @@ Superseded Plan Artifacts: none
 
 | Label | Observed At | Environment | Result | Evidence |
 | --- | --- | --- | --- | --- |
-| T1 | Not run | The author's host | Pending | none |
-| T2 | Not run | The author's host | Pending | none |
+| T1 | 2026-12-07T08:37Z | The author's host, `maven` at `c4556cf` | Pass | `grep -rn '2026-10' README.md docs/README*.md book/src` printed two matches, `date: 2026-10-18` in `docs/README.policies.md` and in `docs/README.DataJourney.md`; both are front matter dates and none states the default of `SRC_TAG` |
+| T2 | 2026-12-07T08:34Z (plan); 2026-12-07T08:37Z (other checks) | The author's host; mdBook 0.5.4 in the container image `jeonghanlee/mdbook@sha256:480b2425d49b1bac977ae1d1c5431594f1aa0ccfa5ac3d54e221ecd89ad96a82` | Pass | `make -s print-SRC_TAG` printed `2026-11`, the block of `select-commit.md` and of `build-wars.md`; `bash scripts/install-local-sqlite.bash --plan --skip-packages` exited 0 and printed `Source pin: 2026-11`, and its other lines equal the block of `appliance.md` once the checkout path is `<checkout>`, except four lines about an existing Tomcat that this host adds; `mdbook build book` wrote the book and printed no ERROR; `bash book/scripts/check-generated.bash` printed `current` for every page |
 
 ##### Closure Evidence
 
-- none
+- The commit `c4556cf5494ba75500c9a2a3d1cfa16820b39896` holds the nine files `book/src/appendix/glossary.md`, `book/src/build/build-wars.md`, `book/src/build/select-commit.md`, `book/src/index.md`, `book/src/install/appliance.md`, `book/src/install/reinstall.md`, `docs/README.install.md`, `docs/README.interface.md` and `docs/README.md`. After `git push`, `git fetch` and `git rev-parse HEAD origin/maven` printed that commit for both (observed 2026-12-07T08:36Z, upstream `origin/maven`).
+- The four lines about an existing Tomcat in the output of the installer plan depend on the host and are not in the block of `appliance.md`.
 
 ##### GitHub Projection
 
