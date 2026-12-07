@@ -7,20 +7,20 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: jeonghanlee/epicsarchiverap-env; no GitHub milestone 2.0.2 and no open issue (observed 2026-12-03 via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1, M2 and M3 are accepted and their implementation is authorized (2026-12-03). M2, M6, M7 and M8 are Complete. The plan of M4 names M7 since D7 and is accepted and its implementation is authorized (2026-12-04). No row is Ready. Every commit, push, tag and release object keeps its own authority. M1 is Blocked until the tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1). M8, the 903-PV day run on the version commit of the source release `2026-11`, was taken on 2026-12-05 (D8) and is Complete: the window ran from the registration at 2026-12-05T10:40:00Z to the last cycle at 2026-12-06T10:40:35Z, every check passed (T1 to T4 Pass), the record `docs/reports/soak-903pv-20261205.md` with its results folder is on `origin/maven`, and the requesting session holds the response. The next work is M1 after the tag `2026-11` exists (G1), then M3 and M4. The state before the reset of 2026-12-03 is the commit named under History.
+Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1, M2 and M3 are accepted and their implementation is authorized (2026-12-03). M2, M6, M7 and M8 are Complete. The plan of M4 names M7 since D7 and is accepted and its implementation is authorized (2026-12-04). Every commit, push, tag and release object keeps its own authority. The tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1 Complete, observed 2026-12-06T22:40Z), so M1 is Complete: its checks T1 to T4 passed and its change is on `origin/maven` as `3b315d0` (observed 2026-12-07T08:10Z). M8, the 903-PV day run on the version commit of the source release `2026-11`, was taken on 2026-12-05 (D8) and is Complete: the window ran from the registration at 2026-12-05T10:40:00Z to the last cycle at 2026-12-06T10:40:35Z, every check passed (T1 to T4 Pass), the record `docs/reports/soak-903pv-20261205.md` with its results folder is on `origin/maven`, and the requesting session holds the response. M3 is Ready; the next work is M3, then M4. The state before the reset of 2026-12-03 is the commit named under History.
 
 ## Milestone
 
-Assigned work: 7 M rows and 2 G rows. Complete 5, Not started 2, Blocked 1, Open gate 1. No row is Ready.
+Assigned work: 7 M rows and 2 G rows. Complete 7, Not started 2. M3 is the one Ready row.
 
 ### Work
 
 | Group | ID | Work unit | Type | Status | Ready | Deps | Done when / Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Source | G1 | Source tag 2026-11 exists | External gate | Open | No | | The tag `2026-11` is published in jeonghanlee/epicsarchiverap-maven; [detail](#g1---source-tag-2026-11-exists) |
-| Source | M1 | Select the source tag 2026-11 | Milestone | Blocked | No | G1, D4 | `SRC_TAG` is `2026-11`, the generated pages match the source at that tag, and the local suite passes; [detail](#m1---select-the-source-tag-2026-11) |
+| Source | G1 | Source tag 2026-11 exists | External gate | Complete | No | | The tag `2026-11` is published in jeonghanlee/epicsarchiverap-maven; [detail](#g1---source-tag-2026-11-exists) |
+| Source | M1 | Select the source tag 2026-11 | Milestone | Complete | No | G1, D4 | `SRC_TAG` is `2026-11`, the generated pages match the source at that tag, and the local suite passes; [detail](#m1---select-the-source-tag-2026-11) |
 | Documents | M2 | Complete the changelog since 2.0.1 | Milestone | Complete | No | | `[Unreleased]` of `CHANGELOG.md` holds every change since `2.0.1` that a user of the repository sees; [detail](#m2---complete-the-changelog-since-201) |
-| Documents | M3 | Update the statements that name the default source tag | Milestone | Not started | No | M1 | No hand-written statement names `2026-10` as the default of `SRC_TAG`; [detail](#m3---update-the-statements-that-name-the-default-source-tag) |
+| Documents | M3 | Update the statements that name the default source tag | Milestone | Not started | Yes | M1 | No hand-written statement names `2026-10` as the default of `SRC_TAG`; [detail](#m3---update-the-statements-that-name-the-default-source-tag) |
 | Configuration | M6 | Set the pvAccess environment of the instances | Milestone | Complete | No | D6 | `archappl.conf` carries eight pvAccess variables with `EPICS_PVA_ENABLE_IPV6=NO` and an IPv4-only `EPICS_PVAS_INTF_ADDR_LIST`, and an installed appliance starts its pvAccess servers and archives a PV over pvAccess on IPv4 only; [detail](#m6---set-the-pvaccess-environment-of-the-instances) |
 | Documents | M7 | Name pvAccess in the pages that describe the instance environment | Milestone | Complete | No | D7 | The three book pages that describe the environment of the instances name the pvAccess variables beside the Channel Access ones; [detail](#m7---name-pvaccess-in-the-pages-that-describe-the-instance-environment) |
 | Acceptance | G2 | Guest for the 903-PV day run is delivered | External gate | Complete | No | | The requesting session forwards the identity of one fresh guest and its read-only status command, and the guest answers a key login; [detail](#g2---guest-for-the-903-pv-day-run-is-delivered) |
@@ -46,7 +46,7 @@ Assigned work: 7 M rows and 2 G rows. Complete 5, Not started 2, Blocked 1, Open
 
 Origin: 2.0.2 / G1
 GitHub Issue: none
-Status: Open
+Status: Complete
 
 ##### Summary
 
@@ -61,17 +61,18 @@ The release of the source repository jeonghanlee/epicsarchiverap-maven is in pre
 | Observed At | Result | Evidence |
 | --- | --- | --- |
 | 2026-12-03 | Pending | `git ls-remote` printed the tags `2026-10`, `Ahsoka` and `NewHope` and no tag `2026-11`; the branches `master` and `release-2026-11` were both at `6066b2807e49a5f362c4c9eed7303ee6d5fa3ce6` |
+| 2026-12-06T22:40Z | Pass | `git ls-remote --tags https://github.com/jeonghanlee/epicsarchiverap-maven.git refs/tags/2026-11 refs/tags/2026-11^{}` printed the tag object `4c7d29c0cfa912986be8eb8f25c1c8bf475a84df` and the peeled commit `0f6d1ccaf756d2364142134bc539d0109a3cbfa1` |
 
 ##### Closure Evidence
 
-- none
+- The tag `2026-11` is annotated with the message `Release 2026-11` and peels to the merge commit `0f6d1ccaf756d2364142134bc539d0109a3cbfa1` (observed 2026-12-06T22:40Z with the `git ls-remote` of the row above and the GitHub API read of the tag object). The version commit `86832e17e37ffdc857aa9e9228c1bb82dc5ed7a3` of M8 is 6 commits behind that merge commit, so the tag contains it.
 
 #### M1 - Select the source tag 2026-11
 
 Origin: 2.0.2 / M1
 Identity History: none
 GitHub Issue: none
-Status: Blocked
+Status: Complete
 
 ##### Summary
 
@@ -95,7 +96,7 @@ Out of scope: a change of the source repository; the hand-written statements tha
 
 ##### Dependencies And Decisions
 
-- G1: the tag does not exist yet. Blocked since 2026-12-03; resume as Not started.
+- G1: Complete since 2026-12-06T22:40Z. M1 was Blocked from 2026-12-03 until then and resumes as Not started.
 - D4 names the tag and the gate.
 
 ##### Implementation Plan
@@ -126,14 +127,16 @@ Superseded Plan Artifacts: none
 
 | Label | Observed At | Environment | Result | Evidence |
 | --- | --- | --- | --- | --- |
-| T1 | Not run | The author's host | Pending | none |
-| T2 | Not run | The author's host | Pending | none |
-| T3 | Not run | The author's host | Pending | none |
-| T4 | Not run | The author's host | Pending | none |
+| T1 | 2026-12-07T07:12Z | The author's host, `maven` checkout | Pass | `make -s print-SRC_TAG` printed `2026-11`; `git -C <SRC_PATH> fetch --tags origin` and `make srcupdate` ran, and `make srcupdate` printed `HEAD is now at 0f6d1cca Merge release-2026-11: Release 2026-11`; `git -C <SRC_PATH> rev-parse HEAD` printed `0f6d1ccaf756d2364142134bc539d0109a3cbfa1`, equal to the peeled commit that `git ls-remote --tags https://github.com/jeonghanlee/epicsarchiverap-maven.git 'refs/tags/2026-11^{}'` printed; `git -C <SRC_PATH> describe --tags` printed `2026-11` |
+| T2 | 2026-12-06T23:02Z (build); 2026-12-07T07:09Z (check) | The author's host; mdBook 0.5.4 (`mdbook --version` printed `v0.5.4`) in the container image `jeonghanlee/mdbook@sha256:480b2425d49b1bac977ae1d1c5431594f1aa0ccfa5ac3d54e221ecd89ad96a82` | Pass | `bash book/scripts/generate-all.bash` changed `book/src/configure/variables.md` (the `SRC_TAG` row); `bash book/scripts/check-generated.bash` printed `current` for the five generated pages and exited 0; `mdbook build book` finished without an error |
+| T3 | 2026-12-06T23:05Z | The author's host | Pass | The third run of `EXPECTED_BRANCH=maven tests/run-all-tests.bash --local` exited 0. The first run failed on `archive.html`, which references `comm/js/aa/chart/profile.js`, a file that `tests/ui-files.list` did not name. The second run failed on `archViewer.html`, whose `../js/menu.js` `tests/ui-static.bash` did not resolve. Both are repository-side test gaps and are fixed in the same change (`tests/ui-files.list`, `tests/ui-static.bash`) |
+| T4 | 2026-12-07T06:56Z | The author's host, the toolchain of `configure/CONFIG_SITE`; `make build` run by the owner with the `sudo` password | Pass | `epicsarchiverap-maven-src/target` holds `aa-20261207-0f6d1cca-mgmt.war` (107770880 bytes), `-engine.war` (107375367), `-etl.war` (107375401) and `-retrieval.war` (107769255), written 2026-12-07T06:56:45Z to 06:56:48Z; the name carries the commit `0f6d1cca` of the tag. The first attempt stopped at `conf.storage` because `sudo` asked for a password |
 
 ##### Closure Evidence
 
-- none
+- The commit `3b315d0f0ca6251fe2909c1780aa3c51c9bfc992` holds `configure/RELEASE`, the regenerated `book/src/configure/variables.md`, the entry of `CHANGELOG.md`, and the two test files `tests/ui-files.list` and `tests/ui-static.bash`. After `git push`, `git fetch` and `git rev-parse HEAD origin/maven` printed that commit for both (observed 2026-12-07T08:10Z, upstream `origin/maven`).
+- T1 to T4 are Pass on the files of that commit. The two test files are changes of this repository that the source at `2026-11` requires for the local suite (Scope, last item).
+- `book/src/interface/judgements.md` and `book/src/configure/policy-parameters.md` are unchanged by the regeneration; `book/scripts/check-generated.bash` reports them `current`.
 
 ##### GitHub Projection
 
