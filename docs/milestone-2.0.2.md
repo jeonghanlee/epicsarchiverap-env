@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: jeonghanlee/epicsarchiverap-env; no GitHub milestone 2.0.2 and no open issue (observed 2026-12-03 via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1, M2 and M3 are accepted and their implementation is authorized (2026-12-03). M2, M6, M7 and M8 are Complete. The plan of M4 names M7 since D7 and is accepted and its implementation is authorized (2026-12-04). Every commit, push, tag and release object keeps its own authority. The tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1 Complete, observed 2026-12-06T22:40Z), so M1 is Complete: its checks T1 to T4 passed and its change is on `origin/maven` as `3b315d0` (observed 2026-12-07T08:10Z). M8, the 903-PV day run on the version commit of the source release `2026-11`, was taken on 2026-12-05 (D8) and is Complete: the window ran from the registration at 2026-12-05T10:40:00Z to the last cycle at 2026-12-06T10:40:35Z, every check passed (T1 to T4 Pass), the record `docs/reports/soak-903pv-20261205.md` with its results folder is on `origin/maven`, and the requesting session holds the response. M3 is Complete: its checks T1 and T2 passed and its change is on `origin/maven` as `c4556cf` (observed 2026-12-07T08:36Z). M4 is In progress: the version change `a477b3f`, the annotated tag `2.0.2` and the GitHub release 2.0.2 exist on `origin` (2026-12-07), and Release Verification 1 to 6 passed. The next work is Release Verification 7 and the closure of M4, each under its own authority. The state before the reset of 2026-12-03 is the commit named under History.
+Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1, M2 and M3 are accepted and their implementation is authorized (2026-12-03). M2, M6, M7 and M8 are Complete. The plan of M4 names M7 since D7 and is accepted and its implementation is authorized (2026-12-04). Every commit, push, tag and release object keeps its own authority. The tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1 Complete, observed 2026-12-06T22:40Z), so M1 is Complete: its checks T1 to T4 passed and its change is on `origin/maven` as `3b315d0` (observed 2026-12-07T08:10Z). M8, the 903-PV day run on the version commit of the source release `2026-11`, was taken on 2026-12-05 (D8) and is Complete: the window ran from the registration at 2026-12-05T10:40:00Z to the last cycle at 2026-12-06T10:40:35Z, every check passed (T1 to T4 Pass), the record `docs/reports/soak-903pv-20261205.md` with its results folder is on `origin/maven`, and the requesting session holds the response. M3 is Complete: its checks T1 and T2 passed and its change is on `origin/maven` as `c4556cf` (observed 2026-12-07T08:36Z). M4 is Complete: the version change `a477b3f`, the annotated tag `2.0.2` and the GitHub release 2.0.2 exist on `origin` (2026-12-07), and Release Verification 1 to 7 passed, so the release 2.0.2 is released. No work row is open and no next release line exists (D10); the next work starts when the owner names a line, and its canonical document is then created through `milestone-tracking`. The state before the reset of 2026-12-03 is the commit named under History.
 
 ## Milestone
 
-Assigned work: 7 M rows and 2 G rows. Complete 8, In progress 1. No row is Ready.
+Assigned work: 7 M rows and 2 G rows. Complete 9. No row is Ready.
 
 ### Work
 
@@ -25,7 +25,7 @@ Assigned work: 7 M rows and 2 G rows. Complete 8, In progress 1. No row is Ready
 | Documents | M7 | Name pvAccess in the pages that describe the instance environment | Milestone | Complete | No | D7 | The three book pages that describe the environment of the instances name the pvAccess variables beside the Channel Access ones; [detail](#m7---name-pvaccess-in-the-pages-that-describe-the-instance-environment) |
 | Acceptance | G2 | Guest for the 903-PV day run is delivered | External gate | Complete | No | | The requesting session forwards the identity of one fresh guest and its read-only status command, and the guest answers a key login; [detail](#g2---guest-for-the-903-pv-day-run-is-delivered) |
 | Acceptance | M8 | Run the 903-PV day run on the version commit of source release 2026-11 | Milestone | Complete | No | G2, D8 | The record of the run with the result of every check is in `docs/reports` on `origin/maven`, and the requesting session holds the response; [detail](#m8---run-the-903-pv-day-run-on-the-version-commit-of-source-release-2026-11) |
-| Release | M4 | Release 2.0.2 | Milestone | In progress | No | M1, M2, M3, M6, M7, D3 | The annotated tag `2.0.2` and the GitHub release exist and every Release Verification row is Pass; [detail](#m4---release-202) |
+| Release | M4 | Release 2.0.2 | Milestone | Complete | No | M1, M2, M3, M6, M7, D3 | The annotated tag `2.0.2` and the GitHub release exist and every Release Verification row is Pass; [detail](#m4---release-202) |
 
 ### Decisions
 
@@ -40,6 +40,7 @@ Assigned work: 7 M rows and 2 G rows. Complete 8, In progress 1. No row is Ready
 | D7 | The release also names pvAccess in the three book pages that describe the environment of the instances with Channel Access only. This adds a sixth work row. | 2026-12-04 |
 | D8 | This repository takes the 24-hour run of 903 PVs that the source repository asks for as the acceptance run of its release `2026-11` before the merge to `master`, and records it in `docs/reports`. The run comes before the source tag `2026-11`. This adds a seventh work row. | 2026-12-05 |
 | D9 | The links of `docs/README.md` and `docs/README.interface.md` to the interface pages of the source name the tag `2026-11`, and M3 changes them with the statements of the default source tag. | 2026-12-07 |
+| D10 | The release line 2.0.2 closes without a next release line. No canonical document is created until the owner names the next line. | 2026-12-07 |
 
 ### Milestone Details
 
@@ -561,7 +562,7 @@ Last Compared: never
 Origin: 2.0.2 / M4
 Identity History: none
 GitHub Issue: none
-Status: In progress
+Status: Complete
 
 ##### Summary
 
@@ -583,6 +584,7 @@ Out of scope: a release of the source repository; a GitHub milestone, because no
 ##### Dependencies And Decisions
 
 - M1, M2, M3, M6 and M7 are Complete before the version changes.
+- D10 records that the line closes without a next release line.
 - D3 names the release number.
 - Release Verification 2 and Release Verification 3 run on the candidate before the version changes. The release commit differs from that candidate in `CHANGELOG.md` and `README.md` and in no path outside `docs/`, which Release Verification 4 shows; Release Verification 6 installs from the tag.
 - The release is made on `maven` without a release branch. The six-case matrix of Release Verification 3 and the two cases of Release Verification 6 follow the accepted checks of release 2.0.1. Both are parts of this plan and are accepted with it.
@@ -638,7 +640,7 @@ Superseded Plan Artifacts: the plan accepted on 2026-12-04, in the commit `d95a5
 | 3 | Create the annotated tag `2.0.2` on the release commit | Tag create scope | A local annotated tag object that peels to the release commit | The tag object `25326840795c13cc7161c5fb81a342ac454db15a`, message `epicsarchiverap-env 2.0.2`, 2026-12-07T16:39Z; `git cat-file -t` printed `tag` and `git rev-parse 'refs/tags/2.0.2^{commit}'` printed `a477b3f89a1a3a154257bbdb5da3ffebdb9027d0` |
 | 4 | Push `refs/tags/2.0.2` to `origin` | Tag push scope | The remote tag object equals the local one | `git ls-remote --tags origin refs/tags/2.0.2 'refs/tags/2.0.2^{}'` printed the object `25326840795c13cc7161c5fb81a342ac454db15a` and the peeled commit `a477b3f89a1a3a154257bbdb5da3ffebdb9027d0`, after the tag push that followed 2026-12-07T16:39Z |
 | 5 | Create the GitHub release `2.0.2` whose notes are the `2.0.2` section of `CHANGELOG.md` | Release scope, after the exact command is previewed | A published release, no draft and no prerelease, that references the tag | `gh release create 2.0.2 --title 2.0.2 --notes-file work/release-notes-2.0.2.md --verify-tag` printed https://github.com/jeonghanlee/epicsarchiverap-env/releases/tag/2.0.2; `gh release view` printed `isDraft` false, `isPrerelease` false, `tagName` `2.0.2`, published 2026-12-07T16:41:24Z |
-| 6 | Record the closure and the next entry point in this register, commit and push | Commit/add scope and Push scope | The register reads released, with the evidence of every row | pending |
+| 6 | Record the closure and the next entry point in this register, commit and push | Commit/add scope and Push scope | The register reads released, with the evidence of every row | The closure commit that holds this register on `maven`; `git log -1 --format=%H -- docs/milestone-2.0.2.md` prints its hash, and after the push `git fetch` and `git rev-parse HEAD origin/maven` print it for both |
 
 ##### Release Verification Plan
 
@@ -662,11 +664,13 @@ Superseded Plan Artifacts: the plan accepted on 2026-12-04, in the commit `d95a5
 | Release Verification 4 | 2026-12-07T16:43Z | The author's host, the release commit `a477b3f` | Pass | `CHANGELOG.md` line 8 reads `## [2.0.2] - 2026-12-07`, line 43 `## [2.0.1] - 2026-10-28` and line 108 `## [2.0.0] - 2026-09-28`; `grep -n -o -E '2\.0\.[12]' README.md` printed only `2.0.2` (three times on line 7, once on line 14) and line 14 reads `git clone --branch 2.0.2`; `git diff --stat bda4207 a477b3f` listed `CHANGELOG.md`, `README.md` and `docs/milestone-2.0.2.md`, and `git diff --name-only` found no path outside those and `docs/` |
 | Release Verification 5 | 2026-12-07T16:43Z | `origin` and GitHub | Pass | `git ls-remote --tags origin refs/tags/2.0.2 'refs/tags/2.0.2^{}'` printed the tag object `25326840795c13cc7161c5fb81a342ac454db15a` and the peeled commit `a477b3f89a1a3a154257bbdb5da3ffebdb9027d0`; `gh release view 2.0.2` printed `isDraft` false and `isPrerelease` false, and `gh release list` marked 2.0.2 `Latest`; the latest run of `Appliance book` on `maven` is number 31 (`c4556cf`, 2026-12-07T08:36Z) and its jobs `generated`, `build` and `deploy` all ended `success`; `git diff --name-only c4556cf a477b3f` lists only `CHANGELOG.md`, `README.md` and `docs/milestone-2.0.2.md`, none of which starts the workflow |
 | Release Verification 6 | 2026-12-07T17:42Z to 17:50Z | Two fresh guests, Debian 13 and Rocky Linux 8.10, 2 vCPU, 4 GiB memory, 30 GiB disk; the checkout of the tag `2.0.2` (`a477b3f89a1a3a154257bbdb5da3ffebdb9027d0`) and the source `2026-11` (`0f6d1ccaf756d2364142134bc539d0109a3cbfa1`); EPICS Base 7.0.10 from the tag `1.5.0` of EPICS-env-distribution | Pass | On each guest: `git clone --branch 2.0.2` checked out the tag, which peels to the commit `a477b3f` (Release Verification 5); `bash scripts/install-local-sqlite.bash --plan --skip-packages` printed the plan of the page, with the Tomcat lines that the page names for a host without Tomcat; `bash scripts/install-local-sqlite.bash` without `--skip-packages` ended with `INSTALL_STATUS=0` after 7 minutes 44 seconds on Debian 13 and 6 minutes 59 seconds on Rocky Linux 8.10, and printed `Installation completed. All required installation checks passed.`, `health PRESENT all-four-processes-verified; application-readiness-not-checked` and `PV acquisition, storage and retrieval: PASS` (Debian 13: 4 stored samples, Rocky Linux 8.10: 3), with the answers `y` to the soft IOC test question, `y` to the installation question and `1` to `Select [1/2]:`; the installer printed `Appliance service: PASS (epicsarchiverap-maven.service)` and the appliance reported the version `0f6d1cca`. EPICS Base was prepared by the commands of the page `book/src/install/prepare-epics-base.md` (`abce3b2` on `maven`, not part of the tag `2.0.2`, whose pages hold no such procedure), and those commands ran on both guests with exit status 0. The evidence stays on the author's host under `work/rv6/out/`: install log of Debian 13 `97716faf`, of Rocky Linux 8.10 `a6028382`, PV evidence folder of Debian 13 `c2c7070d`, of Rocky Linux 8.10 `46d2a2a3` (leading 8 characters of the SHA-256; the repository holds only the hashes) |
-| Release Verification 7 | Not run | GitHub and the register | Pending | none |
+| Release Verification 7 | 2026-12-07T19:18Z for the tracker; the entry point was read after its edit the same day | GitHub and the register | Pass | `gh api 'repos/jeonghanlee/epicsarchiverap-env/milestones?state=open' --jq length` printed `0`; `gh issue list --state open --json number,title` printed `[]`; the entry point of this register states that the release 2.0.2 is released and that no next release line exists (D10); the register is in the closure commit of Release Execution 6 |
 
 ##### Closure Evidence
 
-- none
+- The release commit is `a477b3f89a1a3a154257bbdb5da3ffebdb9027d0`; the annotated tag `2.0.2` (object `25326840795c13cc7161c5fb81a342ac454db15a`) peels to it, and the GitHub release 2.0.2 references that tag (observed 2026-12-07, Release Execution 1 to 5 and Release Verification 5).
+- Release Verification 1 to 7 are Pass with the evidence in Release Verification Results. The tracker holds no open milestone and no open issue (observed 2026-12-07T19:18Z, Release Verification 7).
+- The release has no next release line (D10), so no further canonical document exists yet.
 
 ##### GitHub Projection
 
