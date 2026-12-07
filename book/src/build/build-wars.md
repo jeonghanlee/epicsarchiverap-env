@@ -33,7 +33,7 @@ This page produces the four web application archive (WAR) files of the appliance
    The first command prints the reference and the second prints the same commit twice. After the fetch and `make srcupdate` above, the commit is the commit that the reference names, in this form:
 
    ```text
-   2026-10
+   2026-11
    <commit_hash>
    <commit_hash>
    ```

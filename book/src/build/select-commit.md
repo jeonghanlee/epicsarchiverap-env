@@ -18,7 +18,7 @@ The value `SRC_TAG` in `configure/RELEASE` names the commit, tag or branch of th
    The command prints the source reference:
 
    ```text
-   2026-10
+   2026-11
    ```
 
 2. Write the value into `configure/RELEASE.local`, which Git ignores. `configure/RELEASE` includes this file, and `../RELEASE.local` next to the checkout, at its end. The command appends, so a file that already holds other settings keeps them.
@@ -52,4 +52,4 @@ The value `SRC_TAG` in `configure/RELEASE` names the commit, tag or branch of th
 
 The command `git -C epicsarchiverap-maven-src rev-parse HEAD` prints the commit of that value. A one-time override without a file is the Make command-line form, for example `make -s SRC_TAG=<commit_tag_or_branch> print-SRC_TAG`.
 
-To return to the default, remove the line `SRC_TAG:=...` from `configure/RELEASE.local` and from `../RELEASE.local`; `make -s print-SRC_TAG` prints `2026-10` again.
+To return to the default, remove the line `SRC_TAG:=...` from `configure/RELEASE.local` and from `../RELEASE.local`; `make -s print-SRC_TAG` prints `2026-11` again.

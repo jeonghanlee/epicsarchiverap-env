@@ -48,7 +48,7 @@ For MariaDB only:
    Before installation, offer the optional soft IOC test and validate exported EPICS_BASE, softIoc and caget.
    Repository: <checkout>
    OS: debian13
-   Source pin: 2026-10
+   Source pin: 2026-11
    Install: /opt/epicsarchiverap-maven
    Backend: sqlite
    SQLite: /arch/config/archappl.sqlite

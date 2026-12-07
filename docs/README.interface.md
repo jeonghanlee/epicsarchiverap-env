@@ -4,7 +4,7 @@ The management web interface of the appliance (the Browse PVs page, the Archive 
 source repository `jeonghanlee/epicsarchiverap-maven`. Its pages, what each judgement shows and its starting values,
 the limits it keeps and the browsers it supports are described there:
 
-- [The management interface pages](https://github.com/jeonghanlee/epicsarchiverap-maven/blob/2026-10/docs/book/src/interface.md)
+- [The management interface pages](https://github.com/jeonghanlee/epicsarchiverap-maven/blob/2026-11/docs/book/src/interface.md)
 
 ## What this repository keeps
 
