@@ -7,7 +7,7 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: jeonghanlee/epicsarchiverap-env; no GitHub milestone 2.0.2 and no open issue (observed 2026-12-03 via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1, M2 and M3 are accepted and their implementation is authorized (2026-12-03). M2, M6, M7 and M8 are Complete. The plan of M4 names M7 since D7 and is accepted and its implementation is authorized (2026-12-04). Every commit, push, tag and release object keeps its own authority. The tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1 Complete, observed 2026-12-06T22:40Z), so M1 is Complete: its checks T1 to T4 passed and its change is on `origin/maven` as `3b315d0` (observed 2026-12-07T08:10Z). M8, the 903-PV day run on the version commit of the source release `2026-11`, was taken on 2026-12-05 (D8) and is Complete: the window ran from the registration at 2026-12-05T10:40:00Z to the last cycle at 2026-12-06T10:40:35Z, every check passed (T1 to T4 Pass), the record `docs/reports/soak-903pv-20261205.md` with its results folder is on `origin/maven`, and the requesting session holds the response. M3 is Complete: its checks T1 and T2 passed and its change is on `origin/maven` as `c4556cf` (observed 2026-12-07T08:36Z). M4 is Complete: the version change `a477b3f`, the annotated tag `2.0.2` and the GitHub release 2.0.2 exist on `origin` (2026-12-07), and Release Verification 1 to 7 passed, so the release 2.0.2 is released. No work row of the release is open and no next release line exists (D10); the Backlog holds M5 (Deferred) and M9 (Complete); the next work starts when the owner names a line, and its canonical document is then created through `milestone-tracking`. The state before the reset of 2026-12-03 is the commit named under History.
+Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1, M2 and M3 are accepted and their implementation is authorized (2026-12-03). M2, M6, M7 and M8 are Complete. The plan of M4 names M7 since D7 and is accepted and its implementation is authorized (2026-12-04). Every commit, push, tag and release object keeps its own authority. The tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1 Complete, observed 2026-12-06T22:40Z), so M1 is Complete: its checks T1 to T4 passed and its change is on `origin/maven` as `3b315d0` (observed 2026-12-07T08:10Z). M8, the 903-PV day run on the version commit of the source release `2026-11`, was taken on 2026-12-05 (D8) and is Complete: the window ran from the registration at 2026-12-05T10:40:00Z to the last cycle at 2026-12-06T10:40:35Z, every check passed (T1 to T4 Pass), the record `docs/reports/soak-903pv-20261205.md` with its results folder is on `origin/maven`, and the requesting session holds the response. M3 is Complete: its checks T1 and T2 passed and its change is on `origin/maven` as `c4556cf` (observed 2026-12-07T08:36Z). M4 is Complete: the version change `a477b3f`, the annotated tag `2.0.2` and the GitHub release 2.0.2 exist on `origin` (2026-12-07), and Release Verification 1 to 7 passed, so the release 2.0.2 is released. No work row of the release is open and no next release line exists (D10); the Backlog holds M5 (Deferred), M9 (Complete) and M10 (Not started); the next work starts when the owner names a line, and its canonical document is then created through `milestone-tracking`. The state before the reset of 2026-12-03 is the commit named under History.
 
 ## Milestone
 
@@ -684,7 +684,7 @@ Last Compared: never
 
 ## Backlog
 
-M5 and M9 are unassigned; M5 is Deferred and M9 is Complete. Backlog rows are excluded from the release tally.
+M5, M9 and M10 are unassigned; M5 is Deferred, M9 is Complete and M10 is Not started. Backlog rows are excluded from the release tally.
 
 ### Work
 
@@ -692,6 +692,7 @@ M5 and M9 are unassigned; M5 is Deferred and M9 is Complete. Backlog rows are ex
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Storage | M5 | LTS retrieval pre-processing (`pp`) | Milestone | Deferred | No | D1, D2 | D2 defers this work on 2026-11-09 because actual pp usage is unknown. Reviewed draft retained; a new dated resumption decision is required; [detail](#m5---lts-retrieval-pre-processing-pp) |
 | Documents | M9 | Link the EPICS Base preparation page from the install guide | Milestone | Complete | No | | `docs/README.install.md` names `book/src/install/prepare-epics-base.md` where it requires an exported `EPICS_BASE`, and the link resolves; [detail](#m9---link-the-epics-base-preparation-page-from-the-install-guide) |
+| Runtime | M10 | Move the Tomcat of the environment from 9.0.122 to 9.0.124 | Milestone | Not started | Yes | | `configure/CONFIG_TOMCAT` sets `TOMCAT_MINOR_VER:=0.124` and every page that names the version of that file agrees; [detail](#m10---move-the-tomcat-of-the-environment-from-90122-to-90124) |
 
 ### Backlog Details
 
@@ -844,6 +845,71 @@ Superseded Plan Artifacts: none
 
 Title: Link the EPICS Base preparation page from the install guide
 Labels: documentation
+GitHub Milestone: none
+Observed State: none
+Observed Labels: none
+Observed Milestone: none
+Last Compared: never
+
+#### M10 - Move the Tomcat of the environment from 9.0.122 to 9.0.124
+
+Origin: 2.0.2 / M10
+Identity History: none
+GitHub Issue: none
+Status: Not started
+
+##### Summary
+
+The environment installs the Tomcat that `configure/CONFIG_TOMCAT` selects, now 9.0.122. The application source repository moves its pinned Tomcat to 9.0.124 for its next release (2026-12-08 notice of its session), and the Tomcat that the environment installs is outside that move. 9.0.124 is the highest Tomcat 9.0 on the Apache archive and on Maven Central on 2026-12-07.
+
+##### Scope
+
+- `TOMCAT_MINOR_VER` in `configure/CONFIG_TOMCAT`, and the pages and documents that name the value or the full version of that file: `book/src/configure/variables.md`, `docs/technicaldocs/README.tomcat.md`, and `docs/README.install.md`.
+- One entry in `CHANGELOG.md`.
+
+Out of scope: Tomcat 10 or 11; the Tomcat of an installed appliance (an installer run with `--tomcat existing` keeps it); the application source repository.
+
+##### Completion Criteria
+
+- `make -s print-TOMCAT_VER` prints `9.0.124`, the generated pages are current, and no page of the scope names 9.0.122 as the installed version.
+- The archive that `tomcat.get` selects downloads and passes its `.sha512` check.
+
+##### Dependencies And Decisions
+
+- None. The owner named the work on 2026-12-08.
+
+##### Implementation Plan
+
+Plan Status: draft
+Plan Acceptance: none
+Implementation Authorization: none
+Superseded Plan Artifacts: none
+
+1. Change the value and the named pages; add the changelog entry.
+2. Run T1 and T2.
+
+##### Test Plan
+
+| Label | Layer | Method | Environment | Expected Result |
+| --- | --- | --- | --- | --- |
+| T1 | Configuration | `make -s print-TOMCAT_VER`; `book/scripts/check-generated.bash`; `git grep -n 9.0.122` on the pages of the scope | The author's host | The first prints `9.0.124`, the check prints `current`, and the search finds no installed-version statement |
+| T2 | Archive | `make tomcat.get` into a scratch directory and the `.sha512` check of the downloaded archive | The author's host | The download succeeds and the checksum matches |
+
+##### Verification Results
+
+| Label | Observed At | Environment | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| T1 | Not run | Plan not accepted | Pending | none |
+| T2 | Not run | Plan not accepted | Pending | none |
+
+##### Closure Evidence
+
+- none
+
+##### GitHub Projection
+
+Title: Move the Tomcat of the environment from 9.0.122 to 9.0.124
+Labels: enhancement
 GitHub Milestone: none
 Observed State: none
 Observed Labels: none
