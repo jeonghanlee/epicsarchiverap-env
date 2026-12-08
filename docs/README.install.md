@@ -209,7 +209,8 @@ The choice is made before installation. Selecting the test requires an exported
 `EPICS_BASE` with executable `softIoc` and `caget`; otherwise the installer stops
 before installing packages and asks the user to source their EPICS environment
 setup file in the same terminal, then rerun. The installer never sources that
-file itself. The selected test runs after any installation changes and appliance
+file itself. The page [Prepare EPICS Base without compiling](../book/src/install/prepare-epics-base.md)
+installs a prebuilt EPICS Base that provides both programs. The selected test runs after any installation changes and appliance
 startup checks succeed, or directly after inspection when no installation changes
 are needed.
 The test registers the PV using Bash and `curl`, then uses the selected source's
