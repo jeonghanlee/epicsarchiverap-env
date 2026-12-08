@@ -1,0 +1,291 @@
+# Work Register
+
+Release line: 2.0.3
+Milestone index: 2.0.3
+Canonical path: `docs/milestone-2.0.3.md`
+Canonical branch or ref: maven
+Git upstream: origin/maven
+Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
+
+Next session entry point: in `docs/milestone-2.0.3.md`, read the plan of M1 and decide its open point (how the script answers the PV test question). Accept the plan with its test size, then authorize its implementation. M1 is Not started and its plan is a draft. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving Backlog rows are M2 (LTS `pp`, Deferred, from M5) and M3 (Tomcat 9.0.124, Not started, from M10); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+
+## Milestone
+
+Assigned work: 1 M row and 0 G rows. Complete 0. M1 is Ready.
+
+### Work
+
+| Group | ID | Work unit | Type | Status | Ready | Deps | Done when / Evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Operations | M1 | Script the upgrade procedure with a check after each step | Milestone | Not started | Yes | D1, D2, D3 | `scripts/upgrade-local.bash` runs the steps of `book/src/install/upgrade-maintenance.md` one by one or all together, checks the result of each step, and a run on a Rocky 8 guest from the tag `2.0.1` to the tag `2.0.2` passes; [detail](#m1---script-the-upgrade-procedure-with-a-check-after-each-step) |
+
+### Decisions
+
+| ID | Decision | Decision Date |
+| --- | --- | --- |
+| D1 | The next release line of this repository is 2.0.3. Its register is `docs/milestone-2.0.3.md`; the register of 2.0.2 is closed, and its last state is the commit named under History. | 2026-12-08 |
+| D2 | The script never uses `--yes` and never sends the answer of the apply question of the installer. The operator types that answer after the script shows the layers of the inspection beside the layers of the question. | 2026-12-08 |
+| D3 | The upgrade script is a Bash script in `scripts/`, and the book documents the detailed procedure and the script together. | 2026-12-08 |
+| D4 | Leave LTS pre-processing undecided until an operating installation supplies measured disk growth and real retrieval patterns. Production storage architecture is outside the test-environment scope. | 2026-09-21 |
+| D5 | Defer the LTS pre-processing work and keep it in the Backlog because the expected use of LTS `pp` is unknown. Retain the reviewed measurement-plan draft and its required inputs. Further work requires a new dated resumption decision. No runtime measurement or policy change is authorized. | 2026-11-09 |
+
+### Milestone Details
+
+#### M1 - Script the upgrade procedure with a check after each step
+
+Origin: 2.0.3 / M1
+Identity History: none
+GitHub Issue: none
+Status: Not started
+
+##### Summary
+
+The procedure `book/src/install/upgrade-maintenance.md` has six steps and seven verification checks, and an operator runs them by hand. The upgrade test of 2026-12-08 (`docs/reports/upgrade-2.0.2-result-20261208.md`) ran them from scratch files that stay in an ignored directory. This work makes one Bash script of them. The script runs one step, or all steps in order, and checks the result of each step before the next one starts.
+
+##### Scope
+
+- `scripts/upgrade-local.bash` with the subcommands `list`, `step <n>` and `all`. Each of the steps 1 to 6 of the procedure is one step of the script, and the seven verification checks are the step 7.
+- A check at the end of every step; a failed check stops the run with a nonzero exit and names the check.
+- A record of each run under `work/` of the checkout: the step results, the versions, and the backup file name.
+- The installer questions: the apply question is answered by the operator (D2); how the PV test question is answered is the open point of the Implementation Plan.
+- The book: the procedure page names the script command of each step, and a page describes the script, its subcommands, its record and its exit codes. `scripts/README.md` names the script.
+
+Out of scope: a change of the installers; an upgrade of a host with a MariaDB backend beyond the checks that the procedure already names; the restore of the application tree and of the stores; the upgrade of Java or Tomcat.
+
+##### Completion Criteria
+
+- `list` prints the steps; `step <n>` runs one step; `all` runs the steps in order and stops at the first failed check.
+- The script never passes `--yes` to an installer and never answers the apply question.
+- The checks of the steps 1 to 7 are the checks of the procedure, and the book and the script agree on them.
+- A run of `all` on a Rocky 8 guest from the tag `2.0.1` to the tag `2.0.2` passes every check, with the apply question answered by hand.
+- The run of the steps one by one from a fresh start gives the same result.
+
+##### Dependencies And Decisions
+
+- D1, D2 and D3.
+- The result of the upgrade test of 2026-12-08, `docs/reports/upgrade-2.0.2-result-20261208.md`, is the reference run.
+
+##### Implementation Plan
+
+Plan Status: draft
+Plan Acceptance: none
+Implementation Authorization: none
+Superseded Plan Artifacts: none
+
+1. Decide how the script answers the PV test question while the operator answers the apply question. The installer needs a terminal on its input. Candidates: the `expect` tool, which the test of 2026-12-08 used and which is not a base package; or no automatic answer, with the operator answering both questions and the script checking the recorded terminal output afterwards. The owner decides; the plan stops here until then.
+2. Write `scripts/upgrade-local.bash`: one function per step and one check function per step, a `list`, `step` and `all` dispatcher, a run record under `work/`, and a stop on the first failed check.
+3. Map the checks. Step 1: record file written, branch `maven`, clean tree. Step 2: `HEAD` equals the approved commit, `make -s print-SRC_TAG` equals the approved source commit. Step 3: no missing host tool. Step 4: `installation present` and the changed layers printed. Step 5: units inactive, no appliance JVM, backup file present, `PRAGMA integrity_check` `ok` for SQLite. Step 6: installer exit 0 and `Installation completed. All required installation checks passed.` Step 7: the seven checks of the Verification section.
+4. Show the changed layers of step 4 beside the layers of the installer question, and stop when they differ.
+5. Update `book/src/install/upgrade-maintenance.md` with the script command of each step, add the page of the script to `book/src/SUMMARY.md`, and update `scripts/README.md` and `CHANGELOG.md`.
+6. Run the tests below and record their results.
+
+##### Test Plan
+
+Size: one Rocky 8 guest from the provider (2 vCPU, 4 GiB, 30 GiB, as in the test of 2026-12-08), two upgrade runs of about 15 minutes each plus the install of the tag `2.0.1` before each run (about 6 minutes), and about 20 minutes of the failure cases. Reserve 2 hours. The owner accepts this size before the guest is requested.
+
+| Label | Layer | Method | Environment | Expected Result |
+| --- | --- | --- | --- | --- |
+| T1 | Static | `bash -n`, `shellcheck`, `list` and `--help` of the script | the checkout | no syntax or shellcheck finding; `list` prints the steps |
+| T2 | Failure cases | Step 2 on a checkout with a local change; step 3 with one tool absent; step 5 run alone on a host without `lsof` | the Rocky 8 guest | each case stops with a nonzero exit and names its check; steps 2 and 3 leave the guest unchanged, and the state of the appliance after the stopped step 5 is recorded |
+| T3 | Real path, all steps | `all` from the tag `2.0.1` to the tag `2.0.2`, the apply question answered by hand | the Rocky 8 guest | every check passes; the result equals the reference run |
+| T4 | Real path, step by step | `step 1` to `step 7` from a fresh install of the tag `2.0.1` | the Rocky 8 guest | every check passes; the result equals T3 |
+
+##### Verification Results
+
+| Label | Observed At | Environment | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| T1 | Not run | the checkout | Pending | none |
+| T2 | Not run | the Rocky 8 guest | Pending | none |
+| T3 | Not run | the Rocky 8 guest | Pending | none |
+| T4 | Not run | the Rocky 8 guest | Pending | none |
+
+##### Closure Evidence
+
+- none
+
+##### GitHub Projection
+
+Title: Script the upgrade procedure with a check after each step
+Labels: none
+GitHub Milestone: none
+Observed State: none
+Observed Labels: none
+Observed Milestone: none
+Last Compared: never
+
+## Backlog
+
+M2 and M3 are unassigned; M2 is Deferred and M3 is Not started. Backlog rows are excluded from the release tally.
+
+### Work
+
+| Group | ID | Work unit | Type | Status | Ready | Deps | Done when / Evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Storage | M2 | LTS retrieval pre-processing (`pp`) | Milestone | Deferred | No | D4, D5 | D5 defers this work on 2026-11-09 because actual pp usage is unknown. Reviewed draft retained; a new dated resumption decision is required; [detail](#m2---lts-retrieval-pre-processing-pp) |
+| Runtime | M3 | Move the Tomcat of the environment from 9.0.122 to 9.0.124 | Milestone | Not started | Yes | | `configure/CONFIG_TOMCAT` sets `TOMCAT_MINOR_VER:=0.124` and every page that names the version of that file agrees; [detail](#m3---move-the-tomcat-of-the-environment-from-90122-to-90124) |
+
+### Backlog Details
+
+#### M2 - LTS retrieval pre-processing (`pp`)
+
+Origin: 2.0.3 / M2
+Identity History: none
+GitHub Issue: none
+Status: Deferred
+
+##### Summary
+
+The unresolved question is whether retrieval pre-processing on LTS benefits the Default and VerySlow policies enough to justify additional disk usage. `pp` keeps raw data and writes auxiliary pre-calculated files. It is mutually exclusive with `reducedata`, which the other policies use. The decision requires real retrieval patterns and measured disk growth.
+
+##### Scope
+
+- Whether the Default and VerySlow policies gain `pp` on LTS, and with which
+  operator and interval.
+- `site-template/policies.py.in` and the policy guide, if the answer is yes.
+
+Out of scope: `reducedata` on the other policies; the retrieval API; the
+storage filesystem implementation and production storage architecture.
+
+##### Completion Criteria
+
+- After the appliance has run with real queries and a known disk growth rate,
+  a dated decision either adds `pp` to the named policies or records that the
+  retrieval gain does not justify the additional storage.
+
+##### Dependencies And Decisions
+
+- D4 requires an operating installation with measured disk growth and real retrieval patterns before deciding whether to use `pp`.
+- D5 defers this work on 2026-11-09 because expected use of pp is unknown. The reviewed draft and its required inputs are retained. Further work requires a new dated resumption decision; no runtime test or policy change was executed.
+- This work concerns policy selection in epicsarchiverap-env; the processing implementation belongs to epicsarchiverap-maven. No implementation plan has been accepted.
+
+##### Implementation Plan
+
+Plan Status: draft
+Plan Acceptance: none
+Implementation Authorization: none
+Superseded Plan Artifacts: none
+
+**Measured question.** Decide separately for Default and VerySlow whether the actual long-range processed queries justify LTS pre-calculation. Raw query speed is a control, not an expected benefit. The current policy template puts neither `pp` nor `reducedata` on these LTS URLs; other policies remain outside this work.
+
+**Source premise.** Recheck the exact tested appliance revision before execution. At inspected source `e0a8e66ed09e840ab8ed67dae81b25474605db08`, `PlainPBStoragePlugin.getDataForPV()` selects the extension of the requested operator, falls back to processing raw files when no matching cached paths exist, and assumes available caches cover the requested partitions. `runPostProcessors()` generates missing/stale files from real raw partitions through ETL. HTTP success, a `pp` parameter or one generated file alone therefore cannot establish use or completeness. These are source observations, not executed performance results.
+
+**Inputs required before plan acceptance and execution.**
+
+- An approved representative query set for each policy: PV class and actual sample rate, operator with its exact interval, fixed closed UTC ranges, PVs per request, observed request frequency/concurrency and endpoint/format. Include normal requests that do not match the proposed `pp` operator. Keep exact operational identifiers in private evidence.
+- A real archived baseline covering those ranges and all intersecting partitions, including gaps/boundaries present in actual data. Record source/configuration revisions, raw file membership/hashes, event counts, logical and allocated bytes, observation duration and measured raw growth per day. Short IOC installation evidence cannot substitute for representative long-range LTS data.
+- Agreed numerical limits: acceptable retrieval latency and minimum useful improvement, maximum extra bytes/percentage and projected growth, permitted pp-generation time/resource cost, repeat count and the method for comparing statistical results. No policy recommendation is accepted from an invented percentage or a single fast response.
+- An isolated test installation and capacity window, with a concrete restoration method for identical data/configuration before each comparison. Record actual CPU/RAM, filesystem/storage, software, cache procedure and background load. Guest use/lifecycle and execution require separate authorization after this draft is accepted. Production data/configuration remains unchanged.
+
+**Implementation sequence after separate authorization.**
+
+1. Collect the representative inputs and proposed thresholds first. Freeze the actual query list, operators, data hashes, comparison tolerances, repetition/order schedule and cache conditions in the private run inputs before timing. Pin the real environment/appliance commits and use the shipped installer, policy rendering, ETL and retrieval API; never substitute a hand-built pp file or call an internal function in place of the appliance path.
+2. Establish a no-pp baseline and an isolated pp candidate with identical real raw partitions and metadata. Restore the same baseline before each condition; allow only the declared LTS pp parameter to differ. Generate the candidate files through real ETL, verify every required partition is current, and observe actual pp-file reads by the installed retrieval process. Keep raw data present and hash-identical in both conditions.
+3. Compare the same processed query results before interpreting timings: timestamps, values/statistics, gaps, alarm/status fields where returned, and boundary behavior. Compare raw queries too to establish raw-data preservation. Keep the exact normalization/tolerance rule fixed in advance. Include a candidate with one real pp partition temporarily unavailable on a separate test copy; require either complete equivalent results or an explicit unusable result, never accept silent partial data as a speed gain. Preserve the fault and restoration evidence.
+4. Measure end-to-end response time and returned size for the identical query schedule, alternating baseline/candidate order to limit drift. Report each raw observation plus median and p95, repeat count, variability and timeouts/errors. Report first-use and repeated-query results separately with the actual cache procedure; do not claim a cold cache without observing or controlling it. No concurrency, source, dataset or cache change may be hidden inside a comparison.
+5. Measure logical and allocated raw/pp bytes before and after real pp generation, elapsed generation time, CPU/I/O and raw/pp daily growth over the declared observation window. Include all generated operators/partitions and retained files. Project cost for the declared retention/PV population using the measured ratios; state extrapolation limits. Short-term sample retention is not evidence for LTS growth.
+6. Decide per policy using the agreed latency/resource/storage limits and actual workload mix: adopt a specified operator/interval, retain the current no-pp policy, or leave the decision unresolved with the missing observation named. A functional mismatch, incomplete pp coverage or unproven pp use invalidates a performance benefit. Only a separately accepted implementation decision changes `site-template/policies.py.in` and its guide; then verify real rendering and the installed policy against that decision.
+
+No runtime verification has been executed for this work. The query set, baseline archive, thresholds and isolated execution target are required inputs, not assumed facts. Planning review on 2026-11-09 checked the actual policy template, pinned source premises, four consecutive pending test labels and separate execution authority, and found no remaining correction to this draft; representative operational inputs remain unresolved. Plan Acceptance and Implementation Authorization remain none.
+
+##### Test Plan
+
+| Label | Layer | Method | Environment | Expected Result |
+| --- | --- | --- | --- | --- |
+| T1 | Data correctness and exposure | Real ETL creates pp files from the frozen raw archive; query the same ranges with and without pp, observe file reads, compare processed/raw results and the missing-pp-partition control | Approved isolated installed appliance; identical real archive baseline | Complete current coverage and actual pp use are proven; equivalent results meet the fixed comparison rule; partial data is never accepted; raw files remain unchanged |
+| T2 | Retrieval performance | Replay the frozen representative query schedule in alternating order with fixed cache/load conditions; retain every result, timing, size and failure | Same installation and dataset; separate first-use and repeated-query conditions | Median/p95 and variability are supported by real observations; each policy is assessed against the pre-agreed latency/improvement limits only after T1 passes |
+| T3 | Storage and generation cost | Measure raw/pp logical and allocated bytes, actual pp-generation time/CPU/I/O and daily growth; project only to the declared retention/PV population | Same complete raw/pp partition set and agreed observation window | Extra disk and generation costs are explicit and meet, or fail, the agreed budgets; extrapolation limits are recorded |
+| T4 | Policy decision and conditional delivery | Evaluate T1-T3 per policy; retain no-pp or specify operator/interval; render and inspect the installed policy only after separate change authorization | Canonical decision and, if approved, isolated policy deployment | A dated evidence-based decision closes each policy; no adoption is inferred from timing alone or unresolved inputs |
+
+##### Verification Results
+
+| Label | Observed At | Environment | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| T1 | Not run | Target not selected | Pending | none |
+| T2 | Not run | Target not selected | Pending | none |
+| T3 | Not run | Target not selected | Pending | none |
+| T4 | Not run | Decision inputs not supplied | Pending | none |
+
+##### Closure Evidence
+
+- none
+
+##### GitHub Projection
+
+Title: LTS retrieval pre-processing
+Labels: enhancement
+GitHub Milestone: none
+Observed State: none
+Observed Labels: none
+Observed Milestone: none
+Last Compared: never
+
+#### M3 - Move the Tomcat of the environment from 9.0.122 to 9.0.124
+
+Origin: 2.0.3 / M3
+Identity History: none
+GitHub Issue: none
+Status: Not started
+
+##### Summary
+
+The environment installs the Tomcat that `configure/CONFIG_TOMCAT` selects, now 9.0.122. The application source repository moves its pinned Tomcat to 9.0.124 for its next release (2026-12-08 notice of its session), and the Tomcat that the environment installs is outside that move. 9.0.124 is the highest Tomcat 9.0 on the Apache archive and on Maven Central on 2026-12-07.
+
+##### Scope
+
+- `TOMCAT_MINOR_VER` in `configure/CONFIG_TOMCAT`, and the pages and documents that name the value or the full version of that file: `book/src/configure/variables.md`, `docs/technicaldocs/README.tomcat.md`, and `docs/README.install.md`.
+- One entry in `CHANGELOG.md`.
+
+Out of scope: Tomcat 10 or 11; the Tomcat of an installed appliance (an installer run with `--tomcat existing` keeps it); the application source repository.
+
+##### Completion Criteria
+
+- `make -s print-TOMCAT_VER` prints `9.0.124`, the generated pages are current, and no page of the scope names 9.0.122 as the installed version.
+- The archive that `tomcat.get` selects downloads and passes its `.sha512` check.
+
+##### Dependencies And Decisions
+
+- None. The owner named the work on 2026-12-08.
+
+##### Implementation Plan
+
+Plan Status: draft
+Plan Acceptance: none
+Implementation Authorization: none
+Superseded Plan Artifacts: none
+
+1. Change the value and the named pages; add the changelog entry.
+2. Run T1 and T2.
+
+##### Test Plan
+
+| Label | Layer | Method | Environment | Expected Result |
+| --- | --- | --- | --- | --- |
+| T1 | Configuration | `make -s print-TOMCAT_VER`; `book/scripts/check-generated.bash`; `git grep -n 9.0.122` on the pages of the scope | The author's host | The first prints `9.0.124`, the check prints `current`, and the search finds no installed-version statement |
+| T2 | Archive | `make tomcat.get` into a scratch directory and the `.sha512` check of the downloaded archive | The author's host | The download succeeds and the checksum matches |
+
+##### Verification Results
+
+| Label | Observed At | Environment | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| T1 | Not run | Plan not accepted | Pending | none |
+| T2 | Not run | Plan not accepted | Pending | none |
+
+##### Closure Evidence
+
+- none
+
+##### GitHub Projection
+
+Title: Move the Tomcat of the environment from 9.0.122 to 9.0.124
+Labels: enhancement
+GitHub Milestone: none
+Observed State: none
+Observed Labels: none
+Observed Milestone: none
+Last Compared: never
+
+## History
+
+| Reset Date | Prior State Commit |
+| --- | --- |
+| 2026-12-08 | c8258c5867d2dc4d50f6ea40259a0134f35c8764 |

@@ -754,7 +754,7 @@ alone neither proves monitor interference nor violates a survivor promise.
 Unclear attribution or an unexecuted case remains Pending. Do not change the
 45-second criterion after a failure. Record actual command, timestamp, target,
 exit status and retained evidence in the owning work item's Verification Results
-in the [current work register](../docs/milestone-2.0.2.md), using the checks in the
+in the [current work register](../docs/milestone-2.0.3.md), using the checks in the
 [recorded process-monitoring verification](https://github.com/jeonghanlee/epicsarchiverap-env/blob/95768200a49e965ef2dd1949919e955af982aff6/docs/milestone-2.0.0.md#m23---make-a-dead-instance-visible-to-systemd).
 
 ## Incomplete system test result
