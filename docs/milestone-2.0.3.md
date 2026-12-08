@@ -7,17 +7,17 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, read the plan of M1 and decide its open point (how the script answers the PV test question). Accept the plan with its test size, then authorize its implementation. M1 is Not started and its plan is a draft. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving Backlog rows are M2 (LTS `pp`, Deferred, from M5) and M3 (Tomcat 9.0.124, Not started, from M10); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1 is In progress: its plan is accepted and its implementation is authorized (2026-12-08). Write `scripts/upgrade-local.bash`, run T1, then ask the provider for the Rocky 8 guest of T2 to T4. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving Backlog rows are M2 (LTS `pp`, Deferred, from M5) and M3 (Tomcat 9.0.124, Not started, from M10); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 1 M row and 0 G rows. Complete 0. M1 is Ready.
+Assigned work: 1 M row and 0 G rows. Complete 0. M1 is In progress. No row is Ready.
 
 ### Work
 
 | Group | ID | Work unit | Type | Status | Ready | Deps | Done when / Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Operations | M1 | Script the upgrade procedure with a check after each step | Milestone | Not started | Yes | D1, D2, D3 | `scripts/upgrade-local.bash` runs the steps of `book/src/install/upgrade-maintenance.md` one by one or all together, checks the result of each step, and a run on a Rocky 8 guest from the tag `2.0.1` to the tag `2.0.2` passes; [detail](#m1---script-the-upgrade-procedure-with-a-check-after-each-step) |
+| Operations | M1 | Script the upgrade procedure with a check after each step | Milestone | In progress | No | D1, D2, D3, D6 | `scripts/upgrade-local.bash` runs the steps of `book/src/install/upgrade-maintenance.md` one by one or all together, checks the result of each step, and a run on a Rocky 8 guest from the tag `2.0.1` to the tag `2.0.2` passes; [detail](#m1---script-the-upgrade-procedure-with-a-check-after-each-step) |
 
 ### Decisions
 
@@ -28,6 +28,7 @@ Assigned work: 1 M row and 0 G rows. Complete 0. M1 is Ready.
 | D3 | The upgrade script is a Bash script in `scripts/`, and the book documents the detailed procedure and the script together. | 2026-12-08 |
 | D4 | Leave LTS pre-processing undecided until an operating installation supplies measured disk growth and real retrieval patterns. Production storage architecture is outside the test-environment scope. | 2026-09-21 |
 | D5 | Defer the LTS pre-processing work and keep it in the Backlog because the expected use of LTS `pp` is unknown. Retain the reviewed measurement-plan draft and its required inputs. Further work requires a new dated resumption decision. No runtime measurement or policy change is authorized. | 2026-11-09 |
+| D6 | The operator types the answers of both installer questions, the PV test question and the apply question. The script sends no answer, does not use `--yes`, and needs no `expect`; it runs the installer in a terminal that records its output, and checks that record after the run. | 2026-12-08 |
 
 ### Milestone Details
 
@@ -36,7 +37,7 @@ Assigned work: 1 M row and 0 G rows. Complete 0. M1 is Ready.
 Origin: 2.0.3 / M1
 Identity History: none
 GitHub Issue: none
-Status: Not started
+Status: In progress
 
 ##### Summary
 
@@ -47,7 +48,7 @@ The procedure `book/src/install/upgrade-maintenance.md` has six steps and seven 
 - `scripts/upgrade-local.bash` with the subcommands `list`, `step <n>` and `all`. Each of the steps 1 to 6 of the procedure is one step of the script, and the seven verification checks are the step 7.
 - A check at the end of every step; a failed check stops the run with a nonzero exit and names the check.
 - A record of each run under `work/` of the checkout: the step results, the versions, and the backup file name.
-- The installer questions: the apply question is answered by the operator (D2); how the PV test question is answered is the open point of the Implementation Plan.
+- The installer questions: the operator answers both of them (D2, D6); the script checks the recorded terminal output after the run.
 - The book: the procedure page names the script command of each step, and a page describes the script, its subcommands, its record and its exit codes. `scripts/README.md` names the script.
 
 Out of scope: a change of the installers; an upgrade of a host with a MariaDB backend beyond the checks that the procedure already names; the restore of the application tree and of the stores; the upgrade of Java or Tomcat.
@@ -55,49 +56,48 @@ Out of scope: a change of the installers; an upgrade of a host with a MariaDB ba
 ##### Completion Criteria
 
 - `list` prints the steps; `step <n>` runs one step; `all` runs the steps in order and stops at the first failed check.
-- The script never passes `--yes` to an installer and never answers the apply question.
+- The script never passes `--yes` to an installer and never sends an answer to its questions.
 - The checks of the steps 1 to 7 are the checks of the procedure, and the book and the script agree on them.
-- A run of `all` on a Rocky 8 guest from the tag `2.0.1` to the tag `2.0.2` passes every check, with the apply question answered by hand.
+- A run of `all` on a Rocky 8 guest from the tag `2.0.1` to the tag `2.0.2` passes every check, with both installer questions answered at the terminal of the installer, by the operator or, in the test, by a driver that types for the operator.
 - The run of the steps one by one from a fresh start gives the same result.
 
 ##### Dependencies And Decisions
 
-- D1, D2 and D3.
+- D1, D2, D3 and D6.
 - The result of the upgrade test of 2026-12-08, `docs/reports/upgrade-2.0.2-result-20261208.md`, is the reference run.
 
 ##### Implementation Plan
 
-Plan Status: draft
-Plan Acceptance: none
-Implementation Authorization: none
+Plan Status: accepted
+Plan Acceptance: 2026-12-08
+Implementation Authorization: 2026-12-08
 Superseded Plan Artifacts: none
 
-1. Decide how the script answers the PV test question while the operator answers the apply question. The installer needs a terminal on its input. Candidates: the `expect` tool, which the test of 2026-12-08 used and which is not a base package; or no automatic answer, with the operator answering both questions and the script checking the recorded terminal output afterwards. The owner decides; the plan stops here until then.
-2. Write `scripts/upgrade-local.bash`: one function per step and one check function per step, a `list`, `step` and `all` dispatcher, a run record under `work/`, and a stop on the first failed check.
-3. Map the checks. Step 1: record file written, branch `maven`, clean tree. Step 2: `HEAD` equals the approved commit, `make -s print-SRC_TAG` equals the approved source commit. Step 3: no missing host tool. Step 4: `installation present` and the changed layers printed. Step 5: units inactive, no appliance JVM, backup file present, `PRAGMA integrity_check` `ok` for SQLite. Step 6: installer exit 0 and `Installation completed. All required installation checks passed.` Step 7: the seven checks of the Verification section.
-4. Show the changed layers of step 4 beside the layers of the installer question, and stop when they differ.
-5. Update `book/src/install/upgrade-maintenance.md` with the script command of each step, add the page of the script to `book/src/SUMMARY.md`, and update `scripts/README.md` and `CHANGELOG.md`.
-6. Run the tests below and record their results.
+1. Write `scripts/upgrade-local.bash`: one function per step and one check function per step, a `list`, `step` and `all` dispatcher, a run record under `work/`, and a stop on the first failed check.
+2. Map the checks. Step 1: record file written, branch `maven`, clean tree. Step 2: `HEAD` equals the approved commit, `make -s print-SRC_TAG` equals the approved source commit. Step 3: no missing host tool. Step 4: `installation present` and the changed layers printed. Step 5: units inactive, no appliance JVM, backup file present, `PRAGMA integrity_check` `ok` for SQLite. Step 6: installer exit 0 and `Installation completed. All required installation checks passed.` Step 7: the seven checks of the Verification section.
+3. Show the changed layers of step 4 before the installer starts, run the installer in a terminal that records its output, and after the run require that the layers of the recorded apply question equal the layers of step 4.
+4. Update `book/src/install/upgrade-maintenance.md` with the script command of each step, add the page of the script to `book/src/SUMMARY.md`, and update `scripts/README.md` and `CHANGELOG.md`.
+5. Run the tests below and record their results.
 
 ##### Test Plan
 
-Size: one Rocky 8 guest from the provider (2 vCPU, 4 GiB, 30 GiB, as in the test of 2026-12-08), two upgrade runs of about 15 minutes each plus the install of the tag `2.0.1` before each run (about 6 minutes), and about 20 minutes of the failure cases. Reserve 2 hours. The owner accepts this size before the guest is requested.
+Size: one Rocky 8 guest from the provider (2 vCPU, 4 GiB, 30 GiB, as in the test of 2026-12-08), two upgrade runs of about 15 minutes each plus the install of the tag `2.0.1` before each run (about 6 minutes), and about 20 minutes of the failure cases. Reserve 2 hours. The owner accepted this size on 2026-12-08.
 
 | Label | Layer | Method | Environment | Expected Result |
 | --- | --- | --- | --- | --- |
 | T1 | Static | `bash -n`, `shellcheck`, `list` and `--help` of the script | the checkout | no syntax or shellcheck finding; `list` prints the steps |
 | T2 | Failure cases | Step 2 on a checkout with a local change; step 3 with one tool absent; step 5 run alone on a host without `lsof` | the Rocky 8 guest | each case stops with a nonzero exit and names its check; steps 2 and 3 leave the guest unchanged, and the state of the appliance after the stopped step 5 is recorded |
-| T3 | Real path, all steps | `all` from the tag `2.0.1` to the tag `2.0.2`, the apply question answered by hand | the Rocky 8 guest | every check passes; the result equals the reference run |
+| T3 | Real path, all steps | `all` from the tag `2.0.1` to the tag `2.0.2`, both installer questions answered at the terminal by a driver that types for the operator | the Rocky 8 guest | every check passes; the result equals the reference run |
 | T4 | Real path, step by step | `step 1` to `step 7` from a fresh install of the tag `2.0.1` | the Rocky 8 guest | every check passes; the result equals T3 |
 
 ##### Verification Results
 
 | Label | Observed At | Environment | Result | Evidence |
 | --- | --- | --- | --- | --- |
-| T1 | Not run | the checkout | Pending | none |
-| T2 | Not run | the Rocky 8 guest | Pending | none |
-| T3 | Not run | the Rocky 8 guest | Pending | none |
-| T4 | Not run | the Rocky 8 guest | Pending | none |
+| T1 | 2026-12-08T18:21Z | the checkout | Pass | `bash -n scripts/upgrade-local.bash` and `shellcheck -x` printed nothing; `list` printed the seven steps; `--help` printed the usage; `step 9` and `--bogus` exited 2. The layer parsing and the apply-question parsing, run on the inspection output and the installer log of the upgrade test of 2026-12-08, printed the layers `program, configuration` and the states of that test. |
+| T2 | 2026-12-08T18:35Z | the Rocky 8 guest, installed from the tag `2.0.1` without `lsof` | Pass | Step 2 with a local change of `CHANGELOG.md` ended `FAIL  merge: cannot fast-forward` (exit 1), and `HEAD` and `SRC_TAG` stayed at the start values. Step 3 ended `FAIL  tool lsof: missing`. Step 5 without `--storage-covered` ended `FAIL  storage` before the stop and the appliance stayed active. Step 5 with the option stopped the appliance, printed the `NOTE`, and ended `FAIL  dbBackup: exit 2` with `Required executable missing: lsof` on the terminal; the units were inactive afterwards. The appliance was started again, `lsof` was installed, and steps 3 to 7 then passed (T4 chain below). The guest ran with the script copied into the checkout and excluded in `.git/info/exclude`, because the tags `2.0.1` and `2.0.2` do not hold it. |
+| T3 | 2026-12-08T18:47Z | the Rocky 8 guest, installed from the tag `2.0.1` with `lsof` | Pass | `all` from the tag `2.0.1` to the tag `2.0.2` ran steps 1 to 7 from 18:46:16Z to 18:47:43Z and printed `All steps passed.` The apply question showed `program, configuration`, equal to the inspection. The installer questions were answered by an `expect` driver that stands for the operator; the script sent none. The installer PV test question was answered `N`. The result equals the reference run of the upgrade test of 2026-12-08 (`docs/reports/upgrade-2.0.2-result-20261208.md`): the baseline interval holds 31 samples of the changing PV and 1 of the fixed PV in both runs, and every check of the verification section passes in both. |
+| T4 | 2026-12-08T18:55Z | the Rocky 8 guest, installed from the tag `2.0.1` with `lsof` | Pass | Steps 1 to 7, each as its own command, from a fresh install of the tag `2.0.1`: all seven ended `pass` from 18:53:47Z to 18:55:21Z (`results.tsv` holds seven `pass` lines), and the checks equal those of T3. The chain of T2 also ended with steps 3 to 7 `pass` after the failures. The `pgrep` pattern counted the four appliance JVMs before the stop (`Appliance JVMs before the stop: 4`) and none after it. |
 
 ##### Closure Evidence
 
