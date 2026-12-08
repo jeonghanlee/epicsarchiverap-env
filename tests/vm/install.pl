@@ -24,7 +24,10 @@ my $LIMIT = 180;
 my $FAILURE = '';
 my @INSTALL;
 my %SYSTEMS = (debian13 => ['debian', '13', 'dpkg-query', '-W'],
-    rocky8 => ['rocky', '8.10', 'rpm', '-qa']);
+    rocky8 => ['rocky', '8.10', 'rpm', '-qa'],
+    rocky10 => ['rocky', '10.2', 'rpm', '-qa'],
+    ubuntu24 => ['ubuntu', '24.04', 'dpkg-query', '-W'],
+    ubuntu26 => ['ubuntu', '26.04', 'dpkg-query', '-W']);
 
 sub utc {
     my ($seconds) = @_;
@@ -240,7 +243,7 @@ sub snapshot {
     }
     if ($C->{backend} eq 'sqlite') {
         my $database = observe("$phase/database", 'sudo', '-n', '-u', $C->{user}, '--', 'sqlite3', '-readonly',
-            $C->{database}, 'PRAGMA database_list; SELECT name FROM sqlite_master WHERE type="table" ORDER BY name; PRAGMA table_info(PVTypeInfo);');
+            $C->{database}, "PRAGMA database_list; SELECT name FROM sqlite_master WHERE type='table' ORDER BY name; PRAGMA table_info(PVTypeInfo);");
         check(index($database, "0|main|$C->{database}\n") == 0, 'database query uses the supplied SQLite file');
         for my $table (qw(ArchivePVRequests ExternalDataServers PVAliases PVTypeInfo)) {
             check($database =~ /^\Q$table\E$/m, "required database table $table");
@@ -566,7 +569,7 @@ sub main {
             or die "environment_patch must be an absolute file path\n";
     }
     $C->{source} =~ /^[A-Za-z0-9_-]+$/ or die "source must be a checkout directory name\n";
-    exists($SYSTEMS{$C->{os}}) or die "supported OS values: debian13, rocky8\n";
+    exists($SYSTEMS{$C->{os}}) or die "supported OS values: debian13, rocky8, rocky10, ubuntu24, ubuntu26\n";
     $C->{backend} =~ /^(sqlite|mariadb-uds|mariadb-tcp)$/ or die "invalid backend\n";
     if ($C->{backend} eq 'sqlite') {
         $C->{database} =~ m{^/[^\r\n\0]+$} or die "database must be an absolute SQLite path\n";

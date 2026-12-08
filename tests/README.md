@@ -63,7 +63,7 @@ The example is not an executable site configuration.
 | --- | --- |
 | `repository`, `environment_revision` | Absolute guest checkout and its full 40-character HEAD commit. Optional `environment_patch` names the exact expected tracked diff. Retain new candidate files separately with their hashes. |
 | `appliance_revision`, `source` | Full expected source commit and checkout directory name. Set the same source commit as `SRC_TAG` in `../RELEASE.local`. |
-| `os`, `backend` | `debian13` or `rocky8`; `sqlite`, `mariadb-uds` or `mariadb-tcp`. |
+| `os`, `backend` | `debian13`, `rocky8`, `rocky10`, `ubuntu24` or `ubuntu26`; `sqlite`, `mariadb-uds` or `mariadb-tcp`. |
 | `epics_bin` | Absolute directory containing the real `softIoc` and `caget`. |
 | `install`, `service`, `timer`, `health_service`, `user`, `group` | Expected installation path, systemd names and service account. |
 | `identity`, `urls`, `retrieval`, `configuration`, `storage` | Expected appliance identity, loopback endpoints, runtime values and four storage paths. Change related values together. |

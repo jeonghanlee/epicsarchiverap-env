@@ -31,12 +31,12 @@ sudo, and real EPICS Base executables. The selected environments have 2 vCPU,
 
 | OS input | Backend input | Shipped installer |
 | --- | --- | --- |
-| `debian13` or `rocky8` | `sqlite` | `scripts/install-local-sqlite.bash` |
-| `debian13` or `rocky8` | `mariadb-uds` | `scripts/install-local-mariadb-uds.bash` |
-| `debian13` or `rocky8` | `mariadb-tcp` | `scripts/install-local-mariadb-tcp.bash` |
+| `debian13`, `rocky8`, `rocky10`, `ubuntu24` or `ubuntu26` | `sqlite` | `scripts/install-local-sqlite.bash` |
+| `debian13`, `rocky8`, `rocky10`, `ubuntu24` or `ubuntu26` | `mariadb-uds` | `scripts/install-local-mariadb-uds.bash` |
+| `debian13`, `rocky8`, `rocky10`, `ubuntu24` or `ubuntu26` | `mariadb-tcp` | `scripts/install-local-mariadb-tcp.bash` |
 
-`rocky8` requires Rocky Linux 8.10; `debian13` requires Debian 13. These six
-cases are the selected coverage, not a claim about every supported platform.
+`debian13` requires Debian 13, `rocky8` Rocky Linux 8.10, `rocky10` Rocky Linux 10.2,
+`ubuntu24` Ubuntu 24.04 and `ubuntu26` Ubuntu 26.04. These cases are the selected coverage, not a claim about every supported platform.
 Observed results and their exact source versions are in
 [the recorded VM installation test](https://github.com/jeonghanlee/epicsarchiverap-env/blob/cc2113cb6c35571161de37cda48d972b70299a31/docs/milestone-9576820.md#m16---build-the-vm-installation-test-on-the-local-installer-scripts).
 
