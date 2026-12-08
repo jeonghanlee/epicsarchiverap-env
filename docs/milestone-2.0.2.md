@@ -7,7 +7,7 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: jeonghanlee/epicsarchiverap-env; no GitHub milestone 2.0.2 and no open issue (observed 2026-12-03 via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1, M2 and M3 are accepted and their implementation is authorized (2026-12-03). M2, M6, M7 and M8 are Complete. The plan of M4 names M7 since D7 and is accepted and its implementation is authorized (2026-12-04). Every commit, push, tag and release object keeps its own authority. The tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1 Complete, observed 2026-12-06T22:40Z), so M1 is Complete: its checks T1 to T4 passed and its change is on `origin/maven` as `3b315d0` (observed 2026-12-07T08:10Z). M8, the 903-PV day run on the version commit of the source release `2026-11`, was taken on 2026-12-05 (D8) and is Complete: the window ran from the registration at 2026-12-05T10:40:00Z to the last cycle at 2026-12-06T10:40:35Z, every check passed (T1 to T4 Pass), the record `docs/reports/soak-903pv-20261205.md` with its results folder is on `origin/maven`, and the requesting session holds the response. M3 is Complete: its checks T1 and T2 passed and its change is on `origin/maven` as `c4556cf` (observed 2026-12-07T08:36Z). M4 is Complete: the version change `a477b3f`, the annotated tag `2.0.2` and the GitHub release 2.0.2 exist on `origin` (2026-12-07), and Release Verification 1 to 7 passed, so the release 2.0.2 is released. No work row is open and no next release line exists (D10); the next work starts when the owner names a line, and its canonical document is then created through `milestone-tracking`. The state before the reset of 2026-12-03 is the commit named under History.
+Next session entry point: in `docs/milestone-2.0.2.md`, the plans of M1, M2 and M3 are accepted and their implementation is authorized (2026-12-03). M2, M6, M7 and M8 are Complete. The plan of M4 names M7 since D7 and is accepted and its implementation is authorized (2026-12-04). Every commit, push, tag and release object keeps its own authority. The tag `2026-11` exists in jeonghanlee/epicsarchiverap-maven (G1 Complete, observed 2026-12-06T22:40Z), so M1 is Complete: its checks T1 to T4 passed and its change is on `origin/maven` as `3b315d0` (observed 2026-12-07T08:10Z). M8, the 903-PV day run on the version commit of the source release `2026-11`, was taken on 2026-12-05 (D8) and is Complete: the window ran from the registration at 2026-12-05T10:40:00Z to the last cycle at 2026-12-06T10:40:35Z, every check passed (T1 to T4 Pass), the record `docs/reports/soak-903pv-20261205.md` with its results folder is on `origin/maven`, and the requesting session holds the response. M3 is Complete: its checks T1 and T2 passed and its change is on `origin/maven` as `c4556cf` (observed 2026-12-07T08:36Z). M4 is Complete: the version change `a477b3f`, the annotated tag `2.0.2` and the GitHub release 2.0.2 exist on `origin` (2026-12-07), and Release Verification 1 to 7 passed, so the release 2.0.2 is released. No work row of the release is open and no next release line exists (D10); the Backlog holds M5 (Deferred) and M9 (Not started); the next work starts when the owner names a line, and its canonical document is then created through `milestone-tracking`. The state before the reset of 2026-12-03 is the commit named under History.
 
 ## Milestone
 
@@ -684,13 +684,14 @@ Last Compared: never
 
 ## Backlog
 
-M5 is unassigned and Deferred. Backlog rows are excluded from the release tally.
+M5 and M9 are unassigned; M5 is Deferred and M9 is Not started. Backlog rows are excluded from the release tally.
 
 ### Work
 
 | Group | ID | Work unit | Type | Status | Ready | Deps | Done when / Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Storage | M5 | LTS retrieval pre-processing (`pp`) | Milestone | Deferred | No | D1, D2 | D2 defers this work on 2026-11-09 because actual pp usage is unknown. Reviewed draft retained; a new dated resumption decision is required; [detail](#m5---lts-retrieval-pre-processing-pp) |
+| Documents | M9 | Link the EPICS Base preparation page from the install guide | Milestone | Not started | Yes | | `docs/README.install.md` names `book/src/install/prepare-epics-base.md` where it requires an exported `EPICS_BASE`, and the link resolves; [detail](#m9---link-the-epics-base-preparation-page-from-the-install-guide) |
 
 ### Backlog Details
 
@@ -781,6 +782,67 @@ No runtime verification has been executed for this work. The query set, baseline
 
 Title: LTS retrieval pre-processing
 Labels: enhancement
+GitHub Milestone: none
+Observed State: none
+Observed Labels: none
+Observed Milestone: none
+Last Compared: never
+
+#### M9 - Link the EPICS Base preparation page from the install guide
+
+Origin: 2.0.2 / M9
+Identity History: none
+GitHub Issue: none
+Status: Not started
+
+##### Summary
+
+The install guide `docs/README.install.md` states that the optional soft IOC test needs an exported `EPICS_BASE` with `softIoc` and `caget`, and names no procedure that prepares them. The book page `book/src/install/prepare-epics-base.md` holds that procedure and is linked from three other pages.
+
+##### Scope
+
+- One link to `book/src/install/prepare-epics-base.md` in the paragraph of `docs/README.install.md` that requires `EPICS_BASE`.
+
+Out of scope: the content of the book page; the other documents of `docs/`.
+
+##### Completion Criteria
+
+- The paragraph links the page with a relative path that resolves from `docs/`, and `git diff --check` reports nothing.
+
+##### Dependencies And Decisions
+
+- None. The page exists on `origin/maven` since the commit `abce3b2`.
+
+##### Implementation Plan
+
+Plan Status: draft
+Plan Acceptance: none
+Implementation Authorization: none
+Superseded Plan Artifacts: none
+
+1. Add the sentence with the link to the paragraph that starts with "Interactive installation offers an optional test", in the style of the link of `docs/README.install.md` to `reinstall.md`.
+2. Run T1.
+
+##### Test Plan
+
+| Label | Layer | Method | Environment | Expected Result |
+| --- | --- | --- | --- | --- |
+| T1 | Link | `test -f` on the path of the link, resolved from `docs/`; `git diff --check` | The author's host, the changed file | The target exists and the check prints nothing |
+
+##### Verification Results
+
+| Label | Observed At | Environment | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| T1 | Not run | Target not selected | Pending | none |
+
+##### Closure Evidence
+
+- none
+
+##### GitHub Projection
+
+Title: Link the EPICS Base preparation page from the install guide
+Labels: documentation
 GitHub Milestone: none
 Observed State: none
 Observed Labels: none
