@@ -43,6 +43,10 @@ HEADER
         "This script installs the operating system packages that \`configure/os/*.pkgs\` lists." \
         "bash scripts/install_os_packages.bash --help" \
         bash scripts/install_os_packages.bash --help
+    section "The upgrade script" \
+        "This script runs the steps of the upgrade procedure and the checks of each step." \
+        "bash scripts/upgrade-local.bash --help" \
+        bash scripts/upgrade-local.bash --help
     section "The real PV check" \
         "This script starts a loopback soft IOC, registers one unique PV and checks the stored samples." \
         "bash scripts/verify-local-pv.bash --help" \

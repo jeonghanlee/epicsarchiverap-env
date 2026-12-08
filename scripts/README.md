@@ -35,6 +35,7 @@ database mode; the remaining scripts have these responsibilities:
 | Script | Caller | Responsibility |
 | --- | --- | --- |
 | [install-local-common.bash](install-local-common.bash) | Three installation entry scripts | Preflight, installation order, database preparation, startup checks, and optional PV verification |
+| [upgrade-local.bash](upgrade-local.bash) | Operator on an installed host | Runs the steps of the upgrade procedure, one or all, with the checks of each step |
 | [install_os_packages.bash](install_os_packages.bash) | Installer or host administrator | Detects the OS and installs its package list; SQLite mode excludes MariaDB packages |
 | [install-payload.bash](install-payload.bash) | Make installation rules | Stages and replaces one component's WAR and logging JARs |
 | [render-db-config.bash](render-db-config.bash) | Make configuration rules | Renders escaped shell or XML database settings |

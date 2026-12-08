@@ -74,6 +74,36 @@ Options:
   -h, --help        this text
 ```
 
+## The upgrade script
+
+This script runs the steps of the upgrade procedure and the checks of each step.
+
+```bash
+bash scripts/upgrade-local.bash --help
+```
+
+The command prints:
+
+```text
+Usage: scripts/upgrade-local.bash [options] list
+       scripts/upgrade-local.bash [options] step <1-7>
+       scripts/upgrade-local.bash [options] all
+
+Options:
+  --backend <name>             sqlite (default), mariadb-uds or mariadb-tcp
+  --socket <path>              Unix socket of the existing MariaDB (mariadb-uds only)
+  --environment-commit <hash>  Approved full commit of this repository (step 2)
+  --source-commit <hash>       Approved full commit of the application source (step 2)
+  --pv <name>                  Representative PV; give at least two (step 1)
+  --changing-pv <name>         One of the --pv names whose value changes (step 1)
+  --storage-covered            The STS, MTS and LTS storage has a snapshot or copy (step 5)
+  --run-dir <path>             Run directory; default is work/upgrade/<UTC time>, and later steps use
+                               work/upgrade/latest
+  -h, --help                   Print this text
+
+The installer asks two questions in step 6. Answer both of them yourself; the script sends no answer.
+```
+
 ## The real PV check
 
 This script starts a loopback soft IOC, registers one unique PV and checks the stored samples.

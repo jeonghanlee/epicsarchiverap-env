@@ -41,6 +41,8 @@ Complete this inventory on the installed host before changing it:
 
 ## Steps
 
+The script `scripts/upgrade-local.bash` runs these steps and the verification section, one at a time or all together, and checks the result of each step; [Commands and checks of the upgrade script](upgrade-script.md) lists its commands and checks. Each step below names its script command. The script does not replace the decisions that the steps ask of the operator: it records and checks, and the operator answers the installer questions.
+
 1. **Record the running installation and preserve its inputs.**
 
    Before updating Git or invoking Make, save the installed version and any installed `.versions`. Preserve the site inputs listed above, local modifications, installed configuration, and systemd unit files/drop-ins. Record absent optional files as absent.
@@ -48,6 +50,8 @@ Complete this inventory on the installed host before changing it:
    The installed `mgmt/conf/context.xml` identifies the backend and endpoint. Read it privately because it can contain a database password. Select the installer for that backend and transport.
 
    Record representative PV state and retrieve both recent samples and a fixed historical interval. Keep these results for the comparison after startup.
+
+   Script: `bash scripts/upgrade-local.bash --pv <pv> --pv <pv> --changing-pv <pv> step 1`. It records the files listed above and the baseline of the named PVs in the run directory.
 
 2. **Select the reviewed environment and application source.**
 
@@ -94,6 +98,8 @@ Complete this inventory on the installed host before changing it:
    ```bash
    make -s print-SRC_TAG
    ```
+
+   Script: `bash scripts/upgrade-local.bash --environment-commit <environment_commit> --source-commit <source_commit> step 2` runs the merge, writes `SRC_TAG` and checks both values.
 
 3. **Preserve the site configuration and select one installer.**
 
@@ -149,6 +155,8 @@ Complete this inventory on the installed host before changing it:
 
    Without this environment, select `N` for the optional test and verify existing production PVs after startup.
 
+   Script: `bash scripts/upgrade-local.bash step 3` selects the installer and runs the host tool check. The EPICS check above is not part of it.
+
 4. **Inspect the proposed update while the appliance is running.**
 
    Resolve the configured service names and paths, and require them to match the installed-system inventory:
@@ -179,6 +187,8 @@ Complete this inventory on the installed host before changing it:
    Additive schema changes load new tables. Other schema differences stop; `--accept-schema` is not a column migration and must not be added merely to bypass the refusal.
 
    If all installable layers are unchanged, there is no installation update to apply. Continue with runtime/PV verification without stopping the appliance. An unchanged installer run does not start an appliance that was already stopped.
+
+   Script: `bash scripts/upgrade-local.bash step 4` runs both commands, requires `installation present`, and lists the changed layers. Read the reason of each layer in `inspect.txt` of the run directory; the script does not judge the reasons that this step asks you to review.
 
 5. **Take the offline recovery backup before applying changed layers.**
 
@@ -215,6 +225,8 @@ Complete this inventory on the installed host before changing it:
 
    Do not begin installation until the recovery set and its restore method are confirmed. Downtime includes this offline backup, any installer build, installation, and startup.
 
+   Script: `bash scripts/upgrade-local.bash --storage-covered step 5` stops the units, runs `dbBackup`, checks the backup and copies the installed tree, the unit files and the backup into the run directory. The option states that you have the snapshot or copy of every storage filesystem; the script cannot check that.
+
 6. **Apply the inspected update as the checkout owner.**
 
    Keep the same source pin, site values, backend, and options used for inspection. Use the same interactive Bash terminal for these commands. Record terminal output in a private log while preserving the installer's terminal input:
@@ -229,6 +241,8 @@ Complete this inventory on the installed host before changing it:
    Stop if the log directory cannot be created. Keep the pipeline and `run_status` assignment on the same line; another command can replace `PIPESTATUS`.
 
    Answer the optional PV question according to step 3. Confirm application only when the reported changed layers match step 4. Enter the sudo password when requested. Keep this run interactive; do not add `--yes` for convenience.
+
+   Script: `bash scripts/upgrade-local.bash step 6` runs the installer in a terminal that records its output. Answer both installer questions yourself, and confirm the apply question only when its layers equal the layers that step 4 listed. The script then checks the exit status, the layers of the question and the completion message.
 
    On a nonzero installer result or interruption, use the recovery steps in the next section. A nonzero log result means the log is incomplete; preserve available output and resolve that failure before closing the maintenance. A logging failure alone does not establish that installation failed. Do not repeatedly rerun a partial installation without checking its last stage and retained payloads.
 
@@ -304,5 +318,7 @@ Before ending the maintenance window, require all of the following:
    ```bash
    bash "$installer" --inspect "${options[@]}"
    ```
+
+Script: `bash scripts/upgrade-local.bash step 7` runs the seven checks above. For check 3 it compares the context file, the `ARCHAPPL_` lines of `archappl.conf`, the owners of the storage paths and the files of `config.d` with the record of step 1; compare the remaining values of the inventory by hand.
 
 Keep the installation log, before/after version and PV observations, final inspection, PV evidence path, backup/snapshot identifiers, and acquisition interruption times. Check the existing health monitor and logs again after a monitoring interval. Retain recovery artifacts through the agreed observation period.

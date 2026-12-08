@@ -5,6 +5,11 @@ based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 The source repository's POM defines build artifact names; this changelog records
 changes to the environment repository.
 
+## [Unreleased]
+
+### Added
+- `scripts/upgrade-local.bash` runs the steps of the upgrade procedure one by one or all together: record, select the commits, check the host tools, plan and inspect, stop and back up, apply with the installer, verify. Each step ends with its checks and a failed check stops the run. The operator answers the installer questions; the script sends no answer. The book page "Commands and checks of the upgrade script" describes it.
+
 ## [2.0.2] - 2026-12-07
 
 ### Added
