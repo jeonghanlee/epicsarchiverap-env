@@ -19,6 +19,7 @@ Operating system (OS), Java Development Kit (JDK), Java virtual machine (JVM), a
 - A maintenance window that permits acquisition interruption. Samples emitted while acquisition is stopped might not be recoverable.
 - An ordinary account that owns the checkout and can use `sudo`. Run the installer as that account, never with `sudo bash`.
 - A supported host: Debian 13, Rocky 8, Rocky 10.2, Ubuntu 24.04, or Ubuntu 26.04; systemd and JDK 21. Reuse the existing compatible Tomcat.
+- The host tools that the selected installer and the backup helper require, installed on the host. The installer run with `--skip-packages` does not install them, and a host installed by an older environment release might lack one. Step 3 checks them.
 - The current appliance uses the installation layout and service managed by this repository. If its service or layout differs, resolve that difference before using these commands.
 - A backup destination with adequate space and a defined restore method for every filesystem holding archive data. A VM snapshot does not automatically cover separately mounted or network storage.
 - The existing database credentials, socket or TCP endpoint, service account, and storage ownership. Record credentials privately; do not paste them into logs or the work register.
@@ -129,6 +130,16 @@ Complete this inventory on the installed host before changing it:
    ```
 
    The TCP installer requires `DB_HOST_NAME=127.0.0.1`. A remote database does not use this local-installer procedure; use the [manual reinstall procedure](https://github.com/jeonghanlee/epicsarchiverap-env/blob/maven/docs/README.install.md#reinstall-and-upgrade) after checking the remote DB separately. `--existing-db` preserves existing MariaDB accounts; it does not disable schema loading. The application password must match the existing account.
+
+   Check the host tools of the selected backend. The installer and `dbBackup` stop when one is missing; `dbBackup` stops on a missing `lsof` only after the appliance is stopped:
+
+   ```bash
+   tools=(curl jq unzip sha512sum systemctl timeout flock)
+   if [[ "$db_backend" == sqlite ]]; then tools+=(sqlite3 lsof runuser); else tools+=(mysql mysqldump gzip); fi
+   for tool in "${tools[@]}"; do command -v "$tool" > /dev/null || printf 'missing: %s\n' "$tool"; done
+   ```
+
+   Require no output. For each `missing:` line, install that tool with the host package manager before the maintenance window, for example `sudo dnf install lsof` on Rocky 8, and run the check again.
 
    Optional: if using the soft IOC test, source the site's EPICS environment and check it before the maintenance window:
 
