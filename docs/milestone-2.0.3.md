@@ -7,18 +7,18 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1 is Complete and M3 (Tomcat 9.0.124) is In progress: its plan is accepted, its implementation is authorized (2026-12-08), and T1 and T2 pass on the working tree. Commit the change, push it, and record the landing evidence in the Closure Evidence of M3 to complete it; M2 stays Deferred in the Backlog until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5) and M3 (from M10, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 are Complete and the Milestone section has no open row. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision; name new work for the line 2.0.3 before starting it. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5) and M3 (from M10, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 2 M rows and 0 G rows. Complete 1. M3 is In progress. No row is Ready.
+Assigned work: 2 M rows and 0 G rows. Complete 2. No row is In progress, and no row is Ready.
 
 ### Work
 
 | Group | ID | Work unit | Type | Status | Ready | Deps | Done when / Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Operations | M1 | Script the upgrade procedure with a check after each step | Milestone | Complete | No | D1, D2, D3, D6 | `scripts/upgrade-local.bash` runs the steps of `book/src/install/upgrade-maintenance.md` one by one or all together, checks the result of each step, and a run on a Rocky 8 guest from the tag `2.0.1` to the tag `2.0.2` passes; [detail](#m1---script-the-upgrade-procedure-with-a-check-after-each-step) |
-| Runtime | M3 | Move the Tomcat of the environment from 9.0.122 to 9.0.124 | Milestone | In progress | No | | `configure/CONFIG_TOMCAT` sets `TOMCAT_MINOR_VER:=0.124` and every page that names the version of that file agrees; [detail](#m3---move-the-tomcat-of-the-environment-from-90122-to-90124) |
+| Runtime | M3 | Move the Tomcat of the environment from 9.0.122 to 9.0.124 | Milestone | Complete | No | | `configure/CONFIG_TOMCAT` sets `TOMCAT_MINOR_VER:=0.124` and every page that names the version of that file agrees; [detail](#m3---move-the-tomcat-of-the-environment-from-90122-to-90124) |
 
 ### Decisions
 
@@ -127,7 +127,7 @@ Last Compared: never
 Origin: 2.0.3 / M3
 Identity History: none
 GitHub Issue: none
-Status: In progress
+Status: Complete
 
 ##### Summary
 
@@ -175,7 +175,8 @@ Superseded Plan Artifacts: none
 
 ##### Closure Evidence
 
-- none
+- Landing, observed 2026-12-09T02:09Z after `git fetch` (`git rev-parse origin/maven` equals `HEAD`): the commits `2136e27555dcc32705d2bff0596515c84d185edd` (configuration, generated page, documents, changelog) and `503ae41b4b5960a8d5faa429d6b127fd22478a5a` (plan acceptance, results) are on `origin/maven`.
+- T1 and T2 are Pass above. The comparison of the installer (`scripts/install-local-common.bash`) has not run with this Tomcat; the next upgrade run is its first use, as the Test Plan states.
 
 ##### GitHub Projection
 
