@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 are Complete and M4 (the check of the script and the Tomcat download) is In progress: its plan is accepted and its implementation is authorized (2026-12-08). T1, T2 and T3 pass and their results are recorded below. The next action is the closure: after the commit that records T3 is pushed, record its landing in the Closure Evidence of M4 and set M4 to Complete. M2 (LTS `pp`) stays Deferred in the Backlog until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5) and M3 (from M10, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1, M3 and M4 are Complete and the Milestone section has no open row. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. Name new work for the line 2.0.3 before starting it; the observation in the Closure Evidence of M4 about the new-sample check of the upgrade script is a candidate. M2 (LTS `pp`) stays Deferred in the Backlog until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5) and M3 (from M10, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 3 M rows and 0 G rows. Complete 2. M4 is In progress. No row is Ready.
+Assigned work: 3 M rows and 0 G rows. Complete 3. No row is In progress, and no row is Ready.
 
 ### Work
 
@@ -19,7 +19,7 @@ Assigned work: 3 M rows and 0 G rows. Complete 2. M4 is In progress. No row is R
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Operations | M1 | Script the upgrade procedure with a check after each step | Milestone | Complete | No | D1, D2, D3, D6 | `scripts/upgrade-local.bash` runs the steps of `book/src/install/upgrade-maintenance.md` one by one or all together, checks the result of each step, and a run on a Rocky 8 guest from the tag `2.0.1` to the tag `2.0.2` passes; [detail](#m1---script-the-upgrade-procedure-with-a-check-after-each-step) |
 | Runtime | M3 | Move the Tomcat of the environment from 9.0.122 to 9.0.124 | Milestone | Complete | No | | `configure/CONFIG_TOMCAT` sets `TOMCAT_MINOR_VER:=0.124` and every page that names the version of that file agrees; [detail](#m3---move-the-tomcat-of-the-environment-from-90122-to-90124) |
-| Operations | M4 | Check the upgrade script and the Tomcat download with answers typed by the operator | Milestone | In progress | No | M1, M3, D6 | a run of `all` from an installed tag `2.0.1` to the current environment commit, started from a checkout that lacks the script, passes every check with both installer questions typed by the operator, and a first installation of that commit downloads Tomcat 9.0.124 and passes the SHA-512 comparison of the installer; [detail](#m4---check-the-upgrade-script-and-the-tomcat-download-with-answers-typed-by-the-operator) |
+| Operations | M4 | Check the upgrade script and the Tomcat download with answers typed by the operator | Milestone | Complete | No | M1, M3, D6 | a run of `all` from an installed tag `2.0.1` to the current environment commit, started from a checkout that lacks the script, passes every check with both installer questions typed by the operator, and a first installation of that commit downloads Tomcat 9.0.124 and passes the SHA-512 comparison of the installer; [detail](#m4---check-the-upgrade-script-and-the-tomcat-download-with-answers-typed-by-the-operator) |
 
 ### Decisions
 
@@ -194,7 +194,7 @@ Last Compared: never
 Origin: 2.0.3 / M4
 Identity History: none
 GitHub Issue: none
-Status: In progress
+Status: Complete
 
 ##### Summary
 
@@ -252,7 +252,9 @@ Size: one Rocky 8 guest (2 vCPU, 4 GiB, 30 GiB), the install of the tag `2.0.1` 
 
 ##### Closure Evidence
 
-- none
+- Landing, observed 2026-12-09T19:33Z after `git fetch` (`git rev-parse origin/maven` equals `HEAD`): the commits `b3437b34b6c658af35d5982eafd300edbe199c16` (plan, results of T1 and T2) and `923f01e05e6453213d23cda03b7a8771d9181bd0` (result of T3) are on `origin/maven`. This work changed no file besides this register.
+- T1, T2 and T3 are Pass above. The runs used the SQLite backend on Rocky 8; the MariaDB backends have not run, and they are outside the scope of this work.
+- Observation outside the scope, not changed: the check of step 7 of `scripts/upgrade-local.bash` that the changing PV stored new samples passes when the retrieval returns one sample, and the retrieval also returns the last sample before the start of the requested range. In the runs of T1 and T3 the returned sample was stamped a few seconds before the `since` time of the check, so the check cannot tell a new sample from an old one. The runs of this work did store new samples (T1: 1 sample at 04:49:32Z after the restart). Whether to change the check is not decided.
 
 ##### GitHub Projection
 
