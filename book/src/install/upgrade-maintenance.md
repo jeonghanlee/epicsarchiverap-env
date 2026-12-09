@@ -41,7 +41,7 @@ Complete this inventory on the installed host before changing it:
 
 ## Steps
 
-The script `scripts/upgrade-local.bash` runs these steps and the verification section, one at a time or all together, and checks the result of each step; [Commands and checks of the upgrade script](upgrade-script.md) lists its commands and checks. Each step below names its script command. The script does not replace the decisions that the steps ask of the operator: it records and checks, and the operator answers the installer questions.
+The script `scripts/upgrade-local.bash` runs these steps and the verification section, one at a time or all together, and checks the result of each step; [Commands and checks of the upgrade script](upgrade-script.md) lists its commands and checks. Each step below names its script command. The target environment commit must contain the script; [Target commit of step 2](upgrade-script.md#target-commit-of-step-2) gives the reason and the way to start from a checkout that does not hold the script. The script does not replace the decisions that the steps ask of the operator: it records and checks, and the operator answers the installer questions.
 
 1. **Record the running installation and preserve its inputs.**
 

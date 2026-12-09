@@ -63,6 +63,12 @@ Step 6 needs a terminal on its input, because the installer asks its questions t
 | 1 | A step ran and at least one check failed. |
 | 2 | Wrong usage or a missing precondition, such as a missing run directory. |
 
+## Target commit of step 2
+
+Step 2 merges the environment commit with `--ff-only` and requires `HEAD` to equal it afterwards. The script is part of the repository, so the target commit must contain the script, and a checkout that holds the script cannot target an earlier commit such as the tag `2.0.2`, which does not hold it. For such an update, run the steps of the [upgrade procedure](upgrade-maintenance.md) by hand.
+
+A checkout that does not hold the script yet needs the commit that holds it before step 1. First record the Git state and the installed version by hand, as step 1 of the procedure describes. Then check that the checkout is on the branch `maven` and has no uncommitted changes, run `git fetch origin` and `git merge --ff-only <environment_commit>` in the checkout, and run the script with `--environment-commit` set to that same commit. Step 1 then records the new `HEAD`, and step 2 finds the merge already done.
+
 ## Run the steps
 
 Run all steps in one command. Replace each placeholder with the value of the installed host:
