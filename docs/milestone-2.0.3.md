@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1, M3 and M4 are Complete and M5 (the new-sample check of the upgrade script) is In progress: its plan is accepted and its implementation is authorized (2026-12-09), and T1, T2 and T3 pass (results below). The next action is the closure: after the commits that carry the change of the script, the page row and these results are pushed, record their landing in the Closure Evidence of M5 and set M5 to Complete. M2 (LTS `pp`) stays Deferred in the Backlog until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5) and M3 (from M10, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1, M3, M4 and M5 are Complete and the Milestone section has no open row. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. Name new work for the line 2.0.3 before starting it. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 4 M rows and 0 G rows. Complete 3. M5 is In progress. No row is Ready.
+Assigned work: 4 M rows and 0 G rows. Complete 4. No row is In progress, and no row is Ready.
 
 ### Work
 
@@ -20,7 +20,7 @@ Assigned work: 4 M rows and 0 G rows. Complete 3. M5 is In progress. No row is R
 | Operations | M1 | Script the upgrade procedure with a check after each step | Milestone | Complete | No | D1, D2, D3, D6 | `scripts/upgrade-local.bash` runs the steps of `book/src/install/upgrade-maintenance.md` one by one or all together, checks the result of each step, and a run on a Rocky 8 guest from the tag `2.0.1` to the tag `2.0.2` passes; [detail](#m1---script-the-upgrade-procedure-with-a-check-after-each-step) |
 | Runtime | M3 | Move the Tomcat of the environment from 9.0.122 to 9.0.124 | Milestone | Complete | No | | `configure/CONFIG_TOMCAT` sets `TOMCAT_MINOR_VER:=0.124` and every page that names the version of that file agrees; [detail](#m3---move-the-tomcat-of-the-environment-from-90122-to-90124) |
 | Operations | M4 | Check the upgrade script and the Tomcat download with answers typed by the operator | Milestone | Complete | No | M1, M3, D6 | a run of `all` from an installed tag `2.0.1` to the current environment commit, started from a checkout that lacks the script, passes every check with both installer questions typed by the operator, and a first installation of that commit downloads Tomcat 9.0.124 and passes the SHA-512 comparison of the installer; [detail](#m4---check-the-upgrade-script-and-the-tomcat-download-with-answers-typed-by-the-operator) |
-| Operations | M5 | Make the new-sample check of the upgrade script count only samples after the apply | Milestone | In progress | No | M1, M4 | step 7 of `scripts/upgrade-local.bash` passes its new-sample check only when the changing PV has a sample stamped at or after the `since` time, and a run with the soft IOC stopped for more than 60 seconds fails that check; [detail](#m5---make-the-new-sample-check-of-the-upgrade-script-count-only-samples-after-the-apply) |
+| Operations | M5 | Make the new-sample check of the upgrade script count only samples after the apply | Milestone | Complete | No | M1, M4 | step 7 of `scripts/upgrade-local.bash` passes its new-sample check only when the changing PV has a sample stamped at or after the `since` time, and a run with the soft IOC stopped for more than 60 seconds fails that check; [detail](#m5---make-the-new-sample-check-of-the-upgrade-script-count-only-samples-after-the-apply) |
 
 ### Decisions
 
@@ -272,7 +272,7 @@ Last Compared: never
 Origin: 2.0.3 / M5
 Identity History: none
 GitHub Issue: none
-Status: In progress
+Status: Complete
 
 ##### Summary
 
@@ -329,7 +329,8 @@ Size: static checks (about 1 minute) and one start of the Rocky 8 guest from the
 
 ##### Closure Evidence
 
-- none
+- Landing, observed 2026-12-09T22:10Z after `git fetch` (`git rev-parse origin/maven` equals `HEAD`): the commits `9c696ce27e8f5d487bec9b4462086b8c2a0871ed` (the check of step 7 and the row of the page) and `2dfd113949b33ce9e88a40fa41eeb082fa8402fd` (the plan and the results of T1 to T3) are on `origin/maven`.
+- T1, T2 and T3 are Pass above. The runs of T2 and T3 used the SQLite backend on Rocky 8; the old script passed the check on the sample before the range and the changed script failed it, as the Completion Criteria require.
 
 ##### GitHub Projection
 
