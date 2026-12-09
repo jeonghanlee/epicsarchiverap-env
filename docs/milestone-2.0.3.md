@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 are Complete and the Milestone section has no open row. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision; name new work for the line 2.0.3 before starting it. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5) and M3 (from M10, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 are Complete and M4 (the check of the script and the Tomcat download) is In progress: its plan is accepted and its implementation is authorized (2026-12-08). T1 and T2 pass and their results are recorded below. The next action is T3: ask the provider to start the guest again, prepare the tag `2.0.1` as plan item 2 says, and let the owner type both answers of `all` at the terminal. The guest is shut off and kept. M2 (LTS `pp`) stays Deferred in the Backlog until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5) and M3 (from M10, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 2 M rows and 0 G rows. Complete 2. No row is In progress, and no row is Ready.
+Assigned work: 3 M rows and 0 G rows. Complete 2. M4 is In progress. No row is Ready.
 
 ### Work
 
@@ -19,6 +19,7 @@ Assigned work: 2 M rows and 0 G rows. Complete 2. No row is In progress, and no 
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Operations | M1 | Script the upgrade procedure with a check after each step | Milestone | Complete | No | D1, D2, D3, D6 | `scripts/upgrade-local.bash` runs the steps of `book/src/install/upgrade-maintenance.md` one by one or all together, checks the result of each step, and a run on a Rocky 8 guest from the tag `2.0.1` to the tag `2.0.2` passes; [detail](#m1---script-the-upgrade-procedure-with-a-check-after-each-step) |
 | Runtime | M3 | Move the Tomcat of the environment from 9.0.122 to 9.0.124 | Milestone | Complete | No | | `configure/CONFIG_TOMCAT` sets `TOMCAT_MINOR_VER:=0.124` and every page that names the version of that file agrees; [detail](#m3---move-the-tomcat-of-the-environment-from-90122-to-90124) |
+| Operations | M4 | Check the upgrade script and the Tomcat download with answers typed by the operator | Milestone | In progress | No | M1, M3, D6 | a run of `all` from an installed tag `2.0.1` to the current environment commit, started from a checkout that lacks the script, passes every check with both installer questions typed by the operator, and a first installation of that commit downloads Tomcat 9.0.124 and passes the SHA-512 comparison of the installer; [detail](#m4---check-the-upgrade-script-and-the-tomcat-download-with-answers-typed-by-the-operator) |
 
 ### Decisions
 
@@ -182,6 +183,81 @@ Superseded Plan Artifacts: none
 
 Title: Move the Tomcat of the environment from 9.0.122 to 9.0.124
 Labels: enhancement
+GitHub Milestone: none
+Observed State: none
+Observed Labels: none
+Observed Milestone: none
+Last Compared: never
+
+#### M4 - Check the upgrade script and the Tomcat download with answers typed by the operator
+
+Origin: 2.0.3 / M4
+Identity History: none
+GitHub Issue: none
+Status: In progress
+
+##### Summary
+
+The runs of the upgrade script so far used a driver that typed the installer answers, and the way to start the script from a checkout that lacks it was reviewed but not run. The comparison that the installer makes between the downloaded Tomcat archive and its SHA-512 file has not run with Tomcat 9.0.124. The upgrade procedure and the script pass `--tomcat existing`, so an upgrade never reaches that comparison; only a first installation, or `--tomcat replace`, downloads Tomcat. An upgrade from the tag `2.0.2` to the current environment commit changes no installer layer, so its steps 5 and 6 do not apply; T1 therefore starts from the tag `2.0.1`. This work runs both paths on a Rocky 8 guest.
+
+##### Scope
+
+- T1: an upgrade of an installed tag `2.0.1` to the current environment commit, started from a checkout that lacks the script as the page `book/src/install/upgrade-script.md` describes, with `all`; an `expect` driver types the two installer answers for the operator.
+- T2: a first installation of the same environment commit on a clean guest, which runs the download of Tomcat 9.0.124 and the SHA-512 comparison of `scripts/install-local-common.bash`; the same driver types the answers.
+- T3: the run of T1 again with both installer questions typed by the operator at the terminal. It needs the owner and its own start of the guest.
+
+Out of scope: a change of the script, the installers or the book pages (a finding is reported and settled as separate work); the MariaDB backends; the replacement of Tomcat on an installed appliance.
+
+##### Completion Criteria
+
+- T1: every check of the steps 1 to 7 passes, and the layers of the apply question equal the layers of the inspection.
+- T3: the same result as T1, and the terminal record of step 6 shows the answers typed by the operator.
+- T2: the installer ends with exit status 0 and its completion message, its output shows no Tomcat checksum failure, and the installed Tomcat prints version 9.0.124.
+
+##### Dependencies And Decisions
+
+- M1 and M3 are Complete. D6 names the operator as the one who types the answers.
+- The guest comes from the provider: the retained Rocky 8 guest of the earlier test, started again for its requester, or a new guest.
+
+##### Implementation Plan
+
+Plan Status: accepted
+Plan Acceptance: 2026-12-08
+Implementation Authorization: 2026-12-08
+Superseded Plan Artifacts: none
+
+Size: one Rocky 8 guest (2 vCPU, 4 GiB, 30 GiB), the install of the tag `2.0.1` (about 6 minutes), T1 (about 15 minutes), T2 (about 10 minutes), and the clean-up of the guest between the runs. Reserve 2 hours. The owner accepted this size on 2026-12-08. T3 repeats the install and T1 (about 25 minutes) with the owner at the terminal, at a later start of the guest.
+
+1. Ask the provider for the guest and have it clean. `<environment_commit>` is the full hash of the head of `origin/maven` when the runs start; record it. `<source_commit>` is `0f6d1ccaf756d2364142134bc539d0109a3cbfa1`, the commit of the tag `2026-11` that `SRC_TAG` selects.
+2. T1: clone the repository, run `git checkout -B maven 2.0.1` in the clone so that the branch `maven` points at the tag, write `SRC_TAG:=e0a8e66ed09e840ab8ed67dae81b25474605db08` (the source commit that the tag `2.0.1` installs) to `RELEASE.local` in the directory above the clone, install it with `bash scripts/install-local-sqlite.bash` (when `/opt/tomcat9` exists and the checkout owner cannot execute it, the installer also asks `Tomcat choice [1/2; anything else cancels]:`; the driver answers `1`, use the existing Tomcat), and archive two PVs, one that changes and one that does not; name them `<changing_pv>` and `<second_pv>`. Record the Git state and the installed version by hand, check that the checkout is on the branch `maven` and clean, run `git fetch origin` and `git merge --ff-only <environment_commit>` in the checkout, then run `bash scripts/upgrade-local.bash --pv '<changing_pv>' --pv '<second_pv>' --changing-pv '<changing_pv>' --environment-commit '<environment_commit>' --source-commit '<source_commit>' --storage-covered all` while an `expect` driver types the answers for the operator.
+3. T2: bring the guest to a clean state, without Tomcat at `/opt/tomcat9`, and run `bash scripts/install-local-sqlite.bash` of `<environment_commit>` for a first installation, without `--skip-packages`, `--tomcat` and `--yes`, while the driver types the answers. After it ends, run `sudo -n -u tomcat /opt/tomcat9/bin/version.sh` (the service user `tomcat` is the default; the checkout owner may not execute the Tomcat scripts).
+4. Record the results of T1 and T2, report the guest finished to the provider.
+5. T3: when the owner is at the terminal, start the guest again and bring it to a clean state as in item 3, except that `/opt/tomcat9` stays: move the appliance, `/arch` and the checkout of T2 aside, so that `git clone` finds no existing directory. Repeat item 2 with the owner typing both answers of `all`, record the result, and report the guest finished.
+
+##### Test Plan
+
+| Label | Layer | Method | Environment | Expected Result |
+| --- | --- | --- | --- | --- |
+| T1 | Real path, upgrade | The steps of the plan, item 2, with the driver typing | the Rocky 8 guest, installed from the tag `2.0.1` | every check passes; the apply question shows the layers of the inspection |
+| T2 | Real path, first installation | The installer command of the plan, item 3, and the `version.sh` command that follows it | the Rocky 8 guest, clean | exit status 0, the completion message, no checksum failure, and the output of `version.sh` names 9.0.124 |
+| T3 | Real path, upgrade typed by the operator | The steps of the plan, item 2, with the owner typing both answers | the Rocky 8 guest, installed again from the tag `2.0.1` | the result of T1, and the terminal record of step 6 shows the answers typed by the owner |
+
+##### Verification Results
+
+| Label | Observed At | Environment | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| T1 | 2026-12-09T04:49Z | the Rocky 8 guest, installed from the tag `2.0.1` (checkout `e906960f25efdae80f8bd6272519cde23606f393`, installed source `e0a8e66e`) | Pass | The checkout held no script. Recorded by hand, then `git merge --ff-only c0992be98185af39ea4f1477c240a19f98c70491` (the head of `origin/maven`) gave the script. `all` ran steps 1 to 7 from 04:48:15Z to 04:49:41Z and printed `All steps passed.` Step 4 printed `changed layers: program, configuration`. Step 5: `dbBackup` exit 0 and `PRAGMA integrity_check` `ok`. Step 6: the driver typed `N` to the PV question and `y` to the apply question; the layers of the apply question equal the inspection; installer exit 0 and the completion message. Step 7: every check passed; the changing PV had 1 stored sample at its check, about 1 second after the restart, and the check requires more than 0. A first run from the tag `2.0.2` printed `All steps passed.` with steps 5 and 6 not applicable, because no installer layer differs between the tag `2.0.2` and the head. |
+| T2 | 2026-12-09T04:54Z | the Rocky 8 guest, clean: no appliance, no `/opt/tomcat9`, the checkout at the head of `origin/maven` | Pass | `bash scripts/install-local-sqlite.bash` with the driver answering `N` to the PV question and `y` to the install question: exit 0 and `Installation completed. All required installation checks passed.` The output shows `make tomcat.get` saving `apache-tomcat-9.0.124.tar.gz` (13485996 bytes) and then `tomcat.install`; no Tomcat question was asked. The installer prints nothing when its SHA-512 comparison passes and stops with `Invalid Tomcat SHA-512 checksum` or a failed check when it does not; neither happened. `sudo -n -u tomcat /opt/tomcat9/bin/version.sh` printed `Server version: Apache Tomcat/9.0.124`. The archive on the guest has the SHA-512 that begins `925e4fef`, as on Maven Central. |
+| T3 | Not run | Needs the owner at the terminal | Pending | none |
+
+##### Closure Evidence
+
+- none
+
+##### GitHub Projection
+
+Title: Check the upgrade script and the Tomcat download with answers typed by the operator
+Labels: none
 GitHub Milestone: none
 Observed State: none
 Observed Labels: none
