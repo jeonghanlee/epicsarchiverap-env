@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1, M3 and M4 are Complete and the Milestone section has no open row. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. Name new work for the line 2.0.3 before starting it; the observation in the Closure Evidence of M4 about the new-sample check of the upgrade script is a candidate. M2 (LTS `pp`) stays Deferred in the Backlog until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5) and M3 (from M10, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1, M3 and M4 are Complete and M5 (the new-sample check of the upgrade script) is In progress: its plan is accepted and its implementation is authorized (2026-12-09), and T1, T2 and T3 pass (results below). The next action is the closure: after the commits that carry the change of the script, the page row and these results are pushed, record their landing in the Closure Evidence of M5 and set M5 to Complete. M2 (LTS `pp`) stays Deferred in the Backlog until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5) and M3 (from M10, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 3 M rows and 0 G rows. Complete 3. No row is In progress, and no row is Ready.
+Assigned work: 4 M rows and 0 G rows. Complete 3. M5 is In progress. No row is Ready.
 
 ### Work
 
@@ -20,6 +20,7 @@ Assigned work: 3 M rows and 0 G rows. Complete 3. No row is In progress, and no 
 | Operations | M1 | Script the upgrade procedure with a check after each step | Milestone | Complete | No | D1, D2, D3, D6 | `scripts/upgrade-local.bash` runs the steps of `book/src/install/upgrade-maintenance.md` one by one or all together, checks the result of each step, and a run on a Rocky 8 guest from the tag `2.0.1` to the tag `2.0.2` passes; [detail](#m1---script-the-upgrade-procedure-with-a-check-after-each-step) |
 | Runtime | M3 | Move the Tomcat of the environment from 9.0.122 to 9.0.124 | Milestone | Complete | No | | `configure/CONFIG_TOMCAT` sets `TOMCAT_MINOR_VER:=0.124` and every page that names the version of that file agrees; [detail](#m3---move-the-tomcat-of-the-environment-from-90122-to-90124) |
 | Operations | M4 | Check the upgrade script and the Tomcat download with answers typed by the operator | Milestone | Complete | No | M1, M3, D6 | a run of `all` from an installed tag `2.0.1` to the current environment commit, started from a checkout that lacks the script, passes every check with both installer questions typed by the operator, and a first installation of that commit downloads Tomcat 9.0.124 and passes the SHA-512 comparison of the installer; [detail](#m4---check-the-upgrade-script-and-the-tomcat-download-with-answers-typed-by-the-operator) |
+| Operations | M5 | Make the new-sample check of the upgrade script count only samples after the apply | Milestone | In progress | No | M1, M4 | step 7 of `scripts/upgrade-local.bash` passes its new-sample check only when the changing PV has a sample stamped at or after the `since` time, and a run with the soft IOC stopped for more than 60 seconds fails that check; [detail](#m5---make-the-new-sample-check-of-the-upgrade-script-count-only-samples-after-the-apply) |
 
 ### Decisions
 
@@ -259,6 +260,80 @@ Size: one Rocky 8 guest (2 vCPU, 4 GiB, 30 GiB), the install of the tag `2.0.1` 
 ##### GitHub Projection
 
 Title: Check the upgrade script and the Tomcat download with answers typed by the operator
+Labels: none
+GitHub Milestone: none
+Observed State: none
+Observed Labels: none
+Observed Milestone: none
+Last Compared: never
+
+#### M5 - Make the new-sample check of the upgrade script count only samples after the apply
+
+Origin: 2.0.3 / M5
+Identity History: none
+GitHub Issue: none
+Status: In progress
+
+##### Summary
+
+Step 7 of `scripts/upgrade-local.bash` checks that the changing PV stored new samples. It requests the data from the `since` time and passes when the retrieval returns at least one sample. The retrieval also returns the last sample before the start of the requested range, so the check passes when the appliance stored no new sample after the apply. In the runs of M4 (T1 and T3) the returned sample was stamped about 8 seconds before the `since` time. This work makes the check count only samples stamped at or after the `since` time.
+
+##### Scope
+
+- The new-sample check of step 7 in `scripts/upgrade-local.bash`: keep only the samples whose `secs` is at or after the `since` time before it counts them. The `since` time stays the end of the installer run, or 60 seconds before the check when no update was applied.
+- The row of step 7 in `book/src/install/upgrade-script.md` states that the check needs a sample after the apply.
+
+Out of scope: the other checks of step 7; the procedure page `book/src/install/upgrade-maintenance.md`; `CHANGELOG.md`, which names no check and describes a script that no release has shipped; a record of the stop time in the run directory.
+
+##### Completion Criteria
+
+- With the changing PV storing samples, `step 7` passes the new-sample check with the changed script.
+- With the soft IOC stopped for more than 60 seconds, the old script passes the new-sample check on the sample before the range, and the changed script fails it with the message that names the check.
+- `bash -n` and `shellcheck -x` print nothing for the changed script, and the page row names the sample after the apply.
+
+##### Dependencies And Decisions
+
+- M1 is Complete. M4 is Complete and holds the observation in its Closure Evidence.
+- The owner chose this method on 2026-12-09: count only samples stamped at or after the `since` time.
+
+##### Implementation Plan
+
+Plan Status: accepted
+Plan Acceptance: 2026-12-09
+Implementation Authorization: 2026-12-09
+Superseded Plan Artifacts: none
+
+Size: static checks (about 1 minute) and one start of the Rocky 8 guest from the provider (2 vCPU, 4 GiB, 30 GiB), which keeps the state of the last run of M4: step 7 of the old script and of the changed script in two states of the appliance, about 30 minutes. Reserve 1 hour. The owner accepted this size on 2026-12-09.
+
+1. In `scripts/upgrade-local.bash`, change the new-sample check so that the count takes only the elements of `.[0].data` whose `secs` is at or after the epoch of the `since` time (`jq` with `select(.secs >= <since epoch>)`), and keep the retry of 30 times at 3 seconds.
+2. In `book/src/install/upgrade-script.md`, change the wording of the row of step 7 so that "new samples" names samples after the apply.
+3. Run T1.
+4. Ask the provider to start the guest. The appliance on the guest already archives the PVs `UPG:counter` (a `calc` record that adds 1 each second) and `UPG:fixed` (an `ao` record with the value 42), which the file `~/upg/soft.db` of the guest defines. Start the soft IOC as the earlier runs did: `export EPICS_CA_ADDR_LIST=127.0.0.1 EPICS_CA_AUTO_ADDR_LIST=NO EPICS_CAS_INTF_ADDR_LIST=127.0.0.1 EPICS_CAS_BEACON_ADDR_LIST=127.0.0.1 EPICS_CAS_AUTO_BEACON_ADDR_LIST=NO`, then `nohup /opt/epics/1.5.0/rocky-8.10/7.0.10/base/bin/linux-x86_64/softIoc -S -d ~/upg/soft.db > ~/upg/ioc.log 2>&1 < /dev/null &`. Keep the script of the checkout as `~/upg/upgrade-local.old` and the changed script as `~/upg/upgrade-local.new`; before each run copy the one to run onto `scripts/upgrade-local.bash` of the checkout, because the script takes the repository from its own path. Create a new run directory with `bash scripts/upgrade-local.bash --pv UPG:counter --pv UPG:fixed --changing-pv UPG:counter step 1`: it has no `apply_end_utc`, so step 7 takes `since` as 60 seconds before the check. Run T2. Then stop the soft IOC with `pkill -x softIoc`, wait 70 seconds so that the last stored sample is older than `since`, and run T3. The appliance, its engine and its retrieval keep running.
+5. Record the results and report the guest finished.
+
+##### Test Plan
+
+| Label | Layer | Method | Environment | Expected Result |
+| --- | --- | --- | --- | --- |
+| T1 | Static | `bash -n` and `shellcheck -x` on `scripts/upgrade-local.bash` | the checkout | no output from either |
+| T2 | Real path, samples arriving | `bash scripts/upgrade-local.bash step 7` of the old script and of the changed script in the new run directory of plan item 4, with the appliance and the soft IOC running | the Rocky 8 guest in the state of the last run of M4 | both print `PASS` for the new-sample check; the changed script prints a sample stamped at or after `since` |
+| T3 | Real path, no new samples | the same two commands in the same new run directory, 70 seconds after the soft IOC was stopped as plan item 4 says | the same guest | the old script prints `PASS` for the new-sample check on a sample stamped before `since` (the file `since-start.json` of the run holds it); the changed script prints `FAIL  new samples` |
+
+##### Verification Results
+
+| Label | Observed At | Environment | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| T1 | 2026-12-09T20:17Z | the checkout with the changed script | Pass | `bash -n scripts/upgrade-local.bash` and `shellcheck -x scripts/upgrade-local.bash` printed nothing; `book/scripts/check-generated.bash` printed `current` for every page. |
+| T2 | 2026-12-09T20:19Z | the Rocky 8 guest in the state of the last run of M4, the appliance and the soft IOC running; new run directory from `step 1` with an empty `apply_end_utc` | Pass | `step 7` of the old script printed `PASS  UPG:counter stored 61 samples since 2026-12-09T20:18:50.000Z`; its first returned sample was stamped 20:18:49Z, before `since`. `step 7` of the changed script printed `PASS  UPG:counter stored 60 samples since 2026-12-09T20:18:52.000Z`; its first returned sample was stamped 20:18:51Z, before `since`, and was not counted. Both runs exited 0. |
+| T3 | 2026-12-09T20:21Z | the same guest and run directory, the soft IOC stopped at 20:19:58Z, 70 seconds before the runs | Pass | The old script printed `PASS  UPG:counter stored 1 samples since 2026-12-09T20:20:08.000Z`; the one sample returned was stamped 20:19:57Z, before `since`. The changed script printed `FAIL  new samples: no sample of UPG:counter since 2026-12-09T20:20:09.000Z` on the same sample and exited 1 with that one failed check. |
+
+##### Closure Evidence
+
+- none
+
+##### GitHub Projection
+
+Title: Make the new-sample check of the upgrade script count only samples after the apply
 Labels: none
 GitHub Milestone: none
 Observed State: none
