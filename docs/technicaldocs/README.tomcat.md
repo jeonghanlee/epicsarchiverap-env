@@ -1,6 +1,6 @@
 # Tomcat9
 
-The appliance uses Tomcat 9.0.122 for its four WAR instances. Tomcat 10 and 11
+The appliance uses Tomcat 9.0.124 for its four WAR instances. Tomcat 10 and 11
 migration is not part of the current runtime plan.
 
 ## Predefine variables
@@ -17,10 +17,10 @@ TOMCAT_DEFAULT_SERVER_XML = server.xml
 TOMCAT_HOME = /opt/tomcat9
 TOMCAT_INSTALL_LOCATION = /opt/tomcat9
 TOMCAT_MAJOR_VER = 9
-TOMCAT_MINOR_VER = 0.122
-TOMCAT_SRC = apache-tomcat-9.0.122.tar.gz
-TOMCAT_URL = "https://repo.maven.apache.org/maven2/org/apache/tomcat/tomcat/9.0.122/tomcat-9.0.122.tar.gz"
-TOMCAT_VER = 9.0.122
+TOMCAT_MINOR_VER = 0.124
+TOMCAT_SRC = apache-tomcat-9.0.124.tar.gz
+TOMCAT_URL = "https://repo.maven.apache.org/maven2/org/apache/tomcat/tomcat/9.0.124/tomcat-9.0.124.tar.gz"
+TOMCAT_VER = 9.0.124
 ```
 
 ## Setup

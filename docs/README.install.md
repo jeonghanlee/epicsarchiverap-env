@@ -247,7 +247,7 @@ reported failure before repeating installation or starting the service.
 ## Host prerequisites (provided by the host, not by aa-env)
 
 - JDK 21 with `JAVA_HOME` at the distribution path.
-- Tomcat 9.0.122 as a shared `CATALINA_HOME` at `/opt/tomcat9`, readable and
+- Tomcat 9.0.124 as a shared `CATALINA_HOME` at `/opt/tomcat9`, readable and
   executable by the service user (dirs `r-x`, `bin/*.sh` executable, `lib/*.jar`
   readable). No Tomcat service runs; aa-env uses the binaries only.
 - For the MariaDB backend (`DB_BACKEND=mariadb`, the default): MariaDB reachable

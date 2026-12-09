@@ -1,6 +1,6 @@
 #
 # Minor and patch version of Tomcat.
-TOMCAT_MINOR_VER:=0.122
+TOMCAT_MINOR_VER:=0.124
 # Full version of Tomcat.
 TOMCAT_VER:=$(TOMCAT_MAJOR_VER).$(TOMCAT_MINOR_VER)
 # File name under which tomcat.get saves the Tomcat archive in the checkout.

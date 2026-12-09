@@ -166,7 +166,7 @@ An assignment with `:=` is evaluated once, where it is written. An assignment wi
 
 | Variable | Operator | Value as written | Description |
 | :--- | :--- | :--- | :--- |
-| `TOMCAT_MINOR_VER` | `:=` | `0.122` | Minor and patch version of Tomcat. |
+| `TOMCAT_MINOR_VER` | `:=` | `0.124` | Minor and patch version of Tomcat. |
 | `TOMCAT_VER` | `:=` | `$(TOMCAT_MAJOR_VER).$(TOMCAT_MINOR_VER)` | Full version of Tomcat. |
 | `TOMCAT_SRC` | `:=` | `apache-tomcat-$(TOMCAT_VER).tar.gz` | File name under which tomcat.get saves the Tomcat archive in the checkout. |
 | `TOMCAT_URL` | `:=` | `"https://repo.maven.apache.org/maven2/org/apache/tomcat/tomcat/$(TOMCAT_VER)/tomcat-$(TOMCAT_VER).tar.gz"` | Download address of the Tomcat archive. |
