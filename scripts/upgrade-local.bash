@@ -485,7 +485,7 @@ function check_startup_state {
 }
 
 function step_7 {
-    local info identity count since pv out missing unit inspect_rc=0 layer state
+    local info identity count since since_epoch pv out missing unit inspect_rc=0 layer state
     resolve_names
     select_installer
     # Check 1: installer result, units, health, startup APIs.
@@ -530,11 +530,13 @@ function step_7 {
     if cmp -s "$run_dir/pre/pv-states.txt" "$run_dir/after/pv-states.txt"; then pass 'PV states equal the baseline'; else fail 'PV states' "see $run_dir/after/pv-states.txt"; fi
     # Check 5: new samples and the fixed historical interval.
     if [[ -n "$apply_end_utc" ]]; then since=$(date -u -d "$apply_end_utc" +%Y-%m-%dT%H:%M:%S.000Z); else since=$(utc_ms $(( $(date -u +%s) - 60 ))); fi
+    # The retrieval also returns the last sample before the start of the range, so only samples stamped at or after since count.
+    since_epoch=$(date -u -d "$since" +%s)
     count=0
     for _ in $(seq 1 30); do
         api_get --get --data-urlencode "pv=$changing_pv" --data-urlencode "from=$since" \
             --data-urlencode "to=$(utc_ms "$(date -u +%s)")" "${retrieval_base%/bpl}/data/getData.json" > "$run_dir/after/since-start.json" || :
-        count=$(jq '.[0].data | length' "$run_dir/after/since-start.json" 2> /dev/null || printf '0')
+        count=$(jq --argjson since "$since_epoch" '[.[0].data[]? | select(.secs >= $since)] | length' "$run_dir/after/since-start.json" 2> /dev/null || printf '0')
         if (( count > 0 )); then break; fi
         sleep 3
     done

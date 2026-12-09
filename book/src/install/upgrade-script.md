@@ -37,7 +37,7 @@ Step 1 stores the options in the run directory, so a later step needs no repeate
 | 4 | Runs the installer with `--plan` and `--inspect` | Both exit 0; `installation present`; no layer refuses; the changed layers are listed. Without changed layers, steps 5 and 6 do nothing. |
 | 5 | Stops the health units and the appliance, runs `dbBackup`, and copies the recovery set | `--storage-covered` is given; units are inactive; no appliance JVM remains; `dbBackup` exits 0; the backup file exists and passes `PRAGMA integrity_check` (SQLite) or `gzip -t` (MariaDB); the install tree and the backup are copied with a checksum. |
 | 6 | Runs the installer in a recording terminal | Step 5 passed; the installer exits 0; the layers of the apply question equal the layers of step 4; the log holds `Installation completed. All required installation checks passed.` |
-| 7 | Verifies the upgraded appliance | The seven checks of the verification section of the procedure: units, health and four startup states; version and identity; site values; PV count and states; new samples and the fixed interval; the installer PV test when it ran; the final inspection with every layer unchanged. |
+| 7 | Verifies the upgraded appliance | The seven checks of the verification section of the procedure: units, health and four startup states; version and identity; site values; PV count and states; a sample of the changing PV stamped after the apply, and the fixed interval; the installer PV test when it ran; the final inspection with every layer unchanged. |
 
 A failed check of step 5 after the stop leaves the appliance and the health units stopped; the recovery section of the procedure applies.
 
