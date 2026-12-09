@@ -7,17 +7,17 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1 is In progress: its plan is accepted and its implementation is authorized (2026-12-08). Write `scripts/upgrade-local.bash`, run T1, then ask the provider for the Rocky 8 guest of T2 to T4. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving Backlog rows are M2 (LTS `pp`, Deferred, from M5) and M3 (Tomcat 9.0.124, Not started, from M10); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1 is Complete and the Milestone section has no open row. Choose the next work from the Backlog: M3 (Tomcat 9.0.124) is Ready, and its plan is a draft that needs acceptance before implementation; M2 stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving Backlog rows are M2 (LTS `pp`, Deferred, from M5) and M3 (Tomcat 9.0.124, Not started, from M10); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 1 M row and 0 G rows. Complete 0. M1 is In progress. No row is Ready.
+Assigned work: 1 M row and 0 G rows. Complete 1. No row is In progress, and no row is Ready.
 
 ### Work
 
 | Group | ID | Work unit | Type | Status | Ready | Deps | Done when / Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Operations | M1 | Script the upgrade procedure with a check after each step | Milestone | In progress | No | D1, D2, D3, D6 | `scripts/upgrade-local.bash` runs the steps of `book/src/install/upgrade-maintenance.md` one by one or all together, checks the result of each step, and a run on a Rocky 8 guest from the tag `2.0.1` to the tag `2.0.2` passes; [detail](#m1---script-the-upgrade-procedure-with-a-check-after-each-step) |
+| Operations | M1 | Script the upgrade procedure with a check after each step | Milestone | Complete | No | D1, D2, D3, D6 | `scripts/upgrade-local.bash` runs the steps of `book/src/install/upgrade-maintenance.md` one by one or all together, checks the result of each step, and a run on a Rocky 8 guest from the tag `2.0.1` to the tag `2.0.2` passes; [detail](#m1---script-the-upgrade-procedure-with-a-check-after-each-step) |
 
 ### Decisions
 
@@ -37,7 +37,7 @@ Assigned work: 1 M row and 0 G rows. Complete 0. M1 is In progress. No row is Re
 Origin: 2.0.3 / M1
 Identity History: none
 GitHub Issue: none
-Status: In progress
+Status: Complete
 
 ##### Summary
 
@@ -101,7 +101,9 @@ Size: one Rocky 8 guest from the provider (2 vCPU, 4 GiB, 30 GiB, as in the test
 
 ##### Closure Evidence
 
-- none
+- Landing, observed 2026-12-09T01:47Z after `git fetch` (`git rev-parse origin/maven` equals `HEAD`): the commits `ac8fc2d5d2c552b482c1576b1ef5d70b37078e20` (script, book pages, `scripts/README.md`, `CHANGELOG.md`), `d249b2e39fa48ea4210da46e29c77eff087257db` (T1 to T4 results) and `5d9be3602195f3b4450d3b76533cab5fcafe9912` (the start from a checkout that lacks the script) are on `origin/maven`.
+- T1 to T4 are Pass above. The runs used the SQLite backend on Rocky 8 from the tag `2.0.1` to the tag `2.0.2`, and a driver typed the installer answers. A run with answers typed by a person, and the MariaDB backends, have not run; neither is a completion criterion of this work.
+- The page that describes the start from a checkout without the script (`5d9be36`) was checked by a second-person pass and not run on a guest.
 
 ##### GitHub Projection
 
