@@ -7,17 +7,18 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1 is Complete and the Milestone section has no open row. Choose the next work from the Backlog: M3 (Tomcat 9.0.124) is Ready, and its plan is a draft that needs acceptance before implementation; M2 stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving Backlog rows are M2 (LTS `pp`, Deferred, from M5) and M3 (Tomcat 9.0.124, Not started, from M10); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1 is Complete and M3 (Tomcat 9.0.124) is In progress: its plan is accepted, its implementation is authorized (2026-12-08), and T1 and T2 pass on the working tree. Commit the change, push it, and record the landing evidence in the Closure Evidence of M3 to complete it; M2 stays Deferred in the Backlog until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5) and M3 (from M10, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 1 M row and 0 G rows. Complete 1. No row is In progress, and no row is Ready.
+Assigned work: 2 M rows and 0 G rows. Complete 1. M3 is In progress. No row is Ready.
 
 ### Work
 
 | Group | ID | Work unit | Type | Status | Ready | Deps | Done when / Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Operations | M1 | Script the upgrade procedure with a check after each step | Milestone | Complete | No | D1, D2, D3, D6 | `scripts/upgrade-local.bash` runs the steps of `book/src/install/upgrade-maintenance.md` one by one or all together, checks the result of each step, and a run on a Rocky 8 guest from the tag `2.0.1` to the tag `2.0.2` passes; [detail](#m1---script-the-upgrade-procedure-with-a-check-after-each-step) |
+| Runtime | M3 | Move the Tomcat of the environment from 9.0.122 to 9.0.124 | Milestone | In progress | No | | `configure/CONFIG_TOMCAT` sets `TOMCAT_MINOR_VER:=0.124` and every page that names the version of that file agrees; [detail](#m3---move-the-tomcat-of-the-environment-from-90122-to-90124) |
 
 ### Decisions
 
@@ -29,6 +30,12 @@ Assigned work: 1 M row and 0 G rows. Complete 1. No row is In progress, and no r
 | D4 | Leave LTS pre-processing undecided until an operating installation supplies measured disk growth and real retrieval patterns. Production storage architecture is outside the test-environment scope. | 2026-09-21 |
 | D5 | Defer the LTS pre-processing work and keep it in the Backlog because the expected use of LTS `pp` is unknown. Retain the reviewed measurement-plan draft and its required inputs. Further work requires a new dated resumption decision. No runtime measurement or policy change is authorized. | 2026-11-09 |
 | D6 | The operator types the answers of both installer questions, the PV test question and the apply question. The script sends no answer, does not use `--yes`, and needs no `expect`; it runs the installer in a terminal that records its output, and checks that record after the run. | 2026-12-08 |
+
+### Assignment History
+
+| Work Identity | From Canonical | To Canonical | Target Commit | Authority Moved At |
+| --- | --- | --- | --- | --- |
+| 2.0.3 / M3 | `docs/milestone-2.0.3.md`, section Backlog | `docs/milestone-2.0.3.md`, section Milestone | this synchronization commit | this synchronization commit |
 
 ### Milestone Details
 
@@ -115,16 +122,80 @@ Observed Labels: none
 Observed Milestone: none
 Last Compared: never
 
+#### M3 - Move the Tomcat of the environment from 9.0.122 to 9.0.124
+
+Origin: 2.0.3 / M3
+Identity History: none
+GitHub Issue: none
+Status: In progress
+
+##### Summary
+
+The environment installs the Tomcat that `configure/CONFIG_TOMCAT` selects, 9.0.122 before this work. The application source repository moves its pinned Tomcat to 9.0.124 for its next release (2026-12-08 notice of its session), and the Tomcat that the environment installs is outside that move. 9.0.124 is the highest Tomcat 9.0 on the Apache archive and on Maven Central on 2026-12-07.
+
+##### Scope
+
+- `TOMCAT_MINOR_VER` in `configure/CONFIG_TOMCAT`, and the pages and documents that name the value or the full version of that file: `book/src/configure/variables.md` (generated from the configure files), `docs/technicaldocs/README.tomcat.md`, and `docs/README.install.md`.
+- One entry under `### Changed` of `## [Unreleased]` in `CHANGELOG.md`.
+
+Out of scope: Tomcat 10 or 11; the Tomcat of an installed appliance (an installer run with `--tomcat existing` keeps it); the application source repository.
+
+##### Completion Criteria
+
+- `make -s print-TOMCAT_VER` prints `9.0.124`, the generated pages are current, and no page of the scope names 9.0.122 as the installed version.
+- `make tomcat.get` downloads the archive, and the SHA-512 of the archive equals the value in the `.sha512` file beside it on Maven Central. The comparison that the installer makes (`scripts/install-local-common.bash`) is not run by this work.
+
+##### Dependencies And Decisions
+
+- None. The owner named the work on 2026-12-08.
+
+##### Implementation Plan
+
+Plan Status: accepted
+Plan Acceptance: 2026-12-08
+Implementation Authorization: 2026-12-08
+Superseded Plan Artifacts: none
+
+1. Set `TOMCAT_MINOR_VER:=0.124` in `configure/CONFIG_TOMCAT`; regenerate the book pages with `book/scripts/generate-all.bash` (the file `book/src/configure/variables.md` is generated and is not edited by hand); change the version in `docs/technicaldocs/README.tomcat.md` and `docs/README.install.md`; add under `### Changed` of `## [Unreleased]` in `CHANGELOG.md` the entry "Apache Tomcat 9.0.124 for the four runtime instances (it was 9.0.122)."
+2. Run T1 and T2.
+
+##### Test Plan
+
+| Label | Layer | Method | Environment | Expected Result |
+| --- | --- | --- | --- | --- |
+| T1 | Configuration | `make -s print-TOMCAT_VER`; `book/scripts/check-generated.bash`; `git grep -n 9.0.122` on the pages of the scope | The author's host | The first prints `9.0.124`, the check prints `current`, and the search finds no installed-version statement |
+| T2 | Archive | `make tomcat.get` in the checkout (the archive is ignored by git), then `curl` of the `.sha512` file at the archive address and `sha512sum --check` of the archive against it | The author's host | The download succeeds and the checksum matches. The comparison of the installer is not run here; the next upgrade run is its first use with this Tomcat |
+
+##### Verification Results
+
+| Label | Observed At | Environment | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| T1 | 2026-12-09T01:58Z | the author's host, the working tree with the change | Pass | `make -s print-TOMCAT_VER` printed `9.0.124`; `book/scripts/generate-all.bash` rewrote only `book/src/configure/variables.md`; `book/scripts/check-generated.bash` printed `current` for all five pages; `git grep -n 9.0.122` on `configure`, `variables.md`, `README.tomcat.md` and `README.install.md` found nothing. |
+| T2 | 2026-12-09T01:58Z | the author's host, the checkout | Pass | `make tomcat.get` saved `apache-tomcat-9.0.124.tar.gz` (13485996 bytes); the `.sha512` file at the archive address held `925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1`, and `sha512sum --check` printed `OK`. The comparison of the installer was not run. |
+
+##### Closure Evidence
+
+- none
+
+##### GitHub Projection
+
+Title: Move the Tomcat of the environment from 9.0.122 to 9.0.124
+Labels: enhancement
+GitHub Milestone: none
+Observed State: none
+Observed Labels: none
+Observed Milestone: none
+Last Compared: never
+
 ## Backlog
 
-M2 and M3 are unassigned; M2 is Deferred and M3 is Not started. Backlog rows are excluded from the release tally.
+M2 is unassigned and Deferred. Backlog rows are excluded from the release tally.
 
 ### Work
 
 | Group | ID | Work unit | Type | Status | Ready | Deps | Done when / Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Storage | M2 | LTS retrieval pre-processing (`pp`) | Milestone | Deferred | No | D4, D5 | D5 defers this work on 2026-11-09 because actual pp usage is unknown. Reviewed draft retained; a new dated resumption decision is required; [detail](#m2---lts-retrieval-pre-processing-pp) |
-| Runtime | M3 | Move the Tomcat of the environment from 9.0.122 to 9.0.124 | Milestone | Not started | Yes | | `configure/CONFIG_TOMCAT` sets `TOMCAT_MINOR_VER:=0.124` and every page that names the version of that file agrees; [detail](#m3---move-the-tomcat-of-the-environment-from-90122-to-90124) |
 
 ### Backlog Details
 
@@ -220,72 +291,6 @@ Observed State: none
 Observed Labels: none
 Observed Milestone: none
 Last Compared: never
-
-#### M3 - Move the Tomcat of the environment from 9.0.122 to 9.0.124
-
-Origin: 2.0.3 / M3
-Identity History: none
-GitHub Issue: none
-Status: Not started
-
-##### Summary
-
-The environment installs the Tomcat that `configure/CONFIG_TOMCAT` selects, now 9.0.122. The application source repository moves its pinned Tomcat to 9.0.124 for its next release (2026-12-08 notice of its session), and the Tomcat that the environment installs is outside that move. 9.0.124 is the highest Tomcat 9.0 on the Apache archive and on Maven Central on 2026-12-07.
-
-##### Scope
-
-- `TOMCAT_MINOR_VER` in `configure/CONFIG_TOMCAT`, and the pages and documents that name the value or the full version of that file: `book/src/configure/variables.md`, `docs/technicaldocs/README.tomcat.md`, and `docs/README.install.md`.
-- One entry in `CHANGELOG.md`.
-
-Out of scope: Tomcat 10 or 11; the Tomcat of an installed appliance (an installer run with `--tomcat existing` keeps it); the application source repository.
-
-##### Completion Criteria
-
-- `make -s print-TOMCAT_VER` prints `9.0.124`, the generated pages are current, and no page of the scope names 9.0.122 as the installed version.
-- The archive that `tomcat.get` selects downloads and passes its `.sha512` check.
-
-##### Dependencies And Decisions
-
-- None. The owner named the work on 2026-12-08.
-
-##### Implementation Plan
-
-Plan Status: draft
-Plan Acceptance: none
-Implementation Authorization: none
-Superseded Plan Artifacts: none
-
-1. Change the value and the named pages; add the changelog entry.
-2. Run T1 and T2.
-
-##### Test Plan
-
-| Label | Layer | Method | Environment | Expected Result |
-| --- | --- | --- | --- | --- |
-| T1 | Configuration | `make -s print-TOMCAT_VER`; `book/scripts/check-generated.bash`; `git grep -n 9.0.122` on the pages of the scope | The author's host | The first prints `9.0.124`, the check prints `current`, and the search finds no installed-version statement |
-| T2 | Archive | `make tomcat.get` into a scratch directory and the `.sha512` check of the downloaded archive | The author's host | The download succeeds and the checksum matches |
-
-##### Verification Results
-
-| Label | Observed At | Environment | Result | Evidence |
-| --- | --- | --- | --- | --- |
-| T1 | Not run | Plan not accepted | Pending | none |
-| T2 | Not run | Plan not accepted | Pending | none |
-
-##### Closure Evidence
-
-- none
-
-##### GitHub Projection
-
-Title: Move the Tomcat of the environment from 9.0.122 to 9.0.124
-Labels: enhancement
-GitHub Milestone: none
-Observed State: none
-Observed Labels: none
-Observed Milestone: none
-Last Compared: never
-
 ## History
 
 | Reset Date | Prior State Commit |
