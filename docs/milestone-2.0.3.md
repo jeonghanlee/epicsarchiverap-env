@@ -113,6 +113,7 @@ Size: one Rocky 8 guest from the provider (2 vCPU, 4 GiB, 30 GiB, as in the test
 - Landing, observed 2026-12-09T01:47Z after `git fetch` (`git rev-parse origin/maven` equals `HEAD`): the commits `ac8fc2d5d2c552b482c1576b1ef5d70b37078e20` (script, book pages, `scripts/README.md`, `CHANGELOG.md`), `d249b2e39fa48ea4210da46e29c77eff087257db` (T1 to T4 results) and `5d9be3602195f3b4450d3b76533cab5fcafe9912` (the start from a checkout that lacks the script) are on `origin/maven`.
 - T1 to T4 are Pass above. The runs used the SQLite backend on Rocky 8 from the tag `2.0.1` to the tag `2.0.2`, and a driver typed the installer answers. A run with answers typed by a person, and the MariaDB backends, have not run; neither is a completion criterion of this work.
 - The page that describes the start from a checkout without the script (`5d9be36`) was checked by a second-person pass and not run on a guest.
+- Observation outside the scope, reported on 2026-12-09 by the session that manages the production host: the command `for t in curl jq unzip sha512sum systemctl timeout flock sqlite3 lsof runuser; do command -v "$t" > /dev/null || echo "missing: $t"; done`, run on that host as the checkout owner, printed nothing, so the host has every tool of step 3 of the procedure `book/src/install/upgrade-maintenance.md`. The step 3 of the script also checks `script` and `pgrep`, which that command did not check. The host record is private and is kept by that session.
 
 ##### GitHub Projection
 
