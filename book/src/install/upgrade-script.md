@@ -39,7 +39,7 @@ Step 1 stores the options in the run directory, so a later step needs no repeate
 | 6 | Runs the installer in a recording terminal | Step 5 passed; the installer exits 0; the layers of the apply question equal the layers of step 4; the log holds `Installation completed. All required installation checks passed.` |
 | 7 | Verifies the upgraded appliance | The seven checks of the verification section of the procedure: units, health and four startup states; version and identity; site values; PV count and states; a sample of the changing PV stamped after the apply, and the fixed interval; the installer PV test when it ran; the final inspection with every layer unchanged. |
 
-A failed check of step 5 after the stop leaves the appliance and the health units stopped; the recovery section of the procedure applies.
+A failed check of step 5 after the stop leaves the appliance and the health units stopped, and no installed file has changed; the [recovery section](upgrade-maintenance.md#recover-an-interrupted-or-failed-update) of the procedure says what to do first.
 
 Step 6 needs a terminal on its input, because the installer asks its questions there. The script runs the installer under `script`, which records the output in `install.typescript` and `install.log` and passes the typed answers through.
 

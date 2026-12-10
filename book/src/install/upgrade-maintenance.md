@@ -250,6 +250,8 @@ The script `scripts/upgrade-local.bash` runs these steps and the verification se
 
 ## Recover an interrupted or failed update
 
+A failure in steps 1 to 5, including a failed check or a failed `dbBackup` in step 5, leaves the installed files unchanged: step 5 only stops the units and copies. Restore nothing in that case. Correct the cause, for example install a missing tool, start the appliance and the health timer with the commands of item 6, verify as item 6 says, and run step 5 again. Items 1 to 6 apply to a failure of step 6 or later, or when the installed files might have changed.
+
 1. **Identify the last completed stage and preserve its evidence.** A failure before the appliance stop usually leaves the old service running, except when it was stopped for the offline backup. A later failure can leave partial files or an unready running service. Record actual state instead of inferring it from the error text.
 2. **Stop the appliance and health units before restoring files or the database.** Verify inactivity and absence of its JVMs. Preserve the failed payload, logs, and any post-upgrade data under the site's retention procedure; do not delete them or overwrite the only recovery copy.
 3. **Restore the previous application tree, site inputs, and matching unit files from the offline recovery set.** Restore into the approved clean destination with original ownership and permissions. Do not overlay old classes onto an unexplained partial deployment. Reload systemd after restoring unit files and restore their recorded enablement state.
