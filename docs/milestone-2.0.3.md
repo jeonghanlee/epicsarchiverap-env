@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1, M3, M4 and M5 are Complete and the Milestone section has no open row. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. Name new work for the line 2.0.3 before starting it. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1, M3, M4 and M5 are Complete and M6 (the upgrade script with the MariaDB backends) is In progress and its first T1 failed at step 5: the script does not find the MariaDB dump. M7 fixes that and is In progress: its plan is accepted and authorized (2026-12-10), the script is changed and T1 passes. Commit and push the change; after the change of M7 is on `origin/maven`, the runs on the guest follow the order in plan item 6 of M7 (one run serves M7 / T2 and M6 / T1); then record the results and report the guest finished. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 4 M rows and 0 G rows. Complete 4. No row is In progress, and no row is Ready.
+Assigned work: 6 M rows and 0 G rows. Complete 4. M6 and M7 are In progress. No row is Ready.
 
 ### Work
 
@@ -21,6 +21,8 @@ Assigned work: 4 M rows and 0 G rows. Complete 4. No row is In progress, and no 
 | Runtime | M3 | Move the Tomcat of the environment from 9.0.122 to 9.0.124 | Milestone | Complete | No | | `configure/CONFIG_TOMCAT` sets `TOMCAT_MINOR_VER:=0.124` and every page that names the version of that file agrees; [detail](#m3---move-the-tomcat-of-the-environment-from-90122-to-90124) |
 | Operations | M4 | Check the upgrade script and the Tomcat download with answers typed by the operator | Milestone | Complete | No | M1, M3, D6 | a run of `all` from an installed tag `2.0.1` to the current environment commit, started from a checkout that lacks the script, passes every check with both installer questions typed by the operator, and a first installation of that commit downloads Tomcat 9.0.124 and passes the SHA-512 comparison of the installer; [detail](#m4---check-the-upgrade-script-and-the-tomcat-download-with-answers-typed-by-the-operator) |
 | Operations | M5 | Make the new-sample check of the upgrade script count only samples after the apply | Milestone | Complete | No | M1, M4 | step 7 of `scripts/upgrade-local.bash` passes its new-sample check only when the changing PV has a sample stamped at or after the `since` time, and a run with the soft IOC stopped for more than 60 seconds fails that check; [detail](#m5---make-the-new-sample-check-of-the-upgrade-script-count-only-samples-after-the-apply) |
+| Operations | M6 | Run the upgrade script with the MariaDB backends | Milestone | In progress | No | M1, M5, M7 | `all` of `scripts/upgrade-local.bash` passes every check from an installed tag `2.0.1` to the head of `origin/maven` with `--backend mariadb-uds` and with `--backend mariadb-tcp` on a Rocky 8 guest; [detail](#m6---run-the-upgrade-script-with-the-mariadb-backends) |
+| Operations | M7 | Make step 5 of the upgrade script find the MariaDB dump | Milestone | In progress | No | M1 | step 5 of `scripts/upgrade-local.bash` with a MariaDB backend writes the dump into the run directory, finds it and passes its `gzip -t` check; [detail](#m7---make-step-5-of-the-upgrade-script-find-the-mariadb-dump) |
 
 ### Decisions
 
@@ -336,6 +338,155 @@ Size: static checks (about 1 minute) and one start of the Rocky 8 guest from the
 ##### GitHub Projection
 
 Title: Make the new-sample check of the upgrade script count only samples after the apply
+Labels: none
+GitHub Milestone: none
+Observed State: none
+Observed Labels: none
+Observed Milestone: none
+Last Compared: never
+
+#### M6 - Run the upgrade script with the MariaDB backends
+
+Origin: 2.0.3 / M6
+Identity History: none
+GitHub Issue: none
+Status: In progress
+
+##### Summary
+
+Every run of `scripts/upgrade-local.bash` so far used the SQLite backend. With MariaDB the script takes other paths that have not run: steps 1 and 3 select the MariaDB installer and check `mysql`, `mysqldump` and `gzip`; step 5 takes a compressed SQL dump with `dbBackup` and checks it with `gzip -t`; step 6 passes `--existing-db`, and `--socket` for the socket transport, to the installer. This work runs both MariaDB transports on a Rocky 8 guest.
+
+##### Scope
+
+- T1: an upgrade of an installed tag `2.0.1` to the head of `origin/maven` with `--backend mariadb-uds --socket <socket>`, with `all`; an `expect` driver types the installer answers.
+- T2: the same upgrade with `--backend mariadb-tcp`.
+
+Out of scope: a change of the script, the installers or the book pages (a finding is reported and settled as separate work); a remote database; a run with the answers typed by the operator; the restore of a dump.
+
+##### Completion Criteria
+
+- T1 and T2: every check of the steps 1 to 7 passes; step 4 lists changed layers, so steps 5 and 6 run; step 5 passes its `gzip -t` check of the dump; the layers of the apply question equal the layers of the inspection.
+
+##### Dependencies And Decisions
+
+- M1 and M5 are Complete. T1 and T2 need the change of M7 on `origin/maven`, not M7 Complete: the first run of T1 stopped at step 5 (see Verification Results), and the next run of T1 is also T2 of M7. M6 is set Complete only after M7 is Complete.
+- The owner named both transports on 2026-12-10.
+- The guest comes from the provider: the retained Rocky 8 guest of the earlier runs, started again for its requester.
+
+##### Implementation Plan
+
+Plan Status: accepted
+Plan Acceptance: 2026-12-10
+Implementation Authorization: 2026-12-10
+Superseded Plan Artifacts: none
+
+Size: one Rocky 8 guest (2 vCPU, 4 GiB, 30 GiB) for a window of 8 hours; each run is a reset, the install of the tag `2.0.1`, the archive of two PVs and `all`, about 15 minutes when nothing unexpected happens. The MariaDB installers run here for the first time, so an unexpected question or failure of the install of the tag `2.0.1` is possible; in that case the run stops and is reported. The owner accepted this size on 2026-12-10.
+
+1. Ask the provider to start the guest. `<environment_commit>` is the full hash of the head of `origin/maven` when the runs start; record it. `<source_commit>` is `0f6d1ccaf756d2364142134bc539d0109a3cbfa1`.
+2. T1: bring the guest to a clean state, keeping `/opt/tomcat9`: move the appliance, `/arch` and the checkout aside. Clone the repository, run `git checkout -B maven 2.0.1`, write `SRC_TAG:=e0a8e66ed09e840ab8ed67dae81b25474605db08` to `RELEASE.local` in the directory above the clone, and write test values of `DB_ADMIN_PASS` and `DB_USER_PASS` and the line `DB_SOCKET=/var/lib/mysql/mysql.sock` to `CONFIG_SITE.local` in that same directory, so that `make db.conf` and `dbBackup` of step 5 use the socket as the procedure requires. Install with `bash scripts/install-local-mariadb-uds.bash`; the driver answers the installer questions, and `1` to the Tomcat choice. Archive the two PVs of the soft IOC. Record the Git state by hand, run `git fetch origin` and `git merge --ff-only <environment_commit>`, then run `bash scripts/upgrade-local.bash --backend mariadb-uds --socket /var/lib/mysql/mysql.sock --pv UPG:counter --pv UPG:fixed --changing-pv UPG:counter --environment-commit '<environment_commit>' --source-commit '<source_commit>' --storage-covered all`.
+3. T2: stop the health units and the appliance first, because `make db.drop` refuses while they run; then drop the appliance database of T1 with `make db.drop` in the checkout; then bring the guest to a clean state as in item 2. Repeat item 2 with `bash scripts/install-local-mariadb-tcp.bash` and `--backend mariadb-tcp` without `--socket`, and with a `CONFIG_SITE.local` that holds the two passwords and no `DB_SOCKET` line.
+4. Record the results and report the guest finished.
+
+##### Test Plan
+
+| Label | Layer | Method | Environment | Expected Result |
+| --- | --- | --- | --- | --- |
+| T1 | Real path, MariaDB over a Unix socket | The steps of the plan, item 2 | the Rocky 8 guest, installed from the tag `2.0.1` with the socket installer | every check passes; step 5 prints the `gzip -t` check of the dump as passed; the apply question shows the layers of the inspection |
+| T2 | Real path, MariaDB over TCP | The steps of the plan, item 3 | the Rocky 8 guest, installed from the tag `2.0.1` with the TCP installer | the same as T1 |
+
+##### Verification Results
+
+| Label | Observed At | Environment | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| T1 | 2026-12-10T21:19Z | the Rocky 8 guest, installed from the tag `2.0.1` with the socket installer (`context.xml` holds `localSocket=/var/lib/mysql/mysql.sock`), checkout merged to `a26fda0d736734068c92b46b8b06cfa8e74ef1c5` | Fail | The install of the tag `2.0.1` with `install-local-mariadb-uds.bash` ended with exit 0 and the completion message. `all` passed steps 1 to 4 (`changed layers: program, configuration`; the tools `mysql`, `mysqldump` and `gzip` present) and stopped at step 5 with `PASS  dbBackup exit 0` and `FAIL  backup file: no file ''`. The MariaDB `dbBackup` prints no file name, and the script takes the last line of its output as the file. The dump existed as `archappl_sql_backup/archappl_2612102119.sql.gz` in the checkout, owned by root, and passed `gzip -t`. The appliance stayed stopped and no installed file changed. To be run again after M7. |
+| T2 | Not run | Waits for M7 | Pending | none |
+
+##### Closure Evidence
+
+- none
+
+##### GitHub Projection
+
+Title: Run the upgrade script with the MariaDB backends
+Labels: none
+GitHub Milestone: none
+Observed State: none
+Observed Labels: none
+Observed Milestone: none
+Last Compared: never
+
+#### M7 - Make step 5 of the upgrade script find the MariaDB dump
+
+Origin: 2.0.3 / M7
+Identity History: none
+GitHub Issue: none
+Status: In progress
+
+##### Summary
+
+Step 5 of `scripts/upgrade-local.bash` takes the last line that `dbBackup` prints as the backup file. The SQLite `dbBackup` prints that path; the MariaDB `dbBackup` (`backup_db` in `scripts/mariadb_setup.bash`) prints nothing and writes `<database>_<time>.sql.gz` into a directory, by default `<checkout>/<database>_sql_backup`, as root. With a MariaDB backend step 5 therefore fails with `backup file: no file` although the dump exists, and the default directory leaves a root-owned directory in the checkout. This work gives `dbBackup` a directory of the run and takes the dump from there.
+
+##### Scope
+
+- Step 5 of `scripts/upgrade-local.bash` for the MariaDB backends: call `dbBackup` with the directory `recovery` of the run directory, require exactly one `*.sql.gz` file there, use it as the backup file, and do not copy it onto itself. The SQLite path is unchanged.
+
+Out of scope: `scripts/mariadb_setup.bash`; the default backup directory of a `dbBackup` that an operator runs by hand; the book pages, whose rows of step 5 and of the run directory already describe this behaviour.
+
+##### Completion Criteria
+
+- `bash -n` and `shellcheck -x` print nothing for the changed script.
+- The defect is gone: on a guest with a MariaDB appliance, step 5 passes `backup file`, `gzip -t of the dump` and `recovery set copied and checksummed`, the dump lies in `recovery/` of the run directory, and the checkout holds no new `*_sql_backup` directory.
+- The new check can fail: with a second `*.sql.gz` file in `recovery/`, step 5 fails with `backup file`.
+- The SQLite path still holds: `all` with the SQLite backend passes every check with the same commit.
+- Not proven by this work, and recorded as such: that the `gzip -t` check of a MariaDB dump fails on a damaged dump; the behaviour of step 5 with a dump of production size (the dump of the test holds two PVs).
+
+##### Dependencies And Decisions
+
+- M1 is Complete. The failed run of M6 / T1 is the evidence of the defect.
+- The owner chose on 2026-12-10 to fix the script and to run M6 again.
+
+##### Implementation Plan
+
+Plan Status: accepted
+Plan Acceptance: 2026-12-10
+Implementation Authorization: 2026-12-10
+Superseded Plan Artifacts: none
+
+Size: the static checks (about 1 minute); T2 is the run of M6 / T1 on the guest that is already started; T3 is one more `step 5` (about 5 minutes); T4 is one SQLite run with its reset and install (about 10 minutes). The owner accepted this size on 2026-12-10.
+
+1. In step 5 of `scripts/upgrade-local.bash`, for a backend other than `sqlite`, pass `"$run_dir/recovery"` as the directory argument of `dbBackup`, list the `*.sql.gz` files of that directory with `sudo find`, fail with `backup file` unless there is exactly one, and take it as the backup file. Skip the copy of the backup file into `recovery/` when it already lies there.
+2. Run T1.
+3. Commit and push the change before any run on the guest: step 1 requires a clean checkout and step 2 requires `HEAD` to equal the approved commit, so a script copied over the tracked file would stop the run at step 1. The commit of the change is the `<environment_commit>` of T2 to T4, which binds each run to the bytes it used.
+4. On the guest, start the appliance again and merge the checkout to `<environment_commit>` with `git merge --ff-only`. Keep the dump that the failed run left in `archappl_sql_backup` of the checkout as `~/upg/old-dump.sql.gz`, then remove that root-owned directory from the checkout.
+5. T3, before T2, because step 5 acts only while step 4 lists changed layers, and after the upgrade of T2 it lists none: run `step 1` to `step 4`, copy `~/upg/old-dump.sql.gz` into `recovery/` of that run directory, and run `step 5`; expect the stop at `backup file` with two `*.sql.gz` files there. Start the appliance again afterwards.
+6. T2: run `all` with the socket backend as M6 / T1 describes; it makes a new run directory. This one run is recorded twice: its step 5 as T2 here, and the whole run as M6 / T1. The order of the runs on the guest is T3, then this run, then M6 / T2 (TCP), then T4.
+7. T4: reset the guest to the tag `2.0.1` with the SQLite installer as in the runs of M4, and move the file `CONFIG_SITE.local` of the MariaDB runs out of the directory above the clone first, so that the site inputs are those of M4; then merge to `<environment_commit>`, and run `all` with the SQLite backend.
+
+##### Test Plan
+
+| Label | Layer | Method | Environment | Expected Result |
+| --- | --- | --- | --- | --- |
+| T1 | Static | `bash -n` and `shellcheck -x` on `scripts/upgrade-local.bash` | the checkout | no output from either |
+| T2 | Real path, the defect is gone | step 5 inside the run of M6 / T1 at the commit of the change | the Rocky 8 guest with the MariaDB appliance of M6 | step 5 prints `PASS` for `backup file`, `gzip -t of the dump` and `recovery set copied and checksummed`; the dump lies in `recovery/` of the run directory; `git status --short` of the checkout prints nothing |
+| T3 | Real path, the new check can fail | `step 5` in a run directory whose `recovery/` already holds one `*.sql.gz` file | the same guest before T2, the tag `2.0.1` installed and the checkout merged | step 5 prints `FAIL  backup file` and the appliance stays stopped |
+| T4 | Real path, the SQLite path still holds | `all` with the SQLite backend at the commit of the change | the Rocky 8 guest, installed from the tag `2.0.1` with the SQLite installer | every check passes; step 5 prints `PASS  PRAGMA integrity_check ok` |
+
+##### Verification Results
+
+| Label | Observed At | Environment | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| T1 | 2026-12-10T22:47Z | the checkout with the changed script | Pass | `bash -n scripts/upgrade-local.bash` and `shellcheck -x scripts/upgrade-local.bash` printed nothing; `book/scripts/check-generated.bash` printed `current` for every page. |
+| T2 | Not run | Waits for the pushed commit | Pending | none |
+| T3 | Not run | Waits for the pushed commit | Pending | none |
+| T4 | Not run | Waits for the pushed commit | Pending | none |
+
+##### Closure Evidence
+
+- none
+
+##### GitHub Projection
+
+Title: Make step 5 of the upgrade script find the MariaDB dump
 Labels: none
 GitHub Milestone: none
 Observed State: none
