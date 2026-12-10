@@ -396,7 +396,7 @@ function unit_exists { systemctl cat "$1" > /dev/null 2>&1; }
 
 function step_5 {
     local unit before after backup_file integrity out rc=0
-    local -a health_units=()
+    local -a health_units=() dumps=()
     if [[ -z "$layers" ]]; then
         [[ "$(last_status 4)" == pass ]] || die 'Run step 4 first'
         printf 'No layer changes: nothing to stop or back up.\n'
@@ -424,10 +424,21 @@ function step_5 {
     after=$(pgrep -fc "catalina.base=$install_root" || :)
     if (( after == 0 )); then pass 'no appliance JVM left'; else fail 'JVMs' "$after appliance JVMs still run; the appliance stays stopped"; return 0; fi
     must 'make db.conf (the appliance stays stopped)' make -C "$REPO" DB_BACKEND="$db_backend" db.conf || return 0
-    out=$(cd "$REPO" && sudo env DB_BACKEND="$db_backend" ./scripts/mariadb_setup.bash dbBackup) || rc=$?
+    # The SQLite dbBackup prints its file. The MariaDB dbBackup prints nothing and writes one dump into the directory it is given.
+    if [[ "$db_backend" == sqlite ]]; then
+        out=$(cd "$REPO" && sudo env DB_BACKEND="$db_backend" ./scripts/mariadb_setup.bash dbBackup) || rc=$?
+    else
+        out=$(cd "$REPO" && sudo env DB_BACKEND="$db_backend" ./scripts/mariadb_setup.bash dbBackup "$run_dir/recovery") || rc=$?
+    fi
     printf '%s\n' "$out" > "$run_dir/recovery/dbBackup.out"
     if (( rc == 0 )); then pass 'dbBackup exit 0'; else fail 'dbBackup' "exit $rc; the appliance stays stopped; see $run_dir/recovery/dbBackup.out"; return 0; fi
-    backup_file=$(printf '%s\n' "$out" | awk 'NF { line = $0 } END { print line }')
+    if [[ "$db_backend" == sqlite ]]; then
+        backup_file=$(printf '%s\n' "$out" | awk 'NF { line = $0 } END { print line }')
+    else
+        mapfile -t dumps < <(sudo find "$run_dir/recovery" -maxdepth 1 -type f -name '*.sql.gz')
+        if (( ${#dumps[@]} != 1 )); then fail 'backup file' "expected one *.sql.gz file in $run_dir/recovery, found ${#dumps[@]}"; return 0; fi
+        backup_file=${dumps[0]}
+    fi
     if sudo test -s "$backup_file"; then pass "backup file $backup_file"; else fail 'backup file' "no file '$backup_file'"; return 0; fi
     if [[ "$db_backend" == sqlite ]]; then
         integrity=$(sudo sqlite3 "$backup_file" 'PRAGMA integrity_check' || :)
@@ -435,7 +446,7 @@ function step_5 {
     else
         if sudo gzip -t "$backup_file"; then pass 'gzip -t of the dump'; else fail 'dump' 'gzip -t failed'; fi
     fi
-    sudo cp -- "$backup_file" "$run_dir/recovery/"
+    if [[ "${backup_file%/*}" != "$run_dir/recovery" ]]; then sudo cp -- "$backup_file" "$run_dir/recovery/"; fi
     sudo tar --acls --xattrs --numeric-owner -cpf "$run_dir/recovery/install-tree.tar" -C / "${install_root#/}"
     for unit in "$appliance_unit" "$health_service" "$health_timer"; do
         sudo cp -a "/etc/systemd/system/$unit" "$run_dir/recovery/" 2>/dev/null || :
