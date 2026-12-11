@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M9 are Complete. M10 (four host conditions in the upgrade procedure) is In progress: its plan is accepted and authorized (2026-12-10), the page is changed and T1 passes. The next action is the closure after the commit of the page is pushed. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M10 are Complete and the Milestone section has no open row. Name new work for the line 2.0.3 before starting it. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 9 M rows and 0 G rows. Complete 8. M10 is In progress. No row is Ready.
+Assigned work: 9 M rows and 0 G rows. Complete 9. No row is In progress, and no row is Ready.
 
 ### Work
 
@@ -25,7 +25,7 @@ Assigned work: 9 M rows and 0 G rows. Complete 8. M10 is In progress. No row is 
 | Operations | M7 | Make step 5 of the upgrade script find the MariaDB dump | Milestone | Complete | No | M1 | step 5 of `scripts/upgrade-local.bash` with a MariaDB backend writes the dump into the run directory, finds it and passes its `gzip -t` check; [detail](#m7---make-step-5-of-the-upgrade-script-find-the-mariadb-dump) |
 | Operations | M8 | Make step 5 of the upgrade script accept a health unit that the stop left failed | Milestone | Complete | No | M1, M7 | step 5 of `scripts/upgrade-local.bash` passes its unit check for a health unit in the state `failed` after the stop, still fails it for a health unit that is not stopped, and the two book pages say so; [detail](#m8---make-step-5-of-the-upgrade-script-accept-a-health-unit-that-the-stop-left-failed) |
 | Operations | M9 | Name a deleted Java executable in the health check | Milestone | Complete | No | | `archappl.bash health` reports a process whose executable file was deleted as `deleted-process-executable`, still reports a process it may not read as `unreadable-process-executable`, and the health pages name the result and the restart; [detail](#m9---name-a-deleted-java-executable-in-the-health-check) |
-| Operations | M10 | State four host conditions in the upgrade procedure | Milestone | In progress | No | | `book/src/install/upgrade-maintenance.md` states the sudo right to the service account, the way to upgrade a checkout that root owns, the space of the build, and the health failure of an appliance that runs a deleted Java executable; [detail](#m10---state-four-host-conditions-in-the-upgrade-procedure) |
+| Operations | M10 | State four host conditions in the upgrade procedure | Milestone | Complete | No | | `book/src/install/upgrade-maintenance.md` states the sudo right to the service account, the way to upgrade a checkout that root owns, the space of the build, and the health failure of an appliance that runs a deleted Java executable; [detail](#m10---state-four-host-conditions-in-the-upgrade-procedure) |
 
 ### Decisions
 
@@ -674,7 +674,7 @@ Last Compared: never
 Origin: 2.0.3 / M10
 Identity History: none
 GitHub Issue: none
-Status: In progress
+Status: Complete
 
 ##### Summary
 
@@ -730,7 +730,8 @@ Size: a change of one page, no run. The check is one second-person pass of the p
 
 ##### Closure Evidence
 
-- none
+- Landing, observed 2026-12-11T03:50Z after `git fetch` (`git rev-parse origin/maven` equals `HEAD`): the commits `4400a07e900ddc86182c16f0128ca804658723e8` (the page) and `ff8b049bac692f53d9ee62bd1e5b37ff2d62e0ae` (the plan and T1) are on `origin/maven`.
+- T1 is Pass above. No run stands behind the four statements of the page: their sources are the code of the installer and the report of one site, as Dependencies And Decisions names them. The way for a checkout that root owns was used once, at that site, and is not run by a test of this repository; the page says so.
 
 ##### GitHub Projection
 
