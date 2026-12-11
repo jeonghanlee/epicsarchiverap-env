@@ -174,7 +174,7 @@ The `pp` (Post-Processor) parameter uses operators to **pre-calculate** results 
 * **Advanced Configuration**:
     * Several operators: `pp=ignoreflyers_30_3&pp=mean_60` creates one file for each operator. Only parameters named `pp` are read, so a bare `&mean_60` is ignored without an error, and each file is computed from the `.pb` file of the partition (the raw file when `reducedata` is not set), not chained from the other.
     * Statistical Optimization (`stats`): `pp=stats_60` pre-calculates `{mean, std, min, max, count}` in one file.
-* **Lifecycle**: `pp` files are created in the store that carries the `pp` parameter, next to the raw files. ETL moves only the `.pb` files: when the `.pb` file of a partition moves to the next store, the pp file of the source store stays in it ([epicsarchiverap-maven#51](https://github.com/jeonghanlee/epicsarchiverap-maven/issues/51)), and the next store computes its own pp file if it carries a `pp` parameter.
+* **Lifecycle**: `pp` files are created in the store that carries the `pp` parameter, next to the raw files. ETL moves only the `.pb` files: when the `.pb` file of a partition moves to the next store, the source store deletes it together with the pp files of the operators in its own `pp` parameter, and the next store computes its own pp file if it carries a `pp` parameter. This is the behavior of the source tag `2026-11` (`SRC_TAG` in `configure/RELEASE`), in `PlainPBStoragePlugin.markForDeletion`.
 
 #### 3.2.3 Summary Comparison
 
