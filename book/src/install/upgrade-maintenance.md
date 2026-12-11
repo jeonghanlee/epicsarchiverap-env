@@ -198,9 +198,10 @@ The script `scripts/upgrade-local.bash` runs these steps and the verification se
    sudo systemctl stop "$health_timer" "$health_service"
    sudo systemctl stop "$appliance_unit"
    systemctl show "$appliance_unit" -p ActiveState -p SubState
+   systemctl is-active "$health_timer" "$health_service"
    ```
 
-   If a health unit is absent, omit only that confirmed-absent unit from the first command. Require the appliance and any existing health units to be inactive, and require all four appliance JVMs to exit.
+   If a health unit is absent, omit only that confirmed-absent unit from the first and the last command. Require the appliance and any existing health units to be inactive, and require all four appliance JVMs to exit. The last command prints one state per unit. A health service that the stop ended during its check prints `failed` in place of `inactive`; it is stopped, and the backup helper accepts that state.
 
    Do not rely only on the exit status of `make sd_stop`: that target ignores its systemctl error. Verify unit states and processes explicitly. Keep MariaDB itself running when its dump tool needs it.
 

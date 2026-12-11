@@ -395,7 +395,7 @@ function step_4 {
 function unit_exists { systemctl cat "$1" > /dev/null 2>&1; }
 
 function step_5 {
-    local unit before after backup_file integrity out rc=0
+    local unit state before after backup_file integrity out rc=0
     local -a health_units=() dumps=()
     if [[ -z "$layers" ]]; then
         [[ "$(last_status 4)" == pass ]] || die 'Run step 4 first'
@@ -418,8 +418,16 @@ function step_5 {
     if (( ${#health_units[@]} )); then sudo systemctl stop "${health_units[@]}"; fi
     sudo systemctl stop "$appliance_unit"
     printf 'NOTE  the appliance and its health units are stopped; they stay stopped if a check below fails\n'
+    # A health unit that the stop ended during its check is left in the state failed; it is stopped. The appliance unit must be inactive.
     for unit in "${health_units[@]}" "$appliance_unit"; do
-        if [[ "$(systemctl is-active "$unit" || :)" == inactive ]]; then pass "$unit inactive"; else fail "$unit" 'not inactive after the stop'; fi
+        state=$(systemctl is-active "$unit" || :)
+        if [[ "$state" == inactive ]]; then
+            pass "$unit inactive"
+        elif [[ "$state" == failed && "$unit" != "$appliance_unit" ]]; then
+            pass "$unit stopped (state failed)"
+        else
+            fail "$unit" "not inactive after the stop (state $state)"
+        fi
     done
     after=$(pgrep -fc "catalina.base=$install_root" || :)
     if (( after == 0 )); then pass 'no appliance JVM left'; else fail 'JVMs' "$after appliance JVMs still run; the appliance stays stopped"; return 0; fi
