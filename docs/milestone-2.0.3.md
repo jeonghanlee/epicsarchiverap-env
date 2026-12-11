@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M10 are Complete and the Milestone section has no open row. Name new work for the line 2.0.3 before starting it. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M10 are Complete. M11 (two checks of step 5 shown failing on a guest) is In progress with every check passed (results below). The next action is the closure: commit and push these results, record the landing in the Closure Evidence of M11, set it to Complete, and note in M7 and M8 that M11 proved one of their not-proven statements each. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 9 M rows and 0 G rows. Complete 9. No row is In progress, and no row is Ready.
+Assigned work: 10 M rows and 0 G rows. Complete 9. M11 is In progress. No row is Ready.
 
 ### Work
 
@@ -26,6 +26,7 @@ Assigned work: 9 M rows and 0 G rows. Complete 9. No row is In progress, and no 
 | Operations | M8 | Make step 5 of the upgrade script accept a health unit that the stop left failed | Milestone | Complete | No | M1, M7 | step 5 of `scripts/upgrade-local.bash` passes its unit check for a health unit in the state `failed` after the stop, still fails it for a health unit that is not stopped, and the two book pages say so; [detail](#m8---make-step-5-of-the-upgrade-script-accept-a-health-unit-that-the-stop-left-failed) |
 | Operations | M9 | Name a deleted Java executable in the health check | Milestone | Complete | No | | `archappl.bash health` reports a process whose executable file was deleted as `deleted-process-executable`, still reports a process it may not read as `unreadable-process-executable`, and the health pages name the result and the restart; [detail](#m9---name-a-deleted-java-executable-in-the-health-check) |
 | Operations | M10 | State four host conditions in the upgrade procedure | Milestone | Complete | No | | `book/src/install/upgrade-maintenance.md` states the sudo right to the service account, the way to upgrade a checkout that root owns, the space of the build, and the health failure of an appliance that runs a deleted Java executable; [detail](#m10---state-four-host-conditions-in-the-upgrade-procedure) |
+| Operations | M11 | Show two unit and dump checks of step 5 failing | Milestone | In progress | No | M7, M8 | on a Rocky 8 guest, step 5 of `scripts/upgrade-local.bash` prints `FAIL` for a MariaDB dump that `gzip -t` rejects and for an appliance unit that the stop leaves in the state `failed`; [detail](#m11---show-two-unit-and-dump-checks-of-step-5-failing) |
 
 ### Decisions
 
@@ -736,6 +737,87 @@ Size: a change of one page, no run. The check is one second-person pass of the p
 ##### GitHub Projection
 
 Title: State four host conditions in the upgrade procedure
+Labels: none
+GitHub Milestone: none
+Observed State: none
+Observed Labels: none
+Observed Milestone: none
+Last Compared: never
+
+#### M11 - Show two unit and dump checks of step 5 failing
+
+Origin: 2.0.3 / M11
+Identity History: none
+GitHub Issue: none
+Status: In progress
+
+##### Summary
+
+Two checks of step 5 of `scripts/upgrade-local.bash` have only been seen passing. M7 records as not proven that the `gzip -t` check fails on a damaged MariaDB dump, and M8 records as not proven that the unit check fails for an appliance unit in the state `failed`. A check that was never seen failing is not established. This work produces each condition on a guest and reads the result. It changes no file of the repository besides this register.
+
+##### Scope
+
+- The `gzip -t` check of a MariaDB dump: a copy of the tree with one added line that truncates the dump after `dbBackup` wrote it and before the check reads it. The check itself runs unchanged.
+- The unit check of the appliance unit: the shipped script, with the appliance unit brought to the state `failed` at its stop by a systemd drop-in on the guest. Which drop-in does that is read by a probe first.
+- Before both, one run of step 5 of the shipped script without any condition, which must pass, so that a later failure belongs to the condition.
+
+Out of scope: a change of the script or of a page (a finding is reported and settled as separate work); the `PRAGMA integrity_check` of a SQLite backup, which is not named in this work; a dump of production size; the timer firing in the second of the stop.
+
+##### Completion Criteria
+
+- Control: step 5 of the shipped script passes every check on the MariaDB appliance.
+- Dump: step 5 of the copy prints `FAIL  dump: gzip -t failed`, and the copy differs from the checkout in the one added line.
+- Unit: the appliance unit reads `failed` after its stop, and step 5 of the shipped script prints `FAIL` for that unit with `(state failed)`; the health units pass.
+- For the unit case the state is read again after the step, from the unit, so that the printed state is confirmed independently.
+- The guest has no drop-in of the test left, and the appliance and its health timer are active at the end.
+
+##### Dependencies And Decisions
+
+- M7 and M8 are Complete; this work closes one not-proven statement of each.
+- The owner chose these two of the four not-proven statements on 2026-12-10. The other two stay not proven: a dump of production size, and the timer firing in the second of the stop.
+- Probe P1, read on the guest at 2026-12-11T04:18Z: with the drop-in `ExecStop=/bin/false`, `systemctl stop` of the appliance unit left it `failed` with `Result=exit-code`; the second candidate was not needed. A reading of the processes after the probe showed only the four JVMs of the new start, so the instances of the stopped unit were gone.
+- Run notes: the MariaDB service of the guest was inactive and disabled after the start of the guest, so the drop of the old database needed a start of that service first; the disk of the guest was at 40 percent before the runs and at 59 percent after them; at the end the appliance and its health timer were active, the drop-in and its directory were gone, and the checkout was clean.
+- Observation outside the scope, not examined: the MariaDB service that the installer started was not enabled for the boot of the guest. Whether the installer leaves that to the host on purpose is not read from the code here.
+
+##### Implementation Plan
+
+Plan Status: accepted
+Plan Acceptance: 2026-12-10
+Implementation Authorization: 2026-12-10
+Superseded Plan Artifacts: none
+
+Size: one start of the Rocky 8 guest (2 vCPU, 4 GiB, 30 GiB), one install of the tag `2.0.1` with the MariaDB socket installer, one probe and three runs of step 5, each after `step 1` to `step 4` in a new run directory, about 40 minutes; reserve 1 hour 30 minutes. The owner accepted this size on 2026-12-10.
+
+1. Ask the provider to start the guest. Read the disk use and stop above 70 percent. Write `CONFIG_SITE.local` in the directory above the clone as plan item 2 of M6 says: test values of `DB_ADMIN_PASS` and `DB_USER_PASS`, which need not equal those of the earlier runs because the installer sets the passwords of existing accounts, and the line `DB_SOCKET=/var/lib/mysql/mysql.sock`. The MariaDB of the guest still holds the appliance database of the TCP run of M6: stop the health units and the appliance, drop the database through the root socket login of the guest with `sudo mysql -e "DROP DATABASE IF EXISTS <database>"`, where `<database>` is the value of `make -s print-DB_NAME`, and read with `sudo mysql -N -e "show databases"` that it is gone; if it stays, stop and report. Then reset, keeping `/opt/tomcat9` and the site file, install the tag `2.0.1` with `install-local-mariadb-uds.bash`, archive the two PVs, and merge the checkout to `<environment_commit>`, the head of `origin/maven` when the runs start. Before every `step 1`, wait for the four startup states and for a sample between 40 and 10 seconds old.
+2. T1, control: `step 1` to `step 5` of the checkout. Start the appliance and the health timer again.
+3. Probe P1, before T2: find the drop-in that leaves the appliance unit `failed` at its stop. First candidate: a file in `/etc/systemd/system/<appliance unit>.d/` with `ExecStop=/bin/false`, then `systemctl daemon-reload`, `systemctl stop` of the unit and `systemctl is-active`. If the reading is not `failed`, second candidate: `TimeoutStopSec=1s` in place of it. If neither gives `failed`, remove the drop-in, stop and report. After the probe remove the drop-in, reload, and start the appliance and the health timer again.
+4. T2, unit: `step 1` to `step 4`; then put the drop-in of P1 in place and reload (after step 4, so that the inspection does not see it); run `step 5` of the checkout; read `systemctl is-active` and `systemctl show -p Result` of the appliance unit; remove the drop-in, reload, start the appliance and the health timer again.
+5. T3, dump: `step 1` to `step 4`; copy the whole checkout to a scratch tree; add in the copy, directly after the line that tests that the backup file is not empty, the line `sudo truncate -s 100 "$backup_file"`; check with `diff` that this is the only difference; run `step 5` of the copy with `--run-dir` set to the run directory of the checkout. Start the appliance and the health timer again and move the scratch tree aside.
+6. Record the results, report the guest finished.
+
+##### Test Plan
+
+| Label | Layer | Method | Environment | Expected Result |
+| --- | --- | --- | --- | --- |
+| T1 | Real path, control | plan item 2 | the Rocky 8 guest, MariaDB over the socket, the tag `2.0.1` installed, checkout at `<environment_commit>` | step 5 passes every check |
+| T2 | Real path, the unit check can fail | plan item 4 | the same guest, with the drop-in of P1 | step 5 prints `FAIL` for the appliance unit with `(state failed)` and `PASS` for both health units; the unit reads `failed` after the step |
+| T3 | Real path, the dump check can fail | plan item 5 | the same guest, a copy of the tree with the one added line | step 5 of the copy prints `PASS  backup file` and then `FAIL  dump: gzip -t failed` |
+
+##### Verification Results
+
+| Label | Observed At | Environment | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| T1 | 2026-12-11T04:18Z | the Rocky 8 guest, MariaDB over the socket (`context.xml` holds `localSocket=/var/lib/mysql/mysql.sock`), the tag `2.0.1` installed after the old test database was dropped, checkout at `4ac8283f5b577dd27e3dfe83470898db7c1dc216` (the script on the guest has the SHA-256 of that commit, beginning `c80522ab0e4e4c20`) | Pass | `step 1` to `step 4` passed (`changed layers: program, configuration`). `step 5` passed every check, with `PASS  gzip -t of the dump` and all three units `inactive`; exit status 0. |
+| T2 | 2026-12-11T04:19Z | the same guest and commit, with the drop-in `ExecStop=/bin/false` of the appliance unit put in place after `step 4` | Pass | `step 5` printed `FAIL  epicsarchiverap-maven.service: not inactive after the stop (state failed)`, `PASS` for the health timer and the health service, and passed its other checks; exit status 1 with one failed check. After the step `systemctl is-active` of the unit printed `failed` and `systemctl show` printed `Result=exit-code`. |
+| T3 | 2026-12-11T04:20Z | the same guest, a copy of the tree at the same commit with the one added line `sudo truncate -s 100 "$backup_file"` after line 450 (`diff` printed that line only) | Pass | `step 5` of the copy printed `PASS  backup file`, then `FAIL  dump: gzip -t failed`, and passed its other checks; exit status 1 with one failed check. The dump in `recovery/` had 100 bytes. |
+
+##### Closure Evidence
+
+- none
+
+##### GitHub Projection
+
+Title: Show two unit and dump checks of step 5 failing
 Labels: none
 GitHub Milestone: none
 Observed State: none
