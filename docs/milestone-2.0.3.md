@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M8 are Complete. M9 (a result of the health check that names a deleted Java executable) is In progress with every check passed (results below). The next action is the closure: commit and push the change, record the landing in the Closure Evidence of M9 and set it to Complete. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M9 are Complete and the Milestone section has no open row. Name new work for the line 2.0.3 before starting it. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 8 M rows and 0 G rows. Complete 7. M9 is In progress. No row is Ready.
+Assigned work: 8 M rows and 0 G rows. Complete 8. No row is In progress, and no row is Ready.
 
 ### Work
 
@@ -24,7 +24,7 @@ Assigned work: 8 M rows and 0 G rows. Complete 7. M9 is In progress. No row is R
 | Operations | M6 | Run the upgrade script with the MariaDB backends | Milestone | Complete | No | M1, M5, M7 | `all` of `scripts/upgrade-local.bash` passes every check from an installed tag `2.0.1` to the head of `origin/maven` with `--backend mariadb-uds` and with `--backend mariadb-tcp` on a Rocky 8 guest; [detail](#m6---run-the-upgrade-script-with-the-mariadb-backends) |
 | Operations | M7 | Make step 5 of the upgrade script find the MariaDB dump | Milestone | Complete | No | M1 | step 5 of `scripts/upgrade-local.bash` with a MariaDB backend writes the dump into the run directory, finds it and passes its `gzip -t` check; [detail](#m7---make-step-5-of-the-upgrade-script-find-the-mariadb-dump) |
 | Operations | M8 | Make step 5 of the upgrade script accept a health unit that the stop left failed | Milestone | Complete | No | M1, M7 | step 5 of `scripts/upgrade-local.bash` passes its unit check for a health unit in the state `failed` after the stop, still fails it for a health unit that is not stopped, and the two book pages say so; [detail](#m8---make-step-5-of-the-upgrade-script-accept-a-health-unit-that-the-stop-left-failed) |
-| Operations | M9 | Name a deleted Java executable in the health check | Milestone | In progress | No | | `archappl.bash health` reports a process whose executable file was deleted as `deleted-process-executable`, still reports a process it may not read as `unreadable-process-executable`, and the health pages name the result and the restart; [detail](#m9---name-a-deleted-java-executable-in-the-health-check) |
+| Operations | M9 | Name a deleted Java executable in the health check | Milestone | Complete | No | | `archappl.bash health` reports a process whose executable file was deleted as `deleted-process-executable`, still reports a process it may not read as `unreadable-process-executable`, and the health pages name the result and the restart; [detail](#m9---name-a-deleted-java-executable-in-the-health-check) |
 
 ### Decisions
 
@@ -589,7 +589,7 @@ Last Compared: never
 Origin: 2.0.3 / M9
 Identity History: none
 GitHub Issue: none
-Status: In progress
+Status: Complete
 
 ##### Summary
 
@@ -654,7 +654,9 @@ Size: the author host only, no guest: two new cases, one run of them on the unch
 
 ##### Closure Evidence
 
-- none
+- Landing, observed 2026-12-11T03:08Z after `git fetch` (`git rev-parse origin/maven` equals `HEAD`): the commits `970c4e4d9be4f176965e0179b24d2abb03e04635` (the script, the two test cases, the two pages and the changelog) and `e91fdca3942a79f749a31dd28293c2ecc084d4c5` (the plan and the results of T1 to T5) are on `origin/maven`.
+- T1 to T5 are Pass above, on the author host. Not run: a JVM after a real update of the JDK package; the test uses a process started from a copy of `sleep` whose file is removed, and the one observation of the real case is the report of the site that the Summary mentions.
+- The change is on `maven` and not in the tag `2.0.2`.
 
 ##### GitHub Projection
 
