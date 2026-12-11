@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M12 are Complete and the Milestone section has no open row. Name new work for the line 2.0.3 before starting it. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M12 are Complete and M2 (LTS `pp` for the Default and VerySlow policies) is Not started. D7 resumed M2 on 2026-12-11. Its inputs are decided in the Implementation Plan of M2 (a built archive of 100 PVs, `mean_3600`, no speed or disk limit), no measurement has run, and the Plan Acceptance of M2 is none. The next step is the test contract with its check design table, then the rehearsal. The Backlog holds no row. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, from M5 of the closed register, moved to the Milestone section on 2026-12-11) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 11 M rows and 0 G rows. Complete 11. No row is In progress, and no row is Ready.
+Assigned work: 12 M rows and 0 G rows. Complete 11. No row is In progress, and M2 is Ready.
 
 ### Work
 
@@ -28,6 +28,7 @@ Assigned work: 11 M rows and 0 G rows. Complete 11. No row is In progress, and n
 | Operations | M10 | State four host conditions in the upgrade procedure | Milestone | Complete | No | | `book/src/install/upgrade-maintenance.md` states the sudo right to the service account, the way to upgrade a checkout that root owns, the space of the build, and the health failure of an appliance that runs a deleted Java executable; [detail](#m10---state-four-host-conditions-in-the-upgrade-procedure) |
 | Operations | M11 | Show two unit and dump checks of step 5 failing | Milestone | Complete | No | M7, M8 | on a Rocky 8 guest, step 5 of `scripts/upgrade-local.bash` prints `FAIL` for a MariaDB dump that `gzip -t` rejects and for an appliance unit that the stop leaves in the state `failed`; [detail](#m11---show-two-unit-and-dump-checks-of-step-5-failing) |
 | Operations | M12 | Show step 5 with a large dump and with the timer firing at the stop | Milestone | Complete | No | M7, M8, M11 | on a Rocky 8 guest, step 5 of `scripts/upgrade-local.bash` passes with a MariaDB dump of 600,000 added rows, and passes when the health timer started the check that the stop ends; [detail](#m12---show-step-5-with-a-large-dump-and-with-the-timer-firing-at-the-stop) |
+| Storage | M2 | LTS retrieval pre-processing (`pp`) | Milestone | Not started | Yes | D4, D5, D7 | D7 resumes this work on 2026-12-11; Ready means the test contract can be written, and no measurement has run. After T1 to T3 have run on the archive that the plan builds, a dated decision records the measured values and, for each policy, either names the operator and interval to add, when the owner accepts the measured values in place of the evidence that D4 names, or states that `pp` stays out until an operating installation supplies that evidence; [detail](#m2---lts-retrieval-pre-processing-pp) |
 
 ### Decisions
 
@@ -39,12 +40,14 @@ Assigned work: 11 M rows and 0 G rows. Complete 11. No row is In progress, and n
 | D4 | Leave LTS pre-processing undecided until an operating installation supplies measured disk growth and real retrieval patterns. Production storage architecture is outside the test-environment scope. | 2026-09-21 |
 | D5 | Defer the LTS pre-processing work and keep it in the Backlog because the expected use of LTS `pp` is unknown. Retain the reviewed measurement-plan draft and its required inputs. Further work requires a new dated resumption decision. No runtime measurement or policy change is authorized. | 2026-11-09 |
 | D6 | The operator types the answers of both installer questions, the PV test question and the apply question. The script sends no answer, does not use `--yes`, and needs no `expect`; it runs the installer in a terminal that records its output, and checks that record after the run. | 2026-12-08 |
+| D7 | Resume the LTS pre-processing work for the Default and VerySlow policies and move it from the Backlog to the Milestone section. The deferral of D5 is lifted. D4 still holds: no policy change is made before measured disk growth and real retrieval patterns exist. The inputs of the plan are decided on the same day. No runtime measurement or policy change is authorized. | 2026-12-11 |
 
 ### Assignment History
 
 | Work Identity | From Canonical | To Canonical | Target Commit | Authority Moved At |
 | --- | --- | --- | --- | --- |
 | 2.0.3 / M3 | `docs/milestone-2.0.3.md`, section Backlog | `docs/milestone-2.0.3.md`, section Milestone | this synchronization commit | this synchronization commit |
+| 2.0.3 / M2 | `docs/milestone-2.0.3.md`, section Backlog | `docs/milestone-2.0.3.md`, section Milestone | this synchronization commit | this synchronization commit |
 
 ### Milestone Details
 
@@ -916,24 +919,12 @@ Observed Labels: none
 Observed Milestone: none
 Last Compared: never
 
-## Backlog
-
-M2 is unassigned and Deferred. Backlog rows are excluded from the release tally.
-
-### Work
-
-| Group | ID | Work unit | Type | Status | Ready | Deps | Done when / Evidence |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Storage | M2 | LTS retrieval pre-processing (`pp`) | Milestone | Deferred | No | D4, D5 | D5 defers this work on 2026-11-09 because actual pp usage is unknown. Reviewed draft retained; a new dated resumption decision is required; [detail](#m2---lts-retrieval-pre-processing-pp) |
-
-### Backlog Details
-
 #### M2 - LTS retrieval pre-processing (`pp`)
 
 Origin: 2.0.3 / M2
 Identity History: none
 GitHub Issue: none
-Status: Deferred
+Status: Not started
 
 ##### Summary
 
@@ -950,14 +941,17 @@ storage filesystem implementation and production storage architecture.
 
 ##### Completion Criteria
 
-- After the appliance has run with real queries and a known disk growth rate,
-  a dated decision either adds `pp` to the named policies or records that the
-  retrieval gain does not justify the additional storage.
+- After T1 to T3 have run on the archive that the plan builds, a dated decision
+  records the measured values and, for each policy, either names the operator
+  and interval to add, when the owner accepts the measured values in place of
+  the evidence that D4 names, or states that `pp` stays out until an operating
+  installation supplies that evidence.
 
 ##### Dependencies And Decisions
 
 - D4 requires an operating installation with measured disk growth and real retrieval patterns before deciding whether to use `pp`.
 - D5 defers this work on 2026-11-09 because expected use of pp is unknown. The reviewed draft and its required inputs are retained. Further work requires a new dated resumption decision; no runtime test or policy change was executed.
+- D7 lifts the deferral of D5 on 2026-12-11 and resumes this work for the Default and VerySlow policies, in the Milestone section. D4 still holds. The plan stays a draft, and the decided inputs of 2026-12-11 are in the Implementation Plan; nothing has run.
 - This work concerns policy selection in epicsarchiverap-env; the processing implementation belongs to epicsarchiverap-maven. No implementation plan has been accepted.
 
 ##### Implementation Plan
@@ -975,27 +969,36 @@ Superseded Plan Artifacts: none
 
 - An approved representative query set for each policy: PV class and actual sample rate, operator with its exact interval, fixed closed UTC ranges, PVs per request, observed request frequency/concurrency and endpoint/format. Include normal requests that do not match the proposed `pp` operator. Keep exact operational identifiers in private evidence.
 - A real archived baseline covering those ranges and all intersecting partitions, including gaps/boundaries present in actual data. Record source/configuration revisions, raw file membership/hashes, event counts, logical and allocated bytes, observation duration and measured raw growth per day. Short IOC installation evidence cannot substitute for representative long-range LTS data.
-- Agreed numerical limits: acceptable retrieval latency and minimum useful improvement, maximum extra bytes/percentage and projected growth, permitted pp-generation time/resource cost, repeat count and the method for comparing statistical results. No policy recommendation is accepted from an invented percentage or a single fast response.
+- Agreed numerical limits: acceptable retrieval latency and minimum useful improvement, maximum extra bytes/percentage and projected growth, permitted pp-generation time/resource cost, repeat count and the method for comparing statistical results. No policy recommendation is accepted from an invented percentage or a single fast response. The decided inputs below set no speed or disk limit and report absolute values instead.
 - An isolated test installation and capacity window, with a concrete restoration method for identical data/configuration before each comparison. Record actual CPU/RAM, filesystem/storage, software, cache procedure and background load. Guest use/lifecycle and execution require separate authorization after this draft is accepted. Production data/configuration remains unchanged.
+
+**Decided inputs of 2026-12-11 (D7).** No operating installation exists, so the archive is built on an isolated guest through the real path: a soft IOC feeds the shipped appliance, and ETL moves the data between the stores. No part of this has run.
+
+- Signals: 100 PVs at 1 Hz, 80 scalars and 20 waveforms (the waveform length is set when the run is prepared). A subset is archived with the VerySlow policy, and some signals have a known function (a counter, a sine) so that an expected mean can be derived from the function.
+- Stores: STS `PARTITION_5MIN` and MTS `PARTITION_15MIN`, both with hold 2; the LTS granularity is chosen in the rehearsal between `PARTITION_HOUR` and `PARTITION_DAY`. The results hold for these test partitions and are not production values. The ETL delay is measured in the rehearsal.
+- Queries: operator `mean_3600`; fixed closed UTC ranges of 1 hour and 8 hours, and 24 hours only when the signal of 8 hours is weak. Three conditions: no `pp`, `pp=mean_3600`, and a mean computed on the client from the raw samples. First-use and repeated queries are kept apart, and each condition runs five times in alternating order.
+- Runs: one rehearsal of about 2 hours, then one measured run of about 9 hours of data, with no rerun.
+- Limits: no speed or disk limit is set, because the requirement of the users is unknown. T2 and T3 report absolute values (seconds with median and p95, bytes, generation time) and a unit value per million samples; the assumption that time grows with the samples read is not verified. T1 is pass or fail: the raw data equals what the IOC wrote, the result with `pp` equals the result without `pp`, and the result equals a mean computed independently from the raw samples within a relative tolerance of 1e-9 and an absolute floor that the test contract states.
+- Open: the test contract and its check design table are written before the driver, and the guest request waits for Plan Acceptance.
 
 **Implementation sequence after separate authorization.**
 
-1. Collect the representative inputs and proposed thresholds first. Freeze the actual query list, operators, data hashes, comparison tolerances, repetition/order schedule and cache conditions in the private run inputs before timing. Pin the real environment/appliance commits and use the shipped installer, policy rendering, ETL and retrieval API; never substitute a hand-built pp file or call an internal function in place of the appliance path.
+1. Take the decided inputs first; no threshold is proposed. Freeze the actual query list, operators, data hashes, comparison tolerances, repetition/order schedule and cache conditions in the private run inputs before timing. Pin the real environment/appliance commits and use the shipped installer, policy rendering, ETL and retrieval API; never substitute a hand-built pp file or call an internal function in place of the appliance path.
 2. Establish a no-pp baseline and an isolated pp candidate with identical real raw partitions and metadata. Restore the same baseline before each condition; allow only the declared LTS pp parameter to differ. Generate the candidate files through real ETL, verify every required partition is current, and observe actual pp-file reads by the installed retrieval process. Keep raw data present and hash-identical in both conditions.
 3. Compare the same processed query results before interpreting timings: timestamps, values/statistics, gaps, alarm/status fields where returned, and boundary behavior. Compare raw queries too to establish raw-data preservation. Keep the exact normalization/tolerance rule fixed in advance. Include a candidate with one real pp partition temporarily unavailable on a separate test copy; require either complete equivalent results or an explicit unusable result, never accept silent partial data as a speed gain. Preserve the fault and restoration evidence.
 4. Measure end-to-end response time and returned size for the identical query schedule, alternating baseline/candidate order to limit drift. Report each raw observation plus median and p95, repeat count, variability and timeouts/errors. Report first-use and repeated-query results separately with the actual cache procedure; do not claim a cold cache without observing or controlling it. No concurrency, source, dataset or cache change may be hidden inside a comparison.
 5. Measure logical and allocated raw/pp bytes before and after real pp generation, elapsed generation time, CPU/I/O and raw/pp daily growth over the declared observation window. Include all generated operators/partitions and retained files. Project cost for the declared retention/PV population using the measured ratios; state extrapolation limits. Short-term sample retention is not evidence for LTS growth.
-6. Decide per policy using the agreed latency/resource/storage limits and actual workload mix: adopt a specified operator/interval, retain the current no-pp policy, or leave the decision unresolved with the missing observation named. A functional mismatch, incomplete pp coverage or unproven pp use invalidates a performance benefit. Only a separately accepted implementation decision changes `site-template/policies.py.in` and its guide; then verify real rendering and the installed policy against that decision.
+6. Decide per policy from the measured absolute values, the workload that the decided inputs declare and the rule of the Completion Criteria: adopt a specified operator/interval, retain the current no-pp policy, or leave the decision unresolved with the missing observation named. A functional mismatch, incomplete pp coverage or unproven pp use invalidates a performance benefit. Only a separately accepted implementation decision changes `site-template/policies.py.in` and its guide; then verify real rendering and the installed policy against that decision.
 
-No runtime verification has been executed for this work. The query set, baseline archive, thresholds and isolated execution target are required inputs, not assumed facts. Planning review on 2026-11-09 checked the actual policy template, pinned source premises, four consecutive pending test labels and separate execution authority, and found no remaining correction to this draft; representative operational inputs remain unresolved. Plan Acceptance and Implementation Authorization remain none.
+No runtime verification has been executed for this work. The query set, the baseline archive and the isolated execution target are decided inputs of 2026-12-11, and the archive is built on the guest, so none of them is an observed fact yet; no threshold is set. Planning review on 2026-11-09 checked the actual policy template, pinned source premises, four consecutive pending test labels and separate execution authority, and found no remaining correction to that draft; the decided inputs of 2026-12-11 are not part of that review. Plan Acceptance and Implementation Authorization remain none.
 
 ##### Test Plan
 
 | Label | Layer | Method | Environment | Expected Result |
 | --- | --- | --- | --- | --- |
-| T1 | Data correctness and exposure | Real ETL creates pp files from the frozen raw archive; query the same ranges with and without pp, observe file reads, compare processed/raw results and the missing-pp-partition control | Approved isolated installed appliance; identical real archive baseline | Complete current coverage and actual pp use are proven; equivalent results meet the fixed comparison rule; partial data is never accepted; raw files remain unchanged |
-| T2 | Retrieval performance | Replay the frozen representative query schedule in alternating order with fixed cache/load conditions; retain every result, timing, size and failure | Same installation and dataset; separate first-use and repeated-query conditions | Median/p95 and variability are supported by real observations; each policy is assessed against the pre-agreed latency/improvement limits only after T1 passes |
-| T3 | Storage and generation cost | Measure raw/pp logical and allocated bytes, actual pp-generation time/CPU/I/O and daily growth; project only to the declared retention/PV population | Same complete raw/pp partition set and agreed observation window | Extra disk and generation costs are explicit and meet, or fail, the agreed budgets; extrapolation limits are recorded |
+| T1 | Data correctness and exposure | Real ETL creates pp files from the frozen raw archive; query the same ranges with and without pp, observe file reads, compare processed/raw results and the missing-pp-partition control | Approved isolated installed appliance; identical real archive baseline | Complete current coverage and actual pp use are proven; the raw data equals what the IOC wrote; equivalent results meet the fixed comparison rule and an independent mean from the raw samples; partial data is never accepted; raw files remain unchanged |
+| T2 | Retrieval performance | Replay the frozen representative query schedule in alternating order with fixed cache/load conditions; retain every result, timing, size and failure | Same installation and dataset; separate first-use and repeated-query conditions | Absolute times (median, p95, errors, timeouts) of the three conditions are reported for each range and for first-use and repeated queries, with a unit value per million samples; no limit applies because the requirement of the users is unknown, and timings are read only after T1 passes |
+| T3 | Storage and generation cost | Measure raw/pp logical and allocated bytes, actual pp-generation time/CPU/I/O and daily growth; project only to the declared retention/PV population | Same complete raw/pp partition set and agreed observation window | Extra disk and generation costs are reported as absolute values, and no budget applies; extrapolation limits are recorded |
 | T4 | Policy decision and conditional delivery | Evaluate T1-T3 per policy; retain no-pp or specify operator/interval; render and inspect the installed policy only after separate change authorization | Canonical decision and, if approved, isolated policy deployment | A dated evidence-based decision closes each policy; no adoption is inferred from timing alone or unresolved inputs |
 
 ##### Verification Results
@@ -1020,6 +1023,20 @@ Observed State: none
 Observed Labels: none
 Observed Milestone: none
 Last Compared: never
+
+## Backlog
+
+No row is unassigned. Backlog rows are excluded from the release tally.
+
+### Work
+
+| Group | ID | Work unit | Type | Status | Ready | Deps | Done when / Evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+
+### Backlog Details
+
+none
+
 ## History
 
 | Reset Date | Prior State Commit |
