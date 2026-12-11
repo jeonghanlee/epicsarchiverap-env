@@ -58,6 +58,25 @@ timeout is sized from a measured stop: the measured values are in the section
 Measured stop times below, the 300 s default leaves room for a loaded ETL, and
 a site sets its own value after timing its stop. There is no `ExecStop`.
 
+## Database service at boot
+
+The appliance unit is the one that is enabled at boot. The installer starts
+`mariadb.service` once but does not enable it, and no other script or make
+target enables it. Whether the service is enabled after the install depends on
+the distribution package: on Rocky Linux 8 it stays disabled, and the Debian
+package enables it when it installs. A unit rendered for the MariaDB backend
+lists `mariadb.service` in `Requires=` and `After=`, so systemd starts the
+database whenever it starts the appliance and orders it first. Where the
+package leaves MariaDB disabled, an enabled appliance starts it at boot without
+an `enable` of its own, and a host whose appliance is disabled does not start it
+at boot. The dependency has two effects an operator should know:
+
+- `systemctl stop mariadb.service` stops the appliance too.
+- When `mariadb.service` fails to start, the appliance does not start.
+
+A site that wants MariaDB at boot for other services on the host runs
+`systemctl enable mariadb.service` itself; the appliance does not need it.
+
 ## Measured stop times
 
 The stop time of the unit was measured on one appliance whose short term store held data. This section reports the measurements; it gives no sizing rule and no recommended value of `SYSTEMD_TIMEOUT_STOP_SECONDS`.
