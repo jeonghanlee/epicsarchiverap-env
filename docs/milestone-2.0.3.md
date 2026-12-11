@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M11 are Complete. M12 (step 5 with a large dump and with the timer firing at the stop) is In progress: its plan was accepted on 2026-12-11, T1 and T2 ran on the guest on 2026-12-11 and are recorded as Pass, and its closure (the landing evidence and the notes of M7, M8 and M11 that name these two statements as not proven) is open. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M12 are Complete and the Milestone section has no open row. Name new work for the line 2.0.3 before starting it. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 11 M rows and 0 G rows. Complete 10. In progress 1: M12.
+Assigned work: 11 M rows and 0 G rows. Complete 11. No row is In progress, and no row is Ready.
 
 ### Work
 
@@ -27,7 +27,7 @@ Assigned work: 11 M rows and 0 G rows. Complete 10. In progress 1: M12.
 | Operations | M9 | Name a deleted Java executable in the health check | Milestone | Complete | No | | `archappl.bash health` reports a process whose executable file was deleted as `deleted-process-executable`, still reports a process it may not read as `unreadable-process-executable`, and the health pages name the result and the restart; [detail](#m9---name-a-deleted-java-executable-in-the-health-check) |
 | Operations | M10 | State four host conditions in the upgrade procedure | Milestone | Complete | No | | `book/src/install/upgrade-maintenance.md` states the sudo right to the service account, the way to upgrade a checkout that root owns, the space of the build, and the health failure of an appliance that runs a deleted Java executable; [detail](#m10---state-four-host-conditions-in-the-upgrade-procedure) |
 | Operations | M11 | Show two unit and dump checks of step 5 failing | Milestone | Complete | No | M7, M8 | on a Rocky 8 guest, step 5 of `scripts/upgrade-local.bash` prints `FAIL` for a MariaDB dump that `gzip -t` rejects and for an appliance unit that the stop leaves in the state `failed`; [detail](#m11---show-two-unit-and-dump-checks-of-step-5-failing) |
-| Operations | M12 | Show step 5 with a large dump and with the timer firing at the stop | Milestone | In progress | No | M7, M8, M11 | on a Rocky 8 guest, step 5 of `scripts/upgrade-local.bash` passes with a MariaDB dump of 600,000 added rows, and passes when the health timer started the check that the stop ends; [detail](#m12---show-step-5-with-a-large-dump-and-with-the-timer-firing-at-the-stop) |
+| Operations | M12 | Show step 5 with a large dump and with the timer firing at the stop | Milestone | Complete | No | M7, M8, M11 | on a Rocky 8 guest, step 5 of `scripts/upgrade-local.bash` passes with a MariaDB dump of 600,000 added rows, and passes when the health timer started the check that the stop ends; [detail](#m12---show-step-5-with-a-large-dump-and-with-the-timer-firing-at-the-stop) |
 
 ### Decisions
 
@@ -490,7 +490,7 @@ Size: the static checks (about 1 minute); T2 is the run of M6 / T1 on the guest 
 ##### Closure Evidence
 
 - Landing, observed 2026-12-11T00:44Z after `git fetch` (`git rev-parse origin/maven` equals `HEAD`): the commits `467f13577a492297715d33a97957eb02109c02a8` (step 5 of the script), `5d4ddfbd3abf71be9649392e1ae79e5ea0d8f55f` (the plan and T1) and `cd76b2c062b632ba532c53ab25b05971eab2eb16` (the results of T2 to T4) are on `origin/maven`.
-- T1 to T4 are Pass above. Not proven, as the Completion Criteria state: that the `gzip -t` check fails on a damaged MariaDB dump, and step 5 with a dump of production size. M11 later showed the first of the two: the check failed for a truncated dump (M11 / T3, 2026-12-11). The dump of production size stays not proven.
+- T1 to T4 are Pass above. Not proven, as the Completion Criteria state: that the `gzip -t` check fails on a damaged MariaDB dump, and step 5 with a dump of production size. M11 later showed the first of the two: the check failed for a truncated dump (M11 / T3, 2026-12-11). M12 later showed the second: step 5 passed every check with a dump of 600,000 added rows, a table built from copies of one row (M12 / T2, 2026-12-11). A database copied from a site was not tried.
 - The observation about the health unit under Dependencies And Decisions was open at this closure; M8 closed it afterwards.
 
 ##### GitHub Projection
@@ -575,7 +575,7 @@ Size: static checks (about 1 minute); one start of the Rocky 8 guest (2 vCPU, 4 
 ##### Closure Evidence
 
 - Landing, observed 2026-12-11T02:33Z after `git fetch` (`git rev-parse origin/maven` equals `HEAD`): the commits `073e1c1d5ee69c3668ee8c2ae8fda4e894b6e491` (step 5 of the script and the two pages), `38c2a9a42870d7adbb4d7645accdb77b843ef250` (the plan and T1) and `4a124f101260e2e14d03d890b72a7f545da4e925` (the probes and the results of T2 to T4) are on `origin/maven`.
-- T1 to T4 are Pass above. Not proven, as the Completion Criteria state: the timer firing in the second of the stop, and the check of the appliance unit for a `failed` appliance unit. M11 later showed the second of the two: the check failed for an appliance unit in the state `failed` (M11 / T2, 2026-12-11). The timer firing in the second of the stop stays not proven.
+- T1 to T4 are Pass above. Not proven, as the Completion Criteria state: the timer firing in the second of the stop, and the check of the appliance unit for a `failed` appliance unit. M11 later showed the second of the two: the check failed for an appliance unit in the state `failed` (M11 / T2, 2026-12-11). M12 later showed the first: step 5 passed every check when the timer had started the health check that its stop ended (M12 / T1, 2026-12-11).
 
 ##### GitHub Projection
 
@@ -816,7 +816,7 @@ Size: one start of the Rocky 8 guest (2 vCPU, 4 GiB, 30 GiB), one install of the
 
 - Landing, observed 2026-12-11T04:29Z after `git fetch` (`git rev-parse origin/maven` equals `HEAD`): the commit `28bb98319067a22f24d2187a68e1c729db27b3e4` (the plan and T1 to T3) is on `origin/maven`. This work changed no other file of the repository.
 - T1 to T3 are Pass above: the `gzip -t` check failed for a truncated MariaDB dump, and the unit check failed for an appliance unit in the state `failed`, each as the only failed check of its run.
-- Still not proven, as Dependencies And Decisions state: step 5 with a dump of production size, and the timer firing in the second of the stop.
+- M12 later showed the two statements that this work left not proven: step 5 with a dump of 600,000 added rows (M12 / T2) and the timer starting the check that the stop ends (M12 / T1), both on 2026-12-11.
 
 ##### GitHub Projection
 
@@ -833,7 +833,7 @@ Last Compared: never
 Origin: 2.0.3 / M12
 Identity History: none
 GitHub Issue: none
-Status: In progress
+Status: Complete
 
 ##### Summary
 
@@ -902,7 +902,9 @@ Probes and deviations from the plan, read from the run logs:
 
 ##### Closure Evidence
 
-- none
+- Landing, observed 2026-12-11T09:32Z after `git fetch` (`git rev-parse origin/maven` equals `HEAD`): the commit `9fe54736473233a32b505b16d969cd2403f2170d` (the plan) and the commit `493a0864934f449d51ce90d84e396107edb88628` (T1 and T2 with their deviations) are on `origin/maven`. This work changed no other file of the repository.
+- T1 and T2 are Pass above: step 5 passed every check when the timer had started the health check that its stop ended (attempt 1 of at most ten; state `failed`, `Result=signal`), and it passed every check with a MariaDB dump of 600,000 added rows (9.115 s; 600,000 rows counted in the dump). The second result is for a table built from copies of one row, not for the database of a site.
+- Not covered, as Scope states: a database copied from a site, and a timer interval other than the shipped one.
 
 ##### GitHub Projection
 
