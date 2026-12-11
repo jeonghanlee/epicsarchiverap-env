@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M9 are Complete and the Milestone section has no open row. Name new work for the line 2.0.3 before starting it. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M9 are Complete. M10 (four host conditions in the upgrade procedure) is In progress: its plan is accepted and authorized (2026-12-10), the page is changed and T1 passes. The next action is the closure after the commit of the page is pushed. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 8 M rows and 0 G rows. Complete 8. No row is In progress, and no row is Ready.
+Assigned work: 9 M rows and 0 G rows. Complete 8. M10 is In progress. No row is Ready.
 
 ### Work
 
@@ -25,6 +25,7 @@ Assigned work: 8 M rows and 0 G rows. Complete 8. No row is In progress, and no 
 | Operations | M7 | Make step 5 of the upgrade script find the MariaDB dump | Milestone | Complete | No | M1 | step 5 of `scripts/upgrade-local.bash` with a MariaDB backend writes the dump into the run directory, finds it and passes its `gzip -t` check; [detail](#m7---make-step-5-of-the-upgrade-script-find-the-mariadb-dump) |
 | Operations | M8 | Make step 5 of the upgrade script accept a health unit that the stop left failed | Milestone | Complete | No | M1, M7 | step 5 of `scripts/upgrade-local.bash` passes its unit check for a health unit in the state `failed` after the stop, still fails it for a health unit that is not stopped, and the two book pages say so; [detail](#m8---make-step-5-of-the-upgrade-script-accept-a-health-unit-that-the-stop-left-failed) |
 | Operations | M9 | Name a deleted Java executable in the health check | Milestone | Complete | No | | `archappl.bash health` reports a process whose executable file was deleted as `deleted-process-executable`, still reports a process it may not read as `unreadable-process-executable`, and the health pages name the result and the restart; [detail](#m9---name-a-deleted-java-executable-in-the-health-check) |
+| Operations | M10 | State four host conditions in the upgrade procedure | Milestone | In progress | No | | `book/src/install/upgrade-maintenance.md` states the sudo right to the service account, the way to upgrade a checkout that root owns, the space of the build, and the health failure of an appliance that runs a deleted Java executable; [detail](#m10---state-four-host-conditions-in-the-upgrade-procedure) |
 
 ### Decisions
 
@@ -661,6 +662,79 @@ Size: the author host only, no guest: two new cases, one run of them on the unch
 ##### GitHub Projection
 
 Title: Name a deleted Java executable in the health check
+Labels: none
+GitHub Milestone: none
+Observed State: none
+Observed Labels: none
+Observed Milestone: none
+Last Compared: never
+
+#### M10 - State four host conditions in the upgrade procedure
+
+Origin: 2.0.3 / M10
+Identity History: none
+GitHub Issue: none
+Status: In progress
+
+##### Summary
+
+A site upgraded an appliance from the tag `2.0.1` to the tag `2.0.2` with `book/src/install/upgrade-maintenance.md` on 2026-12-10 and reported four conditions of the host that the page does not state. Each one stopped or delayed that upgrade. This work adds them to the page. It changes no script.
+
+##### Scope
+
+All four in `book/src/install/upgrade-maintenance.md`:
+
+- Prerequisites, sudo: the operator must be allowed to run commands as the service account through `sudo`, because the installer calls `sudo -n -u <service account>` for the Tomcat check, the health check and the socket check (`scripts/install-local-common.bash`); a right to become root only is not enough.
+- Prerequisites, a checkout that the operator does not own: the installer refuses to run as root, so a checkout that root owns and installed with `make` is not upgraded in place. The page gives the way: a clone that the operator owns; every site input of the inventory copied to the same place relative to the clone and readable by the operator, that is the files of the directory above the checkout (`../CONFIG_SITE.local`, `../CONFIG_EPICSENV.local`, `../RELEASE.local`) and the site inputs inside the checkout: the file `configure/RELEASE.local`, which Git ignores, and every local change of a tracked file such as a site template, which `git status` and `git diff` of the old checkout show; `configure/CONFIG_SITE.local` stays absent; `git checkout -B maven <environment_commit>`; then steps 1 to 4 in the clone, with no start of step 5 before the result of step 4 is read, and with the results that must stop the upgrade. The page states that one site used this way for the upgrade from `2.0.1` to `2.0.2` and that no test of this repository runs it.
+- Prerequisites, space: the installer builds the application source inside the checkout and Maven fills `~/.m2` of the operator, so the file systems of both need room for a build. The page gives no size, because none was measured here.
+- Step 4, a health failure before the upgrade: an appliance whose JVMs started before an update of the JDK package fails its health check for every user, root included, until it is restarted. The installed `archappl.bash` of the tag `2.0.2` or older prints `unreadable-process-executable` for this, a later one prints `deleted-process-executable`. The installer restarts the appliance, so this state ends with the upgrade; the page tells the operator to read the reason with the health command of the Verification section, run as root, because `--inspect` prints only the exit status of the health check, to record it before the upgrade, and not to read it as a result of the upgrade.
+
+Out of scope: a change of the installer, such as an option for a root-owned checkout; the page of the upgrade script, whose steps call the same installer and read the same prerequisites; the roles of the site that installs with root.
+
+##### Completion Criteria
+
+- The four statements are on the page, each where the operator meets the condition, and each matches the code or the report it comes from.
+- The statement about the root-owned checkout says what is verified and by whom.
+- `book/scripts/check-generated.bash` prints `current` for every page, and the links of the changed text resolve.
+
+##### Dependencies And Decisions
+
+- None among the rows. M9 gives the result name that the fourth statement uses.
+- The owner chose on 2026-12-10 to state all four conditions.
+- Source of the conditions: the report of the site (the sudo right, the moved clone and `~/.m2`, the health failure and its end at the restart, the successful upgrade from a clone of the operator), and `scripts/install-local-common.bash` at the tag `2.0.2` (the refusal of root, the calls of `sudo -n -u`).
+
+##### Implementation Plan
+
+Plan Status: accepted
+Plan Acceptance: 2026-12-10
+Implementation Authorization: 2026-12-10
+Superseded Plan Artifacts: none
+
+Size: a change of one page, no run. The check is one second-person pass of the page and the static check of the generated pages. The owner accepted this size on 2026-12-10.
+
+1. Add the two prerequisite items and extend the item of the ordinary account in `book/src/install/upgrade-maintenance.md`.
+2. Add the sentence on the health failure to step 4 of that page, with a link to `book/src/operate/health-results.md`.
+3. Run T1.
+
+##### Test Plan
+
+| Label | Layer | Method | Environment | Expected Result |
+| --- | --- | --- | --- | --- |
+| T1 | Static | `book/scripts/check-generated.bash`, and each relative link of the changed text checked against the file it names | the checkout | `current` for every page; every link names an existing file |
+
+##### Verification Results
+
+| Label | Observed At | Environment | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| T1 | 2026-12-11T03:37Z | the checkout with the changed page | Pass | `book/scripts/check-generated.bash` printed `current` for all five pages. The changed text holds one link, `../operate/health-results.md`, and that file exists. |
+
+##### Closure Evidence
+
+- none
+
+##### GitHub Projection
+
+Title: State four host conditions in the upgrade procedure
 Labels: none
 GitHub Milestone: none
 Observed State: none
