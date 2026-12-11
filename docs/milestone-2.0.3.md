@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M7 are Complete. M8 fixes the observation that M7 records (step 5 fails its unit check when the stop hits a running health check) and is In progress with every check passed (results below). The next action is the closure: push the commit that records these results, record the landing in the Closure Evidence of M8 and set it to Complete. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M8 are Complete and the Milestone section has no open row. Name new work for the line 2.0.3 before starting it. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 7 M rows and 0 G rows. Complete 6. M8 is In progress. No row is Ready.
+Assigned work: 7 M rows and 0 G rows. Complete 7. No row is In progress, and no row is Ready.
 
 ### Work
 
@@ -23,7 +23,7 @@ Assigned work: 7 M rows and 0 G rows. Complete 6. M8 is In progress. No row is R
 | Operations | M5 | Make the new-sample check of the upgrade script count only samples after the apply | Milestone | Complete | No | M1, M4 | step 7 of `scripts/upgrade-local.bash` passes its new-sample check only when the changing PV has a sample stamped at or after the `since` time, and a run with the soft IOC stopped for more than 60 seconds fails that check; [detail](#m5---make-the-new-sample-check-of-the-upgrade-script-count-only-samples-after-the-apply) |
 | Operations | M6 | Run the upgrade script with the MariaDB backends | Milestone | Complete | No | M1, M5, M7 | `all` of `scripts/upgrade-local.bash` passes every check from an installed tag `2.0.1` to the head of `origin/maven` with `--backend mariadb-uds` and with `--backend mariadb-tcp` on a Rocky 8 guest; [detail](#m6---run-the-upgrade-script-with-the-mariadb-backends) |
 | Operations | M7 | Make step 5 of the upgrade script find the MariaDB dump | Milestone | Complete | No | M1 | step 5 of `scripts/upgrade-local.bash` with a MariaDB backend writes the dump into the run directory, finds it and passes its `gzip -t` check; [detail](#m7---make-step-5-of-the-upgrade-script-find-the-mariadb-dump) |
-| Operations | M8 | Make step 5 of the upgrade script accept a health unit that the stop left failed | Milestone | In progress | No | M1, M7 | step 5 of `scripts/upgrade-local.bash` passes its unit check for a health unit in the state `failed` after the stop, still fails it for a health unit that is not stopped, and the two book pages say so; [detail](#m8---make-step-5-of-the-upgrade-script-accept-a-health-unit-that-the-stop-left-failed) |
+| Operations | M8 | Make step 5 of the upgrade script accept a health unit that the stop left failed | Milestone | Complete | No | M1, M7 | step 5 of `scripts/upgrade-local.bash` passes its unit check for a health unit in the state `failed` after the stop, still fails it for a health unit that is not stopped, and the two book pages say so; [detail](#m8---make-step-5-of-the-upgrade-script-accept-a-health-unit-that-the-stop-left-failed) |
 
 ### Decisions
 
@@ -446,7 +446,7 @@ Out of scope: `scripts/mariadb_setup.bash`; the default backup directory of a `d
 
 - M1 is Complete. The failed run of M6 / T1 is the evidence of the defect.
 - The owner chose on 2026-12-10 to fix the script and to run M6 again.
-- Observation outside the scope, not fixed: in the run of T3 the health timer started the health service in the second in which step 5 stopped it; the stop ended that check with SIGTERM and left the unit in the state `failed`, and step 5 accepts only `inactive` from `systemctl is-active`, so it reported the stopped unit as not inactive. The journal of the guest shows the sequence. The runs of T2 and T4 and of M6 / T2 did not hit it. Whether to accept `failed` for a stopped health unit is not decided.
+- Observation outside the scope, not fixed by this work: in the run of T3 the health timer started the health service in the second in which step 5 stopped it; the stop ended that check with SIGTERM and left the unit in the state `failed`, and step 5 accepted only `inactive` from `systemctl is-active` at that time, so it reported the stopped unit as not inactive. The journal of the guest shows the sequence. The runs of T2 and T4 and of M6 / T2 did not hit it. M8 decided this and changed the check: a health unit in the state `failed` counts as stopped.
 
 ##### Implementation Plan
 
@@ -487,7 +487,7 @@ Size: the static checks (about 1 minute); T2 is the run of M6 / T1 on the guest 
 
 - Landing, observed 2026-12-11T00:44Z after `git fetch` (`git rev-parse origin/maven` equals `HEAD`): the commits `467f13577a492297715d33a97957eb02109c02a8` (step 5 of the script), `5d4ddfbd3abf71be9649392e1ae79e5ea0d8f55f` (the plan and T1) and `cd76b2c062b632ba532c53ab25b05971eab2eb16` (the results of T2 to T4) are on `origin/maven`.
 - T1 to T4 are Pass above. Not proven, as the Completion Criteria state: that the `gzip -t` check fails on a damaged MariaDB dump, and step 5 with a dump of production size.
-- The observation about the health unit under Dependencies And Decisions stays open.
+- The observation about the health unit under Dependencies And Decisions was open at this closure; M8 closed it afterwards.
 
 ##### GitHub Projection
 
@@ -504,7 +504,7 @@ Last Compared: never
 Origin: 2.0.3 / M8
 Identity History: none
 GitHub Issue: none
-Status: In progress
+Status: Complete
 
 ##### Summary
 
@@ -570,7 +570,8 @@ Size: static checks (about 1 minute); one start of the Rocky 8 guest (2 vCPU, 4 
 
 ##### Closure Evidence
 
-- none
+- Landing, observed 2026-12-11T02:33Z after `git fetch` (`git rev-parse origin/maven` equals `HEAD`): the commits `073e1c1d5ee69c3668ee8c2ae8fda4e894b6e491` (step 5 of the script and the two pages), `38c2a9a42870d7adbb4d7645accdb77b843ef250` (the plan and T1) and `4a124f101260e2e14d03d890b72a7f545da4e925` (the probes and the results of T2 to T4) are on `origin/maven`.
+- T1 to T4 are Pass above. Not proven, as the Completion Criteria state: the timer firing in the second of the stop, and the check of the appliance unit for a `failed` appliance unit.
 
 ##### GitHub Projection
 
