@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M10 are Complete. M11 (two checks of step 5 shown failing on a guest) is In progress with every check passed (results below). The next action is the closure: commit and push these results, record the landing in the Closure Evidence of M11, set it to Complete, and note in M7 and M8 that M11 proved one of their not-proven statements each. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M11 are Complete and the Milestone section has no open row. Name new work for the line 2.0.3 before starting it. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 10 M rows and 0 G rows. Complete 9. M11 is In progress. No row is Ready.
+Assigned work: 10 M rows and 0 G rows. Complete 10. No row is In progress, and no row is Ready.
 
 ### Work
 
@@ -26,7 +26,7 @@ Assigned work: 10 M rows and 0 G rows. Complete 9. M11 is In progress. No row is
 | Operations | M8 | Make step 5 of the upgrade script accept a health unit that the stop left failed | Milestone | Complete | No | M1, M7 | step 5 of `scripts/upgrade-local.bash` passes its unit check for a health unit in the state `failed` after the stop, still fails it for a health unit that is not stopped, and the two book pages say so; [detail](#m8---make-step-5-of-the-upgrade-script-accept-a-health-unit-that-the-stop-left-failed) |
 | Operations | M9 | Name a deleted Java executable in the health check | Milestone | Complete | No | | `archappl.bash health` reports a process whose executable file was deleted as `deleted-process-executable`, still reports a process it may not read as `unreadable-process-executable`, and the health pages name the result and the restart; [detail](#m9---name-a-deleted-java-executable-in-the-health-check) |
 | Operations | M10 | State four host conditions in the upgrade procedure | Milestone | Complete | No | | `book/src/install/upgrade-maintenance.md` states the sudo right to the service account, the way to upgrade a checkout that root owns, the space of the build, and the health failure of an appliance that runs a deleted Java executable; [detail](#m10---state-four-host-conditions-in-the-upgrade-procedure) |
-| Operations | M11 | Show two unit and dump checks of step 5 failing | Milestone | In progress | No | M7, M8 | on a Rocky 8 guest, step 5 of `scripts/upgrade-local.bash` prints `FAIL` for a MariaDB dump that `gzip -t` rejects and for an appliance unit that the stop leaves in the state `failed`; [detail](#m11---show-two-unit-and-dump-checks-of-step-5-failing) |
+| Operations | M11 | Show two unit and dump checks of step 5 failing | Milestone | Complete | No | M7, M8 | on a Rocky 8 guest, step 5 of `scripts/upgrade-local.bash` prints `FAIL` for a MariaDB dump that `gzip -t` rejects and for an appliance unit that the stop leaves in the state `failed`; [detail](#m11---show-two-unit-and-dump-checks-of-step-5-failing) |
 
 ### Decisions
 
@@ -489,7 +489,7 @@ Size: the static checks (about 1 minute); T2 is the run of M6 / T1 on the guest 
 ##### Closure Evidence
 
 - Landing, observed 2026-12-11T00:44Z after `git fetch` (`git rev-parse origin/maven` equals `HEAD`): the commits `467f13577a492297715d33a97957eb02109c02a8` (step 5 of the script), `5d4ddfbd3abf71be9649392e1ae79e5ea0d8f55f` (the plan and T1) and `cd76b2c062b632ba532c53ab25b05971eab2eb16` (the results of T2 to T4) are on `origin/maven`.
-- T1 to T4 are Pass above. Not proven, as the Completion Criteria state: that the `gzip -t` check fails on a damaged MariaDB dump, and step 5 with a dump of production size.
+- T1 to T4 are Pass above. Not proven, as the Completion Criteria state: that the `gzip -t` check fails on a damaged MariaDB dump, and step 5 with a dump of production size. M11 later showed the first of the two: the check failed for a truncated dump (M11 / T3, 2026-12-11). The dump of production size stays not proven.
 - The observation about the health unit under Dependencies And Decisions was open at this closure; M8 closed it afterwards.
 
 ##### GitHub Projection
@@ -574,7 +574,7 @@ Size: static checks (about 1 minute); one start of the Rocky 8 guest (2 vCPU, 4 
 ##### Closure Evidence
 
 - Landing, observed 2026-12-11T02:33Z after `git fetch` (`git rev-parse origin/maven` equals `HEAD`): the commits `073e1c1d5ee69c3668ee8c2ae8fda4e894b6e491` (step 5 of the script and the two pages), `38c2a9a42870d7adbb4d7645accdb77b843ef250` (the plan and T1) and `4a124f101260e2e14d03d890b72a7f545da4e925` (the probes and the results of T2 to T4) are on `origin/maven`.
-- T1 to T4 are Pass above. Not proven, as the Completion Criteria state: the timer firing in the second of the stop, and the check of the appliance unit for a `failed` appliance unit.
+- T1 to T4 are Pass above. Not proven, as the Completion Criteria state: the timer firing in the second of the stop, and the check of the appliance unit for a `failed` appliance unit. M11 later showed the second of the two: the check failed for an appliance unit in the state `failed` (M11 / T2, 2026-12-11). The timer firing in the second of the stop stays not proven.
 
 ##### GitHub Projection
 
@@ -749,7 +749,7 @@ Last Compared: never
 Origin: 2.0.3 / M11
 Identity History: none
 GitHub Issue: none
-Status: In progress
+Status: Complete
 
 ##### Summary
 
@@ -813,7 +813,9 @@ Size: one start of the Rocky 8 guest (2 vCPU, 4 GiB, 30 GiB), one install of the
 
 ##### Closure Evidence
 
-- none
+- Landing, observed 2026-12-11T04:29Z after `git fetch` (`git rev-parse origin/maven` equals `HEAD`): the commit `28bb98319067a22f24d2187a68e1c729db27b3e4` (the plan and T1 to T3) is on `origin/maven`. This work changed no other file of the repository.
+- T1 to T3 are Pass above: the `gzip -t` check failed for a truncated MariaDB dump, and the unit check failed for an appliance unit in the state `failed`, each as the only failed check of its run.
+- Still not proven, as Dependencies And Decisions state: step 5 with a dump of production size, and the timer firing in the second of the stop.
 
 ##### GitHub Projection
 
