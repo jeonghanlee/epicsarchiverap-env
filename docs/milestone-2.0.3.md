@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M11 are Complete and the Milestone section has no open row. Name new work for the line 2.0.3 before starting it. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M11 are Complete. M12 (step 5 with a large dump and with the timer firing at the stop) is In progress: its plan and test size were accepted and the implementation was authorized on 2026-12-11, and the runs on the guest are under way. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 10 M rows and 0 G rows. Complete 10. No row is In progress, and no row is Ready.
+Assigned work: 11 M rows and 0 G rows. Complete 10. In progress 1: M12.
 
 ### Work
 
@@ -27,6 +27,7 @@ Assigned work: 10 M rows and 0 G rows. Complete 10. No row is In progress, and n
 | Operations | M9 | Name a deleted Java executable in the health check | Milestone | Complete | No | | `archappl.bash health` reports a process whose executable file was deleted as `deleted-process-executable`, still reports a process it may not read as `unreadable-process-executable`, and the health pages name the result and the restart; [detail](#m9---name-a-deleted-java-executable-in-the-health-check) |
 | Operations | M10 | State four host conditions in the upgrade procedure | Milestone | Complete | No | | `book/src/install/upgrade-maintenance.md` states the sudo right to the service account, the way to upgrade a checkout that root owns, the space of the build, and the health failure of an appliance that runs a deleted Java executable; [detail](#m10---state-four-host-conditions-in-the-upgrade-procedure) |
 | Operations | M11 | Show two unit and dump checks of step 5 failing | Milestone | Complete | No | M7, M8 | on a Rocky 8 guest, step 5 of `scripts/upgrade-local.bash` prints `FAIL` for a MariaDB dump that `gzip -t` rejects and for an appliance unit that the stop leaves in the state `failed`; [detail](#m11---show-two-unit-and-dump-checks-of-step-5-failing) |
+| Operations | M12 | Show step 5 with a large dump and with the timer firing at the stop | Milestone | In progress | No | M7, M8, M11 | on a Rocky 8 guest, step 5 of `scripts/upgrade-local.bash` passes with a MariaDB dump of 600,000 added rows, and passes when the health timer started the check that the stop ends; [detail](#m12---show-step-5-with-a-large-dump-and-with-the-timer-firing-at-the-stop) |
 
 ### Decisions
 
@@ -820,6 +821,83 @@ Size: one start of the Rocky 8 guest (2 vCPU, 4 GiB, 30 GiB), one install of the
 ##### GitHub Projection
 
 Title: Show two unit and dump checks of step 5 failing
+Labels: none
+GitHub Milestone: none
+Observed State: none
+Observed Labels: none
+Observed Milestone: none
+Last Compared: never
+
+#### M12 - Show step 5 with a large dump and with the timer firing at the stop
+
+Origin: 2.0.3 / M12
+Identity History: none
+GitHub Issue: none
+Status: In progress
+
+##### Summary
+
+Two statements about step 5 of `scripts/upgrade-local.bash` are still recorded as not proven after M11. M7 ran step 5 only with a MariaDB dump of two PVs, so nothing shows the step with a dump of production size. M8 produced a health service in the state `failed` by ending a started check by hand, so nothing shows the step when the health timer itself has started the check at the moment of the stop. This work produces each condition on a guest and reads the result. It changes no file of the repository besides this register.
+
+##### Scope
+
+- The timer case: the shipped script and the shipped units. Step 5 is started at a time read from the timer, so that its stop arrives while a check that the timer started is running. Whether it did is read from the journal after each attempt.
+- The size case: the shipped script. The table `PVTypeInfo` of the appliance database receives 600,000 added rows, each a copy of the row of one archived PV under a generated name, and `step 1` to `step 5` run. The appliance does not read the added rows, because it reads that table when it starts and is not started again before the rows are removed.
+
+Out of scope: a change of the script or of a page (a finding is reported and settled as separate work); `step 6` and `step 7` with the added rows, because a started appliance would try to connect 600,000 PVs that do not exist; a database copied from a site; a timer interval other than the shipped one.
+
+##### Completion Criteria
+
+- Timer: in at least one attempt the journal shows that the timer started the health service before the stop of step 5 reached it and that the check did not end by itself (the state and the `Result` value of the unit after the step are read and recorded, and no value of either is required, because the one recorded pair, `failed` and `signal` in M8, came from `systemctl kill` and not from a stop), and in that attempt step 5 prints `PASS` for the health service with the state it read and passes every check. An attempt in which the check was not running at the stop is not judged.
+- Timer, when ten attempts give no such attempt: the statement stays not proven, and the record says how many attempts ran and how close the stop came.
+- Size: before step 5 the table holds 600,000 added rows, read with a count; step 5 passes every check; the dump holds 600,000 rows with the generated names, counted in the dump itself; the time of step 5 and the size of the dump are read and recorded.
+- Size: the result is recorded as one for a table of that size built from copies of one row, not as one for the database of a site.
+- At the end the table holds no added row, the appliance and its health timer are active, and the checkout is clean.
+
+##### Dependencies And Decisions
+
+- M7, M8 and M11 are Complete; this work is about the two statements that M11 left not proven.
+- The owner chose on 2026-12-10 to run both, named 600,000 PVs as the size, and chose for the timer case the start at a time read from the timer with the shipped interval, in place of a shortened interval.
+
+##### Implementation Plan
+
+Plan Status: accepted
+Plan Acceptance: 2026-12-11
+Implementation Authorization: 2026-12-11
+Superseded Plan Artifacts: none
+
+Size: one start of the Rocky 8 guest (2 vCPU, 4 GiB, 30 GiB) as M11 left it, with no new install; three probes; up to ten attempts of `step 1` to `step 5` for the timer case and one run of `step 1` to `step 5` for the size case. The time is an estimate, not a measurement: about 1 hour 15 minutes; reserve 2 hours 30 minutes. Accepted by the owner on 2026-12-11.
+
+1. Ask the provider to start the guest. Read the disk use and stop above 70 percent. Start the MariaDB service, which is not enabled on the guest, and then start the appliance and the health timer again. Merge the checkout to `<environment_commit>`, the head of `origin/maven` when the runs start. Before every `step 1`, wait for the four startup states and for a sample between 40 and 10 seconds old.
+2. Probe P1, changing nothing: over three firings of the health timer, read from the journal when the health service starts and when it ends, to get the length of one check and the interval between two starts.
+3. Probe P2: run `step 1` to `step 5` once and read from the journal the time between the start of `step 5` and the stop of the health units. This run is also the control: step 5 must pass every check. Start the appliance and the health timer again.
+4. T1, timer, up to ten attempts: `step 1` to `step 4`; read the next start of the health service from the timer (`systemctl show` of the timer, compared with the monotonic clock) and start `step 5` so that its stop, by the time of P2, arrives in the middle of the check length of P1. After the step read, in this order, the journal of the health service for that minute, `systemctl is-active` and `systemctl show -p Result` of the health service, and only then the output of step 5. Start the appliance and the health timer again. Stop at the first attempt that meets the Completion Criteria.
+5. Probe P3, before T2: read the length of the `typeInfoJSON` of the row of the changing PV, and compute the space of 600,000 such rows and of their dump; stop and report if the disk would pass 85 percent. Read whether the sequence engine of MariaDB is available (`select count(*) from seq_1_to_10`).
+6. T2, size: `step 1` to `step 4`. Insert 600,000 rows into `PVTypeInfo` with one statement: the name `SYN:` followed by a number from 1 to 600,000, and the `typeInfoJSON` of the changing PV with its name replaced by the generated one. Without the sequence engine, write the same rows to a file with a Perl one-liner and load that file. Read the count of rows whose name begins with `SYN:`. Run `step 5` with its start and end time read. Count in the dump the rows whose name begins with `SYN:` as the number of matches of `('SYN:<digits>','`, the start of a row with a generated key, in the uncompressed dump (`grep -o` and `wc -l`); a count of `SYN:` alone or of lines is wrong, because a row holds the generated name twice and `mysqldump` writes many rows on one line.
+7. After T2, with the appliance still stopped: delete the rows whose name begins with `SYN:`, read that the table holds the two rows of the archived PVs, and start the appliance and the health timer again. If the count after the delete is not two, leave the appliance stopped and report.
+8. Record the results, report the guest finished.
+
+##### Test Plan
+
+| Label | Layer | Method | Environment | Expected Result |
+| --- | --- | --- | --- | --- |
+| T1 | Real path, the timer starts the check at the stop | plan item 4 | the Rocky 8 guest, MariaDB over the socket, the tag `2.0.1` installed, checkout at `<environment_commit>`, shipped units | in one attempt of at most ten: the journal shows the start by the timer before the stop, the state and `Result` value of the unit are recorded, and step 5 passes every check with `PASS` for the health service and the state it read |
+| T2 | Real path, a dump of 600,000 added rows | plan items 6 and 7 | the same guest, with the added rows in `PVTypeInfo` | step 5 passes every check; the dump holds 600,000 rows named `SYN:`; afterwards the table holds the two archived PVs and the appliance is active |
+
+##### Verification Results
+
+| Label | Observed At | Environment | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| T1 | Not run | Plan accepted 2026-12-11, runs not started | Pending | none |
+| T2 | Not run | Plan accepted 2026-12-11, runs not started | Pending | none |
+
+##### Closure Evidence
+
+- none
+
+##### GitHub Projection
+
+Title: Show step 5 with a large dump and with the timer firing at the stop
 Labels: none
 GitHub Milestone: none
 Observed State: none
