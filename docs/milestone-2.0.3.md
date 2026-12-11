@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M8 are Complete and the Milestone section has no open row. Name new work for the line 2.0.3 before starting it. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M8 are Complete. M9 (a result of the health check that names a deleted Java executable) is In progress with every check passed (results below). The next action is the closure: commit and push the change, record the landing in the Closure Evidence of M9 and set it to Complete. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 7 M rows and 0 G rows. Complete 7. No row is In progress, and no row is Ready.
+Assigned work: 8 M rows and 0 G rows. Complete 7. M9 is In progress. No row is Ready.
 
 ### Work
 
@@ -24,6 +24,7 @@ Assigned work: 7 M rows and 0 G rows. Complete 7. No row is In progress, and no 
 | Operations | M6 | Run the upgrade script with the MariaDB backends | Milestone | Complete | No | M1, M5, M7 | `all` of `scripts/upgrade-local.bash` passes every check from an installed tag `2.0.1` to the head of `origin/maven` with `--backend mariadb-uds` and with `--backend mariadb-tcp` on a Rocky 8 guest; [detail](#m6---run-the-upgrade-script-with-the-mariadb-backends) |
 | Operations | M7 | Make step 5 of the upgrade script find the MariaDB dump | Milestone | Complete | No | M1 | step 5 of `scripts/upgrade-local.bash` with a MariaDB backend writes the dump into the run directory, finds it and passes its `gzip -t` check; [detail](#m7---make-step-5-of-the-upgrade-script-find-the-mariadb-dump) |
 | Operations | M8 | Make step 5 of the upgrade script accept a health unit that the stop left failed | Milestone | Complete | No | M1, M7 | step 5 of `scripts/upgrade-local.bash` passes its unit check for a health unit in the state `failed` after the stop, still fails it for a health unit that is not stopped, and the two book pages say so; [detail](#m8---make-step-5-of-the-upgrade-script-accept-a-health-unit-that-the-stop-left-failed) |
+| Operations | M9 | Name a deleted Java executable in the health check | Milestone | In progress | No | | `archappl.bash health` reports a process whose executable file was deleted as `deleted-process-executable`, still reports a process it may not read as `unreadable-process-executable`, and the health pages name the result and the restart; [detail](#m9---name-a-deleted-java-executable-in-the-health-check) |
 
 ### Decisions
 
@@ -576,6 +577,88 @@ Size: static checks (about 1 minute); one start of the Rocky 8 guest (2 vCPU, 4 
 ##### GitHub Projection
 
 Title: Make step 5 of the upgrade script accept a health unit that the stop left failed
+Labels: none
+GitHub Milestone: none
+Observed State: none
+Observed Labels: none
+Observed Milestone: none
+Last Compared: never
+
+#### M9 - Name a deleted Java executable in the health check
+
+Origin: 2.0.3 / M9
+Identity History: none
+GitHub Issue: none
+Status: In progress
+
+##### Summary
+
+`health_process_identity` in `scripts/archappl.bash` reads the executable of each instance with `readlink -e /proc/<pid>/exe` and reports `unreadable-process-executable` when that fails. It fails in two cases: the reader may not read the process, which `book/src/operate/health.md` describes, and the executable file no longer exists. The second case happens when the package of the JDK is updated under running JVMs: the processes keep the deleted file, and the health check and the health unit fail until the appliance is restarted. A site reported this on 2026-12-10 for an appliance whose JVMs started before a JDK update; the result gave no hint of the restart. This work gives that case its own result.
+
+##### Scope
+
+- `scripts/archappl.bash`, `health_process_identity`: when `readlink -e` fails, read the link without `-e`; when the target ends in ` (deleted)`, report `deleted-process-executable` with the same class and exit status as today (`ERROR`, 2), because the check still cannot confirm that the process is this instance. Any other failure stays `unreadable-process-executable`. The deleted path cannot be compared with the configured Java: an updated package installs it under another versioned directory.
+- `book/src/operate/health-results.md` and `book/src/operate/health.md`: the new result, its cause and the restart as the action.
+- `CHANGELOG.md`, `## [Unreleased]`, `### Changed`: one entry, because `archappl.bash` is part of the release 2.0.2.
+- `tests/health-local.pl`: two cases, named in the Test Plan, with the case list of its help text and the case count in `tests/README.md`.
+
+Out of scope: a restart by the health check itself; the health units; the installer and the upgrade script; a result class other than `ERROR`.
+
+##### Completion Criteria
+
+- The defect is reproduced first: with the unchanged `archappl.bash`, the new case of a process with a deleted executable fails, because the output names `unreadable-process-executable`.
+- The defect is gone: with the changed script that case passes: four lines with `deleted-process-executable`, exit status 2.
+- The behaviour to keep holds: the case of a process that the test user may not read reports `unreadable-process-executable` with the changed script.
+- That second case can fail: with a copy of the script in which the new result is printed for every failure, it fails.
+- Every case of `tests/health-local.pl` that passed before the change passes after it, unchanged.
+- `bash -n` and `shellcheck` print nothing new for `scripts/archappl.bash`.
+
+##### Dependencies And Decisions
+
+- None among the rows. The owner named the work on 2026-12-10.
+- The owner chose the class of the new result on 2026-12-10: `ERROR` with exit status 2; the other choice was `FAIL` with exit status 1.
+
+##### Implementation Plan
+
+Plan Status: accepted
+Plan Acceptance: 2026-12-10
+Implementation Authorization: 2026-12-10
+Superseded Plan Artifacts: none
+
+Size: the author host only, no guest: two new cases, one run of them on the unchanged script, one run of the whole `tests/health-local.pl` on the changed script, one mutation row, about 15 minutes. The owner accepted this size on 2026-12-10.
+
+1. Add the two cases to `tests/health-local.pl`. `deleted_process_executable`: copy the `sleep` binary into the workspace, start a process from the copy, remove the copy, read `/proc/<pid>/exe` and require that it ends in ` (deleted)` before the check runs, write the PID into the four PID files, run `health`, and require exit status 2 and four `deleted-process-executable` lines. `unreadable_process_executable`: skipped for root, and skipped with its `SKIP:` line when `readlink /proc/1/exe` succeeds for the test user, because the case needs a process that the user may not read (in a container the process 1 can belong to the user); otherwise write the PID 1 into the four PID files, run `health`, and require exit status 2 and four `unreadable-process-executable` lines.
+2. T1: run the two new cases with the unchanged `scripts/archappl.bash`.
+3. Change `health_process_identity`, the two pages and `CHANGELOG.md`. Run T2, T3 and T5.
+4. T4: build one copy of the tree in which the test of ` (deleted)` is replaced by a condition that is always true, check that the copy differs in that line only, and run the case `unreadable_process_executable` against the copy.
+
+##### Test Plan
+
+| Label | Layer | Method | Environment | Expected Result |
+| --- | --- | --- | --- | --- |
+| T1 | Real path, the defect on the unchanged script | `perl tests/health-local.pl --case deleted_process_executable --case unreadable_process_executable` before the change of `archappl.bash` | the author host | `deleted_process_executable` fails on the missing `deleted-process-executable` lines, its output holds `unreadable-process-executable`; `unreadable_process_executable` passes |
+| T2 | Real path, the defect is gone and the kept behaviour | the same command after the change | the author host | both cases pass |
+| T3 | Regression | `perl tests/health-local.pl` with every case | the author host | every case that passed before the change passes; the count of cases is 28 |
+| T4 | The kept-behaviour check can fail | the case `unreadable_process_executable` against the copy of plan item 4 | the author host, a copy of the tree | the case fails, because the output names `deleted-process-executable` |
+| T5 | Static | `bash -n scripts/archappl.bash` and `shellcheck scripts/archappl.bash`, compared with the output before the change | the author host | no syntax error and no new shellcheck finding |
+
+##### Verification Results
+
+| Label | Observed At | Environment | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| T1 | 2026-12-11T02:56Z | the author host (Debian, uid 1000, process 1 of root), the two new cases with the unchanged `scripts/archappl.bash` | Pass | `deleted_process_executable` failed in two assertions, `four deleted-process-executable reports` and `no unreadable-process-executable report`, after its own readings passed (the child runs the copy, its executable reads as deleted, `health` exits 2). `unreadable_process_executable` passed. Exit status of the run 1. |
+| T2 | 2026-12-11T02:57Z | the same host, the changed script | Pass | Both cases passed; exit status 0. After the runs of T2 to T4 the description text of `tests/health-local.pl` and of `tests/README.md` gained the sentence on the second skip condition; no code line of the test changed, and the two cases were run again on the final file and passed. |
+| T3 | 2026-12-11T02:57Z | the same host; the baseline is the same test at `HEAD` in a scratch worktree | Pass | Baseline: 26 cases, all `ok`, one skipped (`AA_TEST_TOMCAT_HOME must name a real Tomcat installation`). Changed tree: 28 cases, all `ok`, the same one skipped; the two lists differ only by the two new cases. |
+| T4 | 2026-12-11T02:57Z | the same host, a copy of the changed tree in which the line of the test of ` (deleted)` reads `if true; then` (`diff` printed that line only) | Pass | `unreadable_process_executable` failed in `four unreadable-process-executable reports` and `no deleted-process-executable report`; `deleted_process_executable` passed. A first attempt left the copy unchanged, because the substitution did not match; the two files had the same SHA-256, and that run is not counted. |
+| T5 | 2026-12-11T02:57Z | the same host | Pass | `bash -n scripts/archappl.bash` printed nothing. `shellcheck scripts/archappl.bash` printed the same findings before and after the change, compared with the line numbers removed; the page check `book/scripts/check-generated.bash` printed `current` for every page. |
+
+##### Closure Evidence
+
+- none
+
+##### GitHub Projection
+
+Title: Name a deleted Java executable in the health check
 Labels: none
 GitHub Milestone: none
 Observed State: none
