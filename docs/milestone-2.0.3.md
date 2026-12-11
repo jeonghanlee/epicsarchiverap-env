@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1, M3, M4 and M5 are Complete and M6 (the upgrade script with the MariaDB backends) and M7 (the fix of step 5 for the MariaDB dump) are In progress with every check passed (results below). The next action is the closure: push the commit that records these results, record the landing in the Closure Evidence of M7 and of M6, and set M7 and then M6 to Complete. M7 records one observation that is not fixed, under its Dependencies And Decisions: step 5 fails its unit check when the stop hits a running health check. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M7 are Complete and the Milestone section has no open row. One observation is open and not fixed, under the Dependencies And Decisions of M7: step 5 of the upgrade script fails its unit check when the stop hits a running health check. Name new work for the line 2.0.3 before starting it; that observation is a candidate. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 6 M rows and 0 G rows. Complete 4. M6 and M7 are In progress. No row is Ready.
+Assigned work: 6 M rows and 0 G rows. Complete 6. No row is In progress, and no row is Ready.
 
 ### Work
 
@@ -21,8 +21,8 @@ Assigned work: 6 M rows and 0 G rows. Complete 4. M6 and M7 are In progress. No 
 | Runtime | M3 | Move the Tomcat of the environment from 9.0.122 to 9.0.124 | Milestone | Complete | No | | `configure/CONFIG_TOMCAT` sets `TOMCAT_MINOR_VER:=0.124` and every page that names the version of that file agrees; [detail](#m3---move-the-tomcat-of-the-environment-from-90122-to-90124) |
 | Operations | M4 | Check the upgrade script and the Tomcat download with answers typed by the operator | Milestone | Complete | No | M1, M3, D6 | a run of `all` from an installed tag `2.0.1` to the current environment commit, started from a checkout that lacks the script, passes every check with both installer questions typed by the operator, and a first installation of that commit downloads Tomcat 9.0.124 and passes the SHA-512 comparison of the installer; [detail](#m4---check-the-upgrade-script-and-the-tomcat-download-with-answers-typed-by-the-operator) |
 | Operations | M5 | Make the new-sample check of the upgrade script count only samples after the apply | Milestone | Complete | No | M1, M4 | step 7 of `scripts/upgrade-local.bash` passes its new-sample check only when the changing PV has a sample stamped at or after the `since` time, and a run with the soft IOC stopped for more than 60 seconds fails that check; [detail](#m5---make-the-new-sample-check-of-the-upgrade-script-count-only-samples-after-the-apply) |
-| Operations | M6 | Run the upgrade script with the MariaDB backends | Milestone | In progress | No | M1, M5, M7 | `all` of `scripts/upgrade-local.bash` passes every check from an installed tag `2.0.1` to the head of `origin/maven` with `--backend mariadb-uds` and with `--backend mariadb-tcp` on a Rocky 8 guest; [detail](#m6---run-the-upgrade-script-with-the-mariadb-backends) |
-| Operations | M7 | Make step 5 of the upgrade script find the MariaDB dump | Milestone | In progress | No | M1 | step 5 of `scripts/upgrade-local.bash` with a MariaDB backend writes the dump into the run directory, finds it and passes its `gzip -t` check; [detail](#m7---make-step-5-of-the-upgrade-script-find-the-mariadb-dump) |
+| Operations | M6 | Run the upgrade script with the MariaDB backends | Milestone | Complete | No | M1, M5, M7 | `all` of `scripts/upgrade-local.bash` passes every check from an installed tag `2.0.1` to the head of `origin/maven` with `--backend mariadb-uds` and with `--backend mariadb-tcp` on a Rocky 8 guest; [detail](#m6---run-the-upgrade-script-with-the-mariadb-backends) |
+| Operations | M7 | Make step 5 of the upgrade script find the MariaDB dump | Milestone | Complete | No | M1 | step 5 of `scripts/upgrade-local.bash` with a MariaDB backend writes the dump into the run directory, finds it and passes its `gzip -t` check; [detail](#m7---make-step-5-of-the-upgrade-script-find-the-mariadb-dump) |
 
 ### Decisions
 
@@ -350,7 +350,7 @@ Last Compared: never
 Origin: 2.0.3 / M6
 Identity History: none
 GitHub Issue: none
-Status: In progress
+Status: Complete
 
 ##### Summary
 
@@ -403,7 +403,8 @@ Size: one Rocky 8 guest (2 vCPU, 4 GiB, 30 GiB) for a window of 8 hours; each ru
 
 ##### Closure Evidence
 
-- none
+- Landing, observed 2026-12-11T00:44Z after `git fetch` (`git rev-parse origin/maven` equals `HEAD`): the commits `5d4ddfbd3abf71be9649392e1ae79e5ea0d8f55f` (the plan and the first run) and `cd76b2c062b632ba532c53ab25b05971eab2eb16` (the results of T1 and T2) are on `origin/maven`. This work changed no file besides this register; the change of the script is M7.
+- T1 and T2 are Pass above, on Rocky 8 with the MariaDB server that the installer installed from the distribution, `mariadb-server` 10.3.39 (package `3:10.3.39-2.module+el8.10.0+40062+b4bfe4b1`, read from the `dnf` lines of the install log of the first run), and a database of two PVs. A remote database, a run with the answers typed by the operator and the restore of a dump were outside the scope and have not run.
 
 ##### GitHub Projection
 
@@ -420,7 +421,7 @@ Last Compared: never
 Origin: 2.0.3 / M7
 Identity History: none
 GitHub Issue: none
-Status: In progress
+Status: Complete
 
 ##### Summary
 
@@ -483,7 +484,9 @@ Size: the static checks (about 1 minute); T2 is the run of M6 / T1 on the guest 
 
 ##### Closure Evidence
 
-- none
+- Landing, observed 2026-12-11T00:44Z after `git fetch` (`git rev-parse origin/maven` equals `HEAD`): the commits `467f13577a492297715d33a97957eb02109c02a8` (step 5 of the script), `5d4ddfbd3abf71be9649392e1ae79e5ea0d8f55f` (the plan and T1) and `cd76b2c062b632ba532c53ab25b05971eab2eb16` (the results of T2 to T4) are on `origin/maven`.
+- T1 to T4 are Pass above. Not proven, as the Completion Criteria state: that the `gzip -t` check fails on a damaged MariaDB dump, and step 5 with a dump of production size.
+- The observation about the health unit under Dependencies And Decisions stays open.
 
 ##### GitHub Projection
 
