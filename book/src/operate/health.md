@@ -5,7 +5,7 @@ The control script verifies that the four Java virtual machine (JVM) processes b
 ## Prerequisites
 
 - An installed appliance.
-- A shell on the appliance host, as the service account (`tomcat` by default) or as root. A user that cannot read the instance directories gets `ERROR inaccessible-instance-directory` lines. An ordinary user that is neither the service account nor root gets `ERROR unreadable-process-executable` for each running instance, then `health ERROR inspection-incomplete` and exit status `2`, because the check cannot read `/proc/<pid>/exe` of the process. The scheduled check runs as the service account.
+- A shell on the appliance host, as the service account (`tomcat` by default) or as root. A user that cannot read the instance directories gets `ERROR inaccessible-instance-directory` lines. An ordinary user that is neither the service account nor root gets `ERROR unreadable-process-executable` for each running instance, then `health ERROR inspection-incomplete` and exit status `2`, because the check cannot read `/proc/<pid>/exe` of the process. The scheduled check runs as the service account. After an update of the JDK package under a running appliance, every user, root included, gets `ERROR deleted-process-executable` for each instance, because the running processes keep an executable file that no longer exists; a restart of the appliance clears it.
 
 ## Steps
 

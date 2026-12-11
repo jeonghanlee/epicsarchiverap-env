@@ -37,8 +37,9 @@ case works in its own archappl-health-* or archappl-units-* workspace under TMPD
 every case when KEEP_WORKSPACE=1, is kept and its path printed.
 
 The cases that need a real Java executable, the JDK compiler, systemd-analyze or /dev/shm report a skip when it is
-absent; the cases that need a non-root account report a skip for root. Every skip prints a line that starts with
-C<SKIP:>. The checkout must be a Git work tree.
+absent; the cases that need a non-root account report a skip for root. The case unreadable_process_executable also
+reports a skip when the test account can read the executable of process 1, as in a container whose first process
+belongs to that account. Every skip prints a line that starts with C<SKIP:>. The checkout must be a Git work tree.
 The bootstrap argument case requires AA_TEST_TOMCAT_HOME with a real Tomcat bootstrap.jar and uses a JVM suspended
 before main; it checks process identity, not application readiness. The executable-race case replaces only readlink
 at the /proc filesystem boundary and requires an unstable-identity diagnostic. The storage threshold case uses real df.
@@ -62,6 +63,8 @@ Run only the named case; repeat the option for more. Without the option every ca
   invalid_pid_files_are_preserved
   absent_process
   real_unrelated_process_is_not_signalled
+  deleted_process_executable
+  unreadable_process_executable
   unrelated_java_with_tomcat_application_arguments
   bootstrap_with_trailing_arguments
   changing_executable_observation
@@ -443,6 +446,55 @@ sub case_real_unrelated_process_is_not_signalled {
     is(count_substring($output, 'wrong-java-executable'), 4, 'four wrong-java-executable reports');
     ok(is_running($child), 'the unrelated process is still running');
     is(slurp($_), $value, 'PID file preserved') for @paths;
+    return;
+}
+
+# A process whose executable file was removed, as a JVM is after an update of the JDK package under it.
+sub case_deleted_process_executable {
+    health_setup();
+    require_java();
+    my $sleep = which('sleep');
+    defined $sleep or die "sleep is required\n";
+    my $copy = abs_path($ROOT) . '/sleep-copy';
+    copy_file($sleep, $copy);
+    chmod(0755, $copy) or die "chmod $copy: $!\n";
+    my $child = fork();
+    defined $child or die "fork: $!\n";
+    if (!$child) {
+        exec { $copy } $copy, '60' or POSIX::_exit(127);
+    }
+    on_cleanup(sub { kill('TERM', $child); waitpid($child, 0); });
+    my $exe = '';
+    for (1 .. 100) {
+        $exe = readlink("/proc/$child/exe") // '';
+        last if $exe eq $copy;
+        select(undef, undef, undef, 0.05);
+    }
+    is($exe, $copy, 'the child runs the copy of sleep');
+    unlink($copy) or die "unlink $copy: $!\n";
+    like(readlink("/proc/$child/exe") // '', qr/ \(deleted\)\z/, 'the executable of the child reads as deleted');
+    my $value = "$child\n";
+    my @paths = map { pid_file($_, $value) } @SERVICES;
+    my $output = health(2);
+    all_reported($output);
+    is(count_substring($output, 'deleted-process-executable'), 4, 'four deleted-process-executable reports');
+    is(count_substring($output, 'unreadable-process-executable'), 0, 'no unreadable-process-executable report');
+    ok(is_running($child), 'the process is still running');
+    is(slurp($_), $value, 'PID file preserved') for @paths;
+    return;
+}
+
+# A process that the test account may not read: the executable of process 1 of another user.
+sub case_unreadable_process_executable {
+    skip_case('Permission denial requires a non-root test account') if $> == 0;
+    skip_case('The test account can read the executable of process 1') if defined readlink('/proc/1/exe');
+    health_setup();
+    require_java();
+    pid_file($_, "1\n") for @SERVICES;
+    my $output = health(2);
+    all_reported($output);
+    is(count_substring($output, 'unreadable-process-executable'), 4, 'four unreadable-process-executable reports');
+    is(count_substring($output, 'deleted-process-executable'), 0, 'no deleted-process-executable report');
     return;
 }
 
@@ -997,6 +1049,8 @@ my @CASES = (
     ['invalid_pid_files_are_preserved', 'invalid PID files are preserved', \&case_invalid_pid_files_are_preserved],
     ['absent_process', 'absent process', \&case_absent_process],
     ['real_unrelated_process_is_not_signalled', 'real unrelated process is not signalled', \&case_real_unrelated_process_is_not_signalled],
+    ['deleted_process_executable', 'deleted process executable', \&case_deleted_process_executable],
+    ['unreadable_process_executable', 'unreadable process executable', \&case_unreadable_process_executable],
     ['unrelated_java_with_tomcat_application_arguments', 'unrelated Java with Tomcat application arguments', \&case_unrelated_java_with_tomcat_application_arguments],
     ['bootstrap_with_trailing_arguments', 'Bootstrap with trailing arguments', \&case_bootstrap_with_trailing_arguments],
     ['changing_executable_observation', 'changing executable observation', \&case_changing_executable_observation],

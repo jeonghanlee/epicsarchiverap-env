@@ -12,6 +12,7 @@ changes to the environment repository.
 
 ### Changed
 - Apache Tomcat 9.0.124 for the four runtime instances (it was 9.0.122).
+- `archappl.bash health` reports `ERROR deleted-process-executable` for an instance whose Java executable file no longer exists, as after an update of the JDK package under a running appliance (it reported `unreadable-process-executable`). The exit status stays 2; a restart of the appliance clears it.
 
 ## [2.0.2] - 2026-12-07
 

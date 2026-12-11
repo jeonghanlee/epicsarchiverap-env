@@ -176,11 +176,12 @@ perl tests/health-local.pl
 perl tests/health-local.pl --case absent_process --case invalid_cli
 ```
 
-The first command runs all 26 cases; each `--case` runs only the named case (`perl tests/health-local.pl --help`
+The first command runs all 28 cases; each `--case` runs only the named case (`perl tests/health-local.pl --help`
 lists the names). The checkout must be a Git work tree. The test needs `bash`, `make`, `git`, `df`, `sleep`, `xmllint`
 and the Perl module `Test::More`; on Rocky Linux the package `perl-Test-Simple` provides the module. The cases that need
 a real Java executable, the JDK compiler, `systemd-analyze`, `/dev/shm` or a non-root account print a line that starts
-with `SKIP:` when it is missing. The exit status is 0 when every case passed or was skipped, nonzero when an assertion
+with `SKIP:` when it is missing. The case `unreadable_process_executable` also prints such a line when the test account
+can read the executable of process 1, as in a container whose first process belongs to that account. The exit status is 0 when every case passed or was skipped, nonzero when an assertion
 failed or the run aborted, and 2 for a usage error.
 
 The bootstrap argument case also needs `AA_TEST_TOMCAT_HOME` with a real `bin/bootstrap.jar`. It checks JVM identity

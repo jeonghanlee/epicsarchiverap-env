@@ -298,7 +298,13 @@ function health_process_identity {
     if (( rc )); then printf '%s\n' "$start"; return "$rc"; fi
     for (( attempt=0; attempt<3; attempt++ )); do
         if ! exe=$(readlink -e "/proc/$pid/exe" 2>/dev/null); then
-            printf '%s\n' 'unreadable-process-executable'
+            # The file of a running executable can be gone, as after a package update under a running JVM.
+            exe=$(readlink "/proc/$pid/exe" 2>/dev/null) || exe=""
+            if [[ $exe == *' (deleted)' ]]; then
+                printf '%s\n' 'deleted-process-executable'
+            else
+                printf '%s\n' 'unreadable-process-executable'
+            fi
             return 2
         fi
         if [[ $exe == "$java" ]]; then break; fi

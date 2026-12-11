@@ -16,6 +16,7 @@ A line has the form `<component> pid=<pid> <status> <reason>`, where `<status>` 
 | `FAIL` | 1 | `wrong-java-executable`, `wrong-instance-base`, `wrong-tomcat-home`, `wrong-tomcat-identity` | A process with that PID is not this instance's Tomcat |
 | `ERROR` | 2 | `inaccessible-instance-directory`, `inaccessible-pid-directory`, `unreadable-pid-path`, `unreadable-pid-file`, `unreadable-instance-path` | The check cannot read the instance directory or its PID file |
 | `ERROR` | 2 | `unreadable-process-state`, `invalid-process-state`, `unknown-process-state`, `unreadable-process-executable`, `unreadable-process-arguments` | The check cannot read the process |
+| `ERROR` | 2 | `deleted-process-executable` | The executable file of the process no longer exists, as after an update of the JDK package under a running appliance; the check cannot confirm the instance. Restart the appliance |
 | `ERROR` | 2 | `process-changed-during-inspection`, `pid-file-changed-during-inspection` | The process or its PID file changed while the check ran |
 
 ## Storage lines of the check
