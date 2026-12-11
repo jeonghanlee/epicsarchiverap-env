@@ -7,7 +7,7 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M7 are Complete. M8 fixes the observation that M7 records (step 5 fails its unit check when the stop hits a running health check) and is In progress: its plan is accepted and authorized (2026-12-10), the script and the two pages are changed and T1 passes. Commit and push the change, then run the probes and T2, T4 and T3 on the guest as plan items 3 to 7 say. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M7 are Complete. M8 fixes the observation that M7 records (step 5 fails its unit check when the stop hits a running health check) and is In progress with every check passed (results below). The next action is the closure: push the commit that records these results, record the landing in the Closure Evidence of M8 and set it to Complete. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
@@ -530,6 +530,7 @@ Out of scope: the health units themselves; the other checks of step 5; the unit 
 
 - M1 and M7 are Complete. The observation in M7 is the evidence of the defect.
 - The owner chose on 2026-12-10 to fix it. The method, accept `failed` for the health units only, is the one recommended to the owner; the owner accepted it with this plan on 2026-12-10.
+- Probes of plan item 4, read on the guest at 2026-12-11T02:17Z before the runs: P1, with the health timer stopped, a started health service ended with `systemctl kill` read `failed` at the first attempt (`Result=signal`); P2, after `systemctl stop` of that unit the state was still `failed`. The disk of the guest was at 24 percent before the runs.
 
 ##### Implementation Plan
 
@@ -563,9 +564,9 @@ Size: static checks (about 1 minute); one start of the Rocky 8 guest (2 vCPU, 4 
 | Label | Observed At | Environment | Result | Evidence |
 | --- | --- | --- | --- | --- |
 | T1 | 2026-12-11T02:02Z | the checkout with the changed script | Pass | `bash -n scripts/upgrade-local.bash` and `shellcheck -x scripts/upgrade-local.bash` printed nothing; `book/scripts/check-generated.bash` printed `current` for every page. |
-| T2 | Not run | Waits for the pushed commit | Pending | none |
-| T3 | Not run | Waits for the pushed commit | Pending | none |
-| T4 | Not run | Waits for the pushed commit | Pending | none |
+| T2 | 2026-12-11T02:18Z | the Rocky 8 guest, the tag `2.0.1` installed (SQLite), checkout at `7af2bd415c93811d80a10d3e052e227dcddb8723`; health timer stopped, health service read as `failed` at 02:18:16Z directly before step 5 | Pass | Steps 1 to 4 passed (`changed layers: program, configuration`). `step 5` printed `FAIL  epicsarchiverap-maven-health.service: not inactive after the stop`, passed its other checks and exited 1. |
+| T3 | 2026-12-11T02:21Z | the same guest, checkout at `38c2a9a42870d7adbb4d7645accdb77b843ef250` (the script on the guest has the SHA-256 of that commit, beginning `c80522ab0e4e4c20`); health timer stopped, health service read as `failed` at 02:19:52Z directly before step 5 | Pass | `step 5` printed `PASS  epicsarchiverap-maven-health.service stopped (state failed)`, passed every check and exited 0. `step 6`, with the driver typing `N` and `y`, passed (installer exit 0, the layers of the apply question equal the inspection). `step 7` passed every check, with the health timer active and the health command exit 0. `results.tsv` holds seven `pass` lines from 02:19:50Z to 02:21:15Z. |
+| T4 | 2026-12-11T02:19Z | the same guest, a copy of the tree at `38c2a9a42870d7adbb4d7645accdb77b843ef250` that differs from the checkout in one removed line (`diff` printed only the line that stops the health units); health timer read as `active` at 02:19:06Z | Pass | `step 5` of the copy printed `FAIL  epicsarchiverap-maven-health.timer: not inactive after the stop (state active)` and `FAIL  dbBackup: exit 2`, passed the checks of the health service, the appliance unit and the JVM count, and exited 1. |
 
 ##### Closure Evidence
 
