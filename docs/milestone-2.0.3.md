@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M7 are Complete and the Milestone section has no open row. One observation is open and not fixed, under the Dependencies And Decisions of M7: step 5 of the upgrade script fails its unit check when the stop hits a running health check. Name new work for the line 2.0.3 before starting it; that observation is a candidate. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M7 are Complete. M8 fixes the observation that M7 records (step 5 fails its unit check when the stop hits a running health check) and is In progress: its plan is accepted and authorized (2026-12-10), the script and the two pages are changed and T1 passes. Commit and push the change, then run the probes and T2, T4 and T3 on the guest as plan items 3 to 7 say. The Backlog holds only M2 (LTS `pp`), which stays Deferred until a new dated resumption decision. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, Deferred, from M5 of the closed register) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 6 M rows and 0 G rows. Complete 6. No row is In progress, and no row is Ready.
+Assigned work: 7 M rows and 0 G rows. Complete 6. M8 is In progress. No row is Ready.
 
 ### Work
 
@@ -23,6 +23,7 @@ Assigned work: 6 M rows and 0 G rows. Complete 6. No row is In progress, and no 
 | Operations | M5 | Make the new-sample check of the upgrade script count only samples after the apply | Milestone | Complete | No | M1, M4 | step 7 of `scripts/upgrade-local.bash` passes its new-sample check only when the changing PV has a sample stamped at or after the `since` time, and a run with the soft IOC stopped for more than 60 seconds fails that check; [detail](#m5---make-the-new-sample-check-of-the-upgrade-script-count-only-samples-after-the-apply) |
 | Operations | M6 | Run the upgrade script with the MariaDB backends | Milestone | Complete | No | M1, M5, M7 | `all` of `scripts/upgrade-local.bash` passes every check from an installed tag `2.0.1` to the head of `origin/maven` with `--backend mariadb-uds` and with `--backend mariadb-tcp` on a Rocky 8 guest; [detail](#m6---run-the-upgrade-script-with-the-mariadb-backends) |
 | Operations | M7 | Make step 5 of the upgrade script find the MariaDB dump | Milestone | Complete | No | M1 | step 5 of `scripts/upgrade-local.bash` with a MariaDB backend writes the dump into the run directory, finds it and passes its `gzip -t` check; [detail](#m7---make-step-5-of-the-upgrade-script-find-the-mariadb-dump) |
+| Operations | M8 | Make step 5 of the upgrade script accept a health unit that the stop left failed | Milestone | In progress | No | M1, M7 | step 5 of `scripts/upgrade-local.bash` passes its unit check for a health unit in the state `failed` after the stop, still fails it for a health unit that is not stopped, and the two book pages say so; [detail](#m8---make-step-5-of-the-upgrade-script-accept-a-health-unit-that-the-stop-left-failed) |
 
 ### Decisions
 
@@ -491,6 +492,88 @@ Size: the static checks (about 1 minute); T2 is the run of M6 / T1 on the guest 
 ##### GitHub Projection
 
 Title: Make step 5 of the upgrade script find the MariaDB dump
+Labels: none
+GitHub Milestone: none
+Observed State: none
+Observed Labels: none
+Observed Milestone: none
+Last Compared: never
+
+#### M8 - Make step 5 of the upgrade script accept a health unit that the stop left failed
+
+Origin: 2.0.3 / M8
+Identity History: none
+GitHub Issue: none
+Status: In progress
+
+##### Summary
+
+Step 5 of `scripts/upgrade-local.bash` stops the health timer, the health service and the appliance, and then requires `systemctl is-active` to print `inactive` for each. The health service is a one-shot check that the timer starts. When the stop hits a running check, the check ends on SIGTERM and systemd leaves the unit in the state `failed`. The unit is stopped, but step 5 reports it as not inactive and stops with the appliance down. M7 observed this once (its Dependencies And Decisions). This work makes the check accept `failed` for the health units only.
+
+##### Scope
+
+- Step 5 of `scripts/upgrade-local.bash`: for the health timer and the health service, pass the unit check when `systemctl is-active` prints `inactive` or `failed`, and print the state in the line. For the appliance unit the check stays `inactive` only, because a failed appliance unit is not a normal stop. The state of the units is not changed (`reset-failed` is not used), so an earlier health failure stays visible.
+- `book/src/install/upgrade-script.md`, row of step 5, and `book/src/install/upgrade-maintenance.md`, step 5: say that a health unit stopped during its check is `failed` and counts as stopped.
+
+Out of scope: the health units themselves; the other checks of step 5; the unit check of the appliance.
+
+##### Completion Criteria
+
+- The defect is reproduced first: with the unchanged script and the health service in the state `failed`, step 5 prints `FAIL` for that unit.
+- The defect is gone: with the changed script and the same state, step 5 prints `PASS` for that unit and passes, and steps 6 and 7 pass afterwards.
+- The changed check can still fail: with a copy of the tree in which the stop of the health units is removed, step 5 prints `FAIL` for the health timer, which is still `active`.
+- For each run with the state `failed`, the state is read with `systemctl is-active` before step 5 starts; a run without that reading is not judged.
+- `bash -n` and `shellcheck -x` print nothing for the changed script.
+- Not proven by this work, and recorded as such: the timer firing in the second of the stop (the state is produced by ending a started check, not by that timing); that the check of the appliance unit still fails for a `failed` appliance unit (this work does not change that line, and no run produces that state).
+
+##### Dependencies And Decisions
+
+- M1 and M7 are Complete. The observation in M7 is the evidence of the defect.
+- The owner chose on 2026-12-10 to fix it. The method, accept `failed` for the health units only, is the one recommended to the owner; the owner accepted it with this plan on 2026-12-10.
+
+##### Implementation Plan
+
+Plan Status: accepted
+Plan Acceptance: 2026-12-10
+Implementation Authorization: 2026-12-10
+Superseded Plan Artifacts: none
+
+Size: static checks (about 1 minute); one start of the Rocky 8 guest (2 vCPU, 4 GiB, 30 GiB) with one install of the tag `2.0.1` (SQLite), two probes and three runs of step 5 with the steps around them, about 45 minutes; reserve 1 hour 30 minutes. The owner accepted this size and the method on 2026-12-10.
+
+1. Change the check in step 5 and the two page sentences. Run T1.
+2. Commit and push the change before the guest runs; `<fixed_commit>` is that commit and `<unfixed_commit>` is `7af2bd415c93811d80a10d3e052e227dcddb8723`. The checkout of the guest is never edited: each run uses a commit, or a copy of the whole tree.
+3. Ask the provider to start the guest. Read the free disk space first and stop if the use is above 70 percent. Install the tag `2.0.1` with the SQLite installer and archive the two PVs as in M4. Before every run of `step 1`, wait until the four `startupState` answers are `STARTUP_COMPLETE` and the retrieval returns a sample of the changing PV stamped between 40 and 10 seconds before the reading, which is the interval that step 1 reads; no fixed wait stands for readiness.
+4. Probes that change no installed file, before the runs. P1, the way to produce the state: stop the health timer first, because a later check that succeeds sets the unit back to `inactive`; then start the health service without waiting and end it with `systemctl kill`, and read `systemctl is-active`. The check ends within seconds, so a `kill` can come too late and leave `inactive`; repeat up to 10 times until the reading is `failed`. Ten readings of `inactive` mean that this way does not produce the state: stop and report. P2: run `systemctl stop` on the unit that reads `failed` and read that the state is still `failed`; if it is not, stop and report. The runs below rest on both.
+5. T2: merge to `<unfixed_commit>`, run `step 1` to `step 4`, produce the state `failed` as in P1, with the timer stopped, read it, and start `step 5` directly after the reading. Start the appliance and the health timer again.
+6. T4, before T3 because step 5 acts only while step 4 lists changed layers: merge to `<fixed_commit>`, run `step 1` to `step 4`, copy the whole checkout to a scratch tree, remove in that copy the line that stops the health units, check that the copy differs from the checkout in that line only, and run `step 5` of the copy with `--run-dir` set to the run directory of the checkout. Start the appliance and the health timer again and remove the scratch tree.
+7. T3: run `step 1` to `step 4` again at `<fixed_commit>`, produce the state `failed` as in P1, read it, start `step 5` directly after the reading, then `step 6` with the driver typing the answers and `step 7`.
+8. Record the results with the readings of item 4 and of each run, and report the guest finished.
+
+##### Test Plan
+
+| Label | Layer | Method | Environment | Expected Result |
+| --- | --- | --- | --- | --- |
+| T1 | Static | `bash -n` and `shellcheck -x` on `scripts/upgrade-local.bash` | the checkout | no output from either |
+| T2 | Real path, the defect on the unchanged script | plan item 5 | the Rocky 8 guest, the tag `2.0.1` installed, checkout at `<unfixed_commit>`, health service read as `failed` | step 5 prints `FAIL  epicsarchiverap-maven-health.service: not inactive after the stop` |
+| T3 | Real path, the defect is gone | plan item 7 | the same guest, checkout at `<fixed_commit>`, health service read as `failed` | step 5 prints `PASS` for the health service with the state `failed` and passes; steps 6 and 7 pass |
+| T4 | Real path, the changed check can fail | plan item 6 | the same guest, a copy of the tree at `<fixed_commit>` without the stop of the health units | step 5 of the copy prints `FAIL` for `epicsarchiverap-maven-health.timer`, whose state is `active`, and then `FAIL  dbBackup`, because the backup helper refuses while a health unit is active. The health service can print `FAIL` too when the running timer starts a check at that moment; no check outside these three fails |
+
+##### Verification Results
+
+| Label | Observed At | Environment | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| T1 | 2026-12-11T02:02Z | the checkout with the changed script | Pass | `bash -n scripts/upgrade-local.bash` and `shellcheck -x scripts/upgrade-local.bash` printed nothing; `book/scripts/check-generated.bash` printed `current` for every page. |
+| T2 | Not run | Waits for the pushed commit | Pending | none |
+| T3 | Not run | Waits for the pushed commit | Pending | none |
+| T4 | Not run | Waits for the pushed commit | Pending | none |
+
+##### Closure Evidence
+
+- none
+
+##### GitHub Projection
+
+Title: Make step 5 of the upgrade script accept a health unit that the stop left failed
 Labels: none
 GitHub Milestone: none
 Observed State: none
