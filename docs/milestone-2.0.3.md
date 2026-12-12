@@ -7,7 +7,7 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M12 are Complete and M2 (LTS `pp` for the Default and VerySlow policies) is Not started. D7 resumed M2 on 2026-12-11. Its inputs are decided in the Implementation Plan of M2 (a built archive of 100 PVs, `mean_3600`, no speed or disk limit), no measurement has run, and the Plan Acceptance of M2 is none. The test contract and its check design table are drafted in that plan; D8 accepts its absolute floor, tolerance and size of the test; the next step is Plan Acceptance, then the guest request and the rehearsal. The Backlog holds no row. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, from M5 of the closed register, moved to the Milestone section on 2026-12-11) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M12 are Complete and M2 (LTS `pp` for the Default and VerySlow policies) is Not started. D7 resumed M2 on 2026-12-11. Its inputs are decided in the Implementation Plan of M2 (a built archive of 100 PVs, `mean_3600`, no speed or disk limit), no measurement has run. The test contract and its check design table are in that plan, and D8 accepts its absolute floor, tolerance and size of the test. The owner accepted the plan and authorized its implementation on 2026-12-11; the guest was requested on 2026-12-12T01:05Z, and the provider's answer received by 2026-12-12T01:13Z says it is not created because the memory of the host is short (ask the provider for the present state); the next step is the rehearsal on that guest. The Backlog holds no row. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, from M5 of the closed register, moved to the Milestone section on 2026-12-11) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
@@ -28,7 +28,7 @@ Assigned work: 12 M rows and 0 G rows. Complete 11. No row is In progress, and M
 | Operations | M10 | State four host conditions in the upgrade procedure | Milestone | Complete | No | | `book/src/install/upgrade-maintenance.md` states the sudo right to the service account, the way to upgrade a checkout that root owns, the space of the build, and the health failure of an appliance that runs a deleted Java executable; [detail](#m10---state-four-host-conditions-in-the-upgrade-procedure) |
 | Operations | M11 | Show two unit and dump checks of step 5 failing | Milestone | Complete | No | M7, M8 | on a Rocky 8 guest, step 5 of `scripts/upgrade-local.bash` prints `FAIL` for a MariaDB dump that `gzip -t` rejects and for an appliance unit that the stop leaves in the state `failed`; [detail](#m11---show-two-unit-and-dump-checks-of-step-5-failing) |
 | Operations | M12 | Show step 5 with a large dump and with the timer firing at the stop | Milestone | Complete | No | M7, M8, M11 | on a Rocky 8 guest, step 5 of `scripts/upgrade-local.bash` passes with a MariaDB dump of 600,000 added rows, and passes when the health timer started the check that the stop ends; [detail](#m12---show-step-5-with-a-large-dump-and-with-the-timer-firing-at-the-stop) |
-| Storage | M2 | LTS retrieval pre-processing (`pp`) | Milestone | Not started | Yes | D4, D5, D7, D8 | D7 resumes this work on 2026-12-11; Ready means the drafted test contract can be accepted, and no measurement has run. After T1 to T3 have run on the archive that the plan builds, a dated decision records the measured values and, for each policy, either names the operator and interval to add, when the owner accepts the measured values in place of the evidence that D4 names, or states that `pp` stays out until an operating installation supplies that evidence; [detail](#m2---lts-retrieval-pre-processing-pp) |
+| Storage | M2 | LTS retrieval pre-processing (`pp`) | Milestone | Not started | Yes | D4, D5, D7, D8 | D7 resumes this work on 2026-12-11; Ready means the plan is accepted and the guest is requested, and no measurement has run. After T1 to T3 have run on the archive that the plan builds, a dated decision records the measured values and, for each policy, either names the operator and interval to add, when the owner accepts the measured values in place of the evidence that D4 names, or states that `pp` stays out until an operating installation supplies that evidence; [detail](#m2---lts-retrieval-pre-processing-pp) |
 
 ### Decisions
 
@@ -952,15 +952,15 @@ storage filesystem implementation and production storage architecture.
 
 - D4 requires an operating installation with measured disk growth and real retrieval patterns before deciding whether to use `pp`.
 - D5 defers this work on 2026-11-09 because expected use of pp is unknown. The reviewed draft and its required inputs are retained. Further work requires a new dated resumption decision; no runtime test or policy change was executed.
-- D7 lifts the deferral of D5 on 2026-12-11 and resumes this work for the Default and VerySlow policies, in the Milestone section. D4 still holds. The plan stays a draft, and the decided inputs of 2026-12-11 are in the Implementation Plan; nothing has run.
-- D8 accepts on 2026-12-11 the absolute floor F, the tolerance G and the size of the test of the test contract. The contract stays a draft until Plan Acceptance.
+- D7 lifts the deferral of D5 on 2026-12-11 and resumes this work for the Default and VerySlow policies, in the Milestone section. D4 still holds. The decided inputs of 2026-12-11 are in the Implementation Plan, which the owner accepted on 2026-12-11; nothing has run.
+- D8 accepts on 2026-12-11 the absolute floor F, the tolerance G and the size of the test of the test contract. The owner accepted the plan with the contract and authorized its implementation on the same day.
 - This work concerns policy selection in epicsarchiverap-env; the processing implementation belongs to epicsarchiverap-maven. No implementation plan has been accepted.
 
 ##### Implementation Plan
 
-Plan Status: draft
-Plan Acceptance: none
-Implementation Authorization: none
+Plan Status: accepted
+Plan Acceptance: 2026-12-11
+Implementation Authorization: 2026-12-11
 Superseded Plan Artifacts: none
 
 **Measured question.** Decide separately for Default and VerySlow whether the actual long-range processed queries justify LTS pre-calculation. Raw query speed is a control, not an expected benefit. The current policy template puts neither `pp` nor `reducedata` on these LTS URLs; other policies remain outside this work.
@@ -972,7 +972,7 @@ Superseded Plan Artifacts: none
 - An approved representative query set for each policy: PV class and actual sample rate, operator with its exact interval, fixed closed UTC ranges, PVs per request, observed request frequency/concurrency and endpoint/format. Include normal requests that do not match the proposed `pp` operator. Keep exact operational identifiers in private evidence.
 - A real archived baseline covering those ranges and all intersecting partitions, including gaps/boundaries present in actual data. Record source/configuration revisions, raw file membership/hashes, event counts, logical and allocated bytes, observation duration and measured raw growth per day. Short IOC installation evidence cannot substitute for representative long-range LTS data.
 - Agreed numerical limits: acceptable retrieval latency and minimum useful improvement, maximum extra bytes/percentage and projected growth, permitted pp-generation time/resource cost, repeat count and the method for comparing statistical results. No policy recommendation is accepted from an invented percentage or a single fast response. The decided inputs below set no speed or disk limit and report absolute values instead.
-- An isolated test installation and capacity window, with a concrete restoration method for identical data/configuration before each comparison. Record actual CPU/RAM, filesystem/storage, software, cache procedure and background load. Guest use/lifecycle and execution require separate authorization after this draft is accepted. Production data/configuration remains unchanged.
+- An isolated test installation and capacity window, with a concrete restoration method for identical data/configuration before each comparison. Record actual CPU/RAM, filesystem/storage, software, cache procedure and background load. The owner authorized guest use and execution with the Implementation Authorization of 2026-12-11. Production data/configuration remains unchanged.
 
 **Decided inputs of 2026-12-11 (D7).** No operating installation exists, so the archive is built on an isolated guest through the real path: a soft IOC feeds the shipped appliance, and ETL moves the data between the stores. No part of this has run.
 
@@ -981,9 +981,9 @@ Superseded Plan Artifacts: none
 - Queries: operator `mean_3600`; fixed closed UTC ranges of 1 hour and 8 hours, and 24 hours only when the signal of 8 hours is weak. Three conditions: no `pp`, `pp=mean_3600`, and a mean computed on the client from the raw samples. First-use and repeated queries are kept apart, and each condition runs five times in alternating order.
 - Runs: one rehearsal of about 2 hours, then one measured run of about 9 hours of data, with no rerun.
 - Limits: no speed or disk limit is set, because the requirement of the users is unknown. T2 and T3 report absolute values (seconds with median and p95, bytes, generation time) and a unit value per million samples; the assumption that time grows with the samples read is not verified. T1 is pass or fail: every archived raw sample equals a sample that the IOC wrote, the result with `pp` equals the result without `pp`, and the result equals a mean computed independently from the raw samples within a relative tolerance of 1e-9 and an absolute floor that the test contract states.
-- Open: Plan Acceptance; the guest request waits for it. D8 accepts the absolute floor F, the tolerance G and the size of the test of the contract below.
+- Open: the guest. It was requested from the provider of test guests on 2026-12-12T01:05Z with 4 vCPU, 8 GiB and 60 GiB; the provider fixes the guest at 2 vCPU, which is accepted. The provider's answer, received by 2026-12-12T01:13Z, says the guest is not created because the memory of the host is short; ask the provider for the present state. D8 accepts the absolute floor F, the tolerance G and the size of the test of the contract below.
 
-**Test contract (draft, 2026-12-11).** It is written before the driver, and nothing has run.
+**Test contract (2026-12-11).** It is written before the driver, and nothing has run.
 
 - Objective: on the built archive, show whether `pp=mean_3600` on the LTS of the Default and VerySlow policies serves the same data as the store without it and as an independent mean, then report absolute retrieval times and extra disk. Every archived raw sample must equal a sample that the IOC wrote.
 - Target and inputs: the isolated guest with the shipped installer, policy rendering, appliance, ETL and retrieval API; the soft IOC of the decided inputs; closed UTC ranges of 1 hour and 8 hours whose edges are bin edges of 3600 seconds. The counter and sine signals are archived with the Default policy, and the soft IOC processes each sine record by a forward link from its counter record and sets the time of the sine record from the counter record, so that both samples of one step carry the same timestamp. The Default policy monitors at a 1 second period and the VerySlow policy scans every 900 seconds, so the archive can hold fewer samples than the IOC wrote, and that count is reported, not judged. No hand-built pp file and no call of an internal function.
@@ -1017,7 +1017,7 @@ Check design table. The input column names the distance from the decision bounda
 | C14 | T3: time, CPU and I/O of the pp generation | Report elapsed time of the ETL pass and process usage | none | Start and end from the appliance log and the process record | The measured values; no budget |
 | C15 | T3: growth per day projected from the window | Report the rate with its extrapolation limits | Window of about 9 hours; proportional growth is assumed, not verified | Computed from C13 and the window | The measured values |
 
-**Implementation sequence after separate authorization.**
+**Implementation sequence (authorized 2026-12-11).**
 
 1. Take the decided inputs first; no threshold is proposed. Freeze the actual query list, operators, data hashes, comparison tolerances, repetition/order schedule and cache conditions in the private run inputs before timing. Pin the real environment/appliance commits and use the shipped installer, policy rendering, ETL and retrieval API; never substitute a hand-built pp file or call an internal function in place of the appliance path.
 2. Establish a no-pp baseline and an isolated pp candidate with identical real raw partitions and metadata. Restore the same baseline before each condition; allow only the declared LTS pp parameter to differ. Generate the candidate files through real ETL, verify every required partition is current, and observe actual pp-file reads by the installed retrieval process. Keep raw data present and hash-identical in both conditions.
@@ -1026,7 +1026,7 @@ Check design table. The input column names the distance from the decision bounda
 5. Measure logical and allocated raw/pp bytes before and after real pp generation, elapsed generation time, CPU/I/O and raw/pp daily growth over the declared observation window. Include all generated operators/partitions and retained files. Project cost for the declared retention/PV population using the measured ratios; state extrapolation limits. Short-term sample retention is not evidence for LTS growth.
 6. Decide per policy from the measured absolute values, the workload that the decided inputs declare and the rule of the Completion Criteria: adopt a specified operator/interval, retain the current no-pp policy, or leave the decision unresolved with the missing observation named. A functional mismatch, incomplete pp coverage or unproven pp use invalidates a performance benefit. Only a separately accepted implementation decision changes `site-template/policies.py.in` and its guide; then verify real rendering and the installed policy against that decision.
 
-No runtime verification has been executed for this work. The query set, the baseline archive and the isolated execution target are decided inputs of 2026-12-11, and the archive is built on the guest, so none of them is an observed fact yet; no threshold is set. Planning review on 2026-11-09 checked the actual policy template, pinned source premises, four consecutive pending test labels and separate execution authority, and found no remaining correction to that draft; the decided inputs of 2026-12-11 are not part of that review. Plan Acceptance and Implementation Authorization remain none.
+No runtime verification has been executed for this work. The query set, the baseline archive and the isolated execution target are decided inputs of 2026-12-11, and the archive is built on the guest, so none of them is an observed fact yet; no threshold is set. Planning review on 2026-11-09 checked the actual policy template, pinned source premises, four consecutive pending test labels and separate execution authority, and found no remaining correction to that draft; the decided inputs of 2026-12-11 are not part of that review. The owner accepted the plan and authorized its implementation on 2026-12-11; that authorizes the guest request, the rehearsal and the measured run of the test contract, and no policy change or production change.
 
 ##### Test Plan
 
@@ -1041,9 +1041,9 @@ No runtime verification has been executed for this work. The query set, the base
 
 | Label | Observed At | Environment | Result | Evidence |
 | --- | --- | --- | --- | --- |
-| T1 | Not run | Target not selected | Pending | none |
-| T2 | Not run | Target not selected | Pending | none |
-| T3 | Not run | Target not selected | Pending | none |
+| T1 | Not run | Guest requested 2026-12-12T01:05Z | Pending | none |
+| T2 | Not run | Guest requested 2026-12-12T01:05Z | Pending | none |
+| T3 | Not run | Guest requested 2026-12-12T01:05Z | Pending | none |
 | T4 | Not run | Decision inputs not supplied | Pending | none |
 
 ##### Closure Evidence
