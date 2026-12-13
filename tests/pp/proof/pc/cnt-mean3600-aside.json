@@ -1,0 +1,7 @@
+[ 
+{ "meta": { "name": "AASOAK:PP:CNT01" , "PREC": "0" },
+"data": [ 
+{ "secs": 1797071400, "val": 2263.0, "nanos": 0, "severity":0, "status":0, "fields": { "connectionChange": "true"} },
+{ "secs": 1797075000, "val": 5699.5, "nanos": 0, "severity":0, "status":0 }
+] }
+ ]

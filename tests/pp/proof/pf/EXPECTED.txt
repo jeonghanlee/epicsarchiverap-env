@@ -1,0 +1,45 @@
+Expected results of the proof of tests/pp/check-pp-files.pl (checks C3 and C9), written before the tool is written or run (2026-12-13).
+Data, all read from the appliance without a change (this folder):
+  listing-lts.tsv     name, size, mtime (seconds with 9 digits) of every LTS file of AASOAK:PP:CNT01 and AASOAK:PP:SIN01, taken 2026-12-13T07:17:24Z
+  hashes-before.txt   sha256sum of the raw files of 2026-12-12 of both PVs (28 files)
+  hashes-after.txt    the same command 20 s later; the two files are byte-equal (cmp)
+Facts read from listing-lts.tsv before writing this file: the files .mean_3600 exist for CNT01 and not for SIN01; for the hours 03 to 05 of
+2026-12-13 each .mean_3600 file is 900 s newer than the raw file of its partition; each .firstSample_3600 file of the hours 03 to 05 is 2700 s
+(hour 04: 2695 s) older than the raw file of its partition.
+Rule for "current" (from the ETL source: a pp file is generated when it is missing or older than its raw file): the pp file is current when its
+mtime is not older than the mtime of the raw file of the same partition, compared as whole seconds and then nine fraction digits.
+Range rule: the partitions of the range are the hours from the hour of the start to the hour of the end; an end exactly on an hour start is
+refused (exit 2) because the plan does not decide it. The raw file of every partition must exist (the range is served from the LTS).
+Exit status: 0 Passed, 1 Failed, 3 Incomplete, 2 usage, 77 unreadable input.
+
+Unchanged tool, C3 (subcommand partitions)
+  p1  pp, CNT01, mean_3600, 2026-12-12T10:00:00.000Z .. 11:59:59.999Z       rc 0, "partitions in range: 2", Passed
+  p2  baseline, SIN01, mean_3600, same range                                rc 0, "partitions in range: 2", Passed (no mean_3600 file, raw files present)
+  p3  pp, SIN01, mean_3600, same range                                      rc 1, Failed: both partitions "mean_3600 file missing"   (known positive 1)
+  p4  baseline, CNT01, mean_3600, same range                                rc 1, Failed: both partitions "mean_3600 file present"   (known positive 2)
+  p5  pp, CNT01, firstSample_3600, 2026-12-13T03:00:00.000Z .. 05:59:59.999Z  rc 1, Failed: three partitions "not current", 2700, 2695 and 2700 s older (known positive 3, real stale files)
+  p6  pp, CNT01, mean_3600, same range as p5                                rc 0, "partitions in range: 3", Passed
+Unchanged tool, C9 (subcommand hashes)
+  h1  before = hashes-before.txt, after = hashes-after.txt                   rc 0, Passed, 28 files judged
+  h2  after = copy with the last hex digit of one line changed               rc 1, Failed, changed 1
+  h3  after = copy with one line removed                                     rc 1, Failed, missing 1
+  h4  after = copy with one line for a file that is not in before added      rc 1, Failed, added 1
+
+Mutations (one change each; the old text occurs once and the copy differs from the shipped file)
+  m1  the "not current" rule of C3 is removed
+      run on p5: not Failed (rc 0). Kill = the p5 assertion "Failed with three partitions not current" no longer holds. Reason: the firstSample_3600
+      files exist for all three partitions, so only the age rule can fail them.
+  m2  the first partition of the range is skipped (the start hour plus one)
+      run on p1: the output line says "partitions in range: 1", not 2, and the verdict stays Passed. Kill = the p1 assertion on that output line
+      no longer holds. Reason: the derivation of the partition list is the only place that sets the count.
+  m3  the detection of a changed hash in C9 is removed
+      run on h2: not Failed (rc 0). Kill = the h2 assertion "Failed, changed 1" no longer holds. Reason: the altered line has the same name
+      in both lists, so only the comparison of the two hashes can fail it.
+
+Branches that no mutation of this size reaches, listed as unproven before the run: the baseline rule of C3 (killed only as a control by p4), the
+missing raw file rule, the detection of a missing and of an added file in C9, the suffix filter of C9, the refusal of an end on a partition edge.
+A kill counts only when the failure message or location matches the reason above.
+
+Result and correction after the run (2026-12-13): every verdict, exit status and kill matched the prediction. One number differed: p5 reports 2700, 2696 and 2700 s, and the prediction said 2695 for hour 04. The listing holds 1797140405.0317996120 for the raw file and 1797137709.9872461820 for the pp file of hour 04: the true difference is 2695.04 s, and the tool prints the difference of the whole seconds (1797140405 - 1797137709 = 2696). The prediction used the fractional difference rounded; the verdict does not depend on it. The age rule and its kill are unaffected.
+Kills: m1 on p5 Passed instead of Failed (age rule removed); m2 on p1 prints "partitions in range: 1 (2026_12_12_11 .. 2026_12_12_11)" instead of 2;
+m3 on h2 Passed instead of Failed (changed hash not detected). The unproven branches listed above stay unproven.

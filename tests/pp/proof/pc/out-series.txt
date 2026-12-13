@@ -1,0 +1,60 @@
+=== k1 (k1 script=1cbb994c95ab inputs=90296af00e54)
+AASOAK:PP:SIN01
+  [ Passed     ] C5 processed 2 bins, baseline 2 bins, 2 pairs judged, 0 failures
+  [ Passed     ] C6 2 bins judged, 0 failures, 0 raw bins omitted by the answer and not judged, 0 non-numeric samples not judged
+  [ Passed     ] C8 6873 samples judged, 0 failures, 0 samples without a counter sample of the same time not judged
+Run: Passed
+rc=0
+=== k2 (k2 script=1cbb994c95ab inputs=90296af00e54)
+AASOAK:PP:CNT01
+  [ Passed     ] C5 processed 2 bins, baseline 2 bins, 2 pairs judged, 0 failures
+  [ Passed     ] C6 2 bins judged, 0 failures, 0 raw bins omitted by the answer and not judged, 0 non-numeric samples not judged
+  [ Passed     ] C7 2 bins judged, 0 failures, 0 bins not judged (steps other than 1)
+Run: Passed
+rc=0
+=== k3 (k3 script=1cbb994c95ab inputs=90296af00e54)
+AASOAK:PP:CNT01
+  [ Failed     ] C5 processed 0 bins, baseline 2 bins, 0 pairs judged, 1 failures
+      bin counts differ: processed 0, baseline 2
+  [ Incomplete ] C6 0 bins judged, 0 failures, 2 raw bins omitted by the answer and not judged, 0 non-numeric samples not judged
+  [ Incomplete ] C7 0 bins judged, 0 failures, 0 bins not judged (steps other than 1)
+Run: Failed
+rc=1
+=== m1-k3 (m1-k3 script=f78072a9f1be inputs=90296af00e54)
+AASOAK:PP:CNT01
+  [ Incomplete ] C5 processed 0 bins, baseline 2 bins, 0 pairs judged, 0 failures
+  [ Incomplete ] C6 0 bins judged, 0 failures, 2 raw bins omitted by the answer and not judged, 0 non-numeric samples not judged
+  [ Incomplete ] C7 0 bins judged, 0 failures, 0 bins not judged (steps other than 1)
+Run: Incomplete
+rc=3
+=== m2-k2 (m2-k2 script=d65868153377 inputs=90296af00e54)
+AASOAK:PP:CNT01
+  [ Passed     ] C5 processed 2 bins, baseline 2 bins, 2 pairs judged, 0 failures
+  [ Failed     ] C6 2 bins judged, 2 failures, 1 raw bins omitted by the answer and not judged, 0 non-numeric samples not judged
+      bin 499187 (time 1797071400) value 2263, raw mean 3899.5 over 3600 samples
+      bin 499188 (time 1797075000) value 5699.5, raw mean 6599.5 over 1800 samples
+  [ Failed     ] C7 2 bins judged, 2 failures, 0 bins not judged (steps other than 1)
+      bin 499187 (time 1797071400) value 2263, (first + last) / 2 = 3899.5
+      bin 499188 (time 1797075000) value 5699.5, (first + last) / 2 = 6599.5
+Run: Failed
+rc=1
+=== m2-k1 (m2-k1 script=d65868153377 inputs=90296af00e54)
+AASOAK:PP:SIN01
+  [ Passed     ] C5 processed 2 bins, baseline 2 bins, 2 pairs judged, 0 failures
+  [ Failed     ] C6 2 bins judged, 1 failures, 1 raw bins omitted by the answer and not judged, 0 non-numeric samples not judged
+      bin 499187 (time 1797071400) value 0.057235576799061078, raw mean 1.1662642302518517e-16 over 3600 samples
+  [ Passed     ] C8 6873 samples judged, 0 failures, 0 samples without a counter sample of the same time not judged
+Run: Failed
+rc=1
+=== m3-k1 (m3-k1 script=36cbcc3cdfdd inputs=90296af00e54)
+AASOAK:PP:SIN01
+  [ Passed     ] C5 processed 2 bins, baseline 2 bins, 2 pairs judged, 0 failures
+  [ Passed     ] C6 2 bins judged, 0 failures, 0 raw bins omitted by the answer and not judged, 0 non-numeric samples not judged
+  [ Failed     ] C8 6873 samples judged, 6873 failures, 0 samples without a counter sample of the same time not judged
+      time 1797069927.441595231 value 0.27899110603922916, formula 0.2684834509622851, counter 627
+      time 1797069928.441600148 value 0.2890317969444709, formula 0.27853930040139629, counter 628
+      time 1797069929.441630588 value 0.29904079225608621, formula 0.28856470642904181, counter 629
+      time 1797069930.441693817 value 0.30901699437494717, formula 0.29855857330196173, counter 630
+      time 1797069931.441926234 value 0.31895930929806993, formula 0.30851980872402068, counter 631
+Run: Failed
+rc=1

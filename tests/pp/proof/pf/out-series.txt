@@ -1,0 +1,70 @@
+=== p1 (p1 script=6d9d9f29590f inputs=fcf20984aa16)
+partitions in range: 2 (2026_12_12_10 .. 2026_12_12_11)
+  [ Passed     ] C3 pp, 2 partitions judged, 0 failures
+Run: Passed
+rc=0
+=== p2 (p2 script=6d9d9f29590f inputs=fcf20984aa16)
+partitions in range: 2 (2026_12_12_10 .. 2026_12_12_11)
+  [ Passed     ] C3 baseline, 2 partitions judged, 0 failures
+Run: Passed
+rc=0
+=== p3 (p3 script=6d9d9f29590f inputs=fcf20984aa16)
+partitions in range: 2 (2026_12_12_10 .. 2026_12_12_11)
+  [ Failed     ] C3 pp, 2 partitions judged, 2 failures
+      2026_12_12_10: mean_3600 file missing
+      2026_12_12_11: mean_3600 file missing
+Run: Failed
+rc=1
+=== p4 (p4 script=6d9d9f29590f inputs=fcf20984aa16)
+partitions in range: 2 (2026_12_12_10 .. 2026_12_12_11)
+  [ Failed     ] C3 baseline, 2 partitions judged, 2 failures
+      2026_12_12_10: mean_3600 file present
+      2026_12_12_11: mean_3600 file present
+Run: Failed
+rc=1
+=== p5 (p5 script=6d9d9f29590f inputs=fcf20984aa16)
+partitions in range: 3 (2026_12_13_03 .. 2026_12_13_05)
+  [ Failed     ] C3 pp, 3 partitions judged, 3 failures
+      2026_12_13_03: firstSample_3600 file not current, 2700 s older than the raw file
+      2026_12_13_04: firstSample_3600 file not current, 2696 s older than the raw file
+      2026_12_13_05: firstSample_3600 file not current, 2700 s older than the raw file
+Run: Failed
+rc=1
+=== p6 (p6 script=6d9d9f29590f inputs=fcf20984aa16)
+partitions in range: 3 (2026_12_13_03 .. 2026_12_13_05)
+  [ Passed     ] C3 pp, 3 partitions judged, 0 failures
+Run: Passed
+rc=0
+=== h1 (h1 script=6d9d9f29590f inputs=fcf20984aa16)
+  [ Passed     ] C9 28 files judged, changed 0, missing 0, added 0
+Run: Passed
+rc=0
+=== h2 (h2 script=6d9d9f29590f inputs=fcf20984aa16)
+  [ Failed     ] C9 28 files judged, changed 1, missing 0, added 0
+      CNT01:2026_12_12_15.pb: hash changed
+Run: Failed
+rc=1
+=== h3 (h3 script=6d9d9f29590f inputs=fcf20984aa16)
+  [ Failed     ] C9 28 files judged, changed 0, missing 1, added 0
+      CNT01:2026_12_12_15.pb: missing after
+Run: Failed
+rc=1
+=== h4 (h4 script=6d9d9f29590f inputs=fcf20984aa16)
+  [ Failed     ] C9 28 files judged, changed 0, missing 0, added 1
+      CNT01:2026_12_12_99.pb: added
+Run: Failed
+rc=1
+=== m1-p5 (m1-p5 script=d4ddbcd73624 inputs=fcf20984aa16)
+partitions in range: 3 (2026_12_13_03 .. 2026_12_13_05)
+  [ Passed     ] C3 pp, 3 partitions judged, 0 failures
+Run: Passed
+rc=0
+=== m2-p1 (m2-p1 script=a08c0f603ecb inputs=fcf20984aa16)
+partitions in range: 1 (2026_12_12_11 .. 2026_12_12_11)
+  [ Passed     ] C3 pp, 1 partitions judged, 0 failures
+Run: Passed
+rc=0
+=== m3-h2 (m3-h2 script=5038619f01f9 inputs=fcf20984aa16)
+  [ Passed     ] C9 28 files judged, changed 0, missing 0, added 0
+Run: Passed
+rc=0

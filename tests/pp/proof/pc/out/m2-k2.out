@@ -1,0 +1,10 @@
+AASOAK:PP:CNT01
+  [ Passed     ] C5 processed 2 bins, baseline 2 bins, 2 pairs judged, 0 failures
+  [ Failed     ] C6 2 bins judged, 2 failures, 1 raw bins omitted by the answer and not judged, 0 non-numeric samples not judged
+      bin 499187 (time 1797071400) value 2263, raw mean 3899.5 over 3600 samples
+      bin 499188 (time 1797075000) value 5699.5, raw mean 6599.5 over 1800 samples
+  [ Failed     ] C7 2 bins judged, 2 failures, 0 bins not judged (steps other than 1)
+      bin 499187 (time 1797071400) value 2263, (first + last) / 2 = 3899.5
+      bin 499188 (time 1797075000) value 5699.5, (first + last) / 2 = 6599.5
+Run: Failed
+rc=1

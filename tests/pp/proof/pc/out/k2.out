@@ -1,0 +1,6 @@
+AASOAK:PP:CNT01
+  [ Passed     ] C5 processed 2 bins, baseline 2 bins, 2 pairs judged, 0 failures
+  [ Passed     ] C6 2 bins judged, 0 failures, 0 raw bins omitted by the answer and not judged, 0 non-numeric samples not judged
+  [ Passed     ] C7 2 bins judged, 0 failures, 0 bins not judged (steps other than 1)
+Run: Passed
+rc=0

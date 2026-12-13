@@ -1,0 +1,12 @@
+     19 count_3600
+     20 deadBand
+     20 firstSample_3600
+     20 ignoreflyers_3600_3.0
+     19 max_3600
+     19 mean
+     19 mean_3600
+     19 median_3600
+     19 min_3600
+     19 optimized_100
+     40 pb
+     19 std_3600

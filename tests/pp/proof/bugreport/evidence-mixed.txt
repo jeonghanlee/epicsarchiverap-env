@@ -1,0 +1,15 @@
+2026-12-13T06:04:08Z
+A LTS with pp (20:00-22:00 12th)   mean_3600        bins=0
+B LTS pp + no-pp + MTS (03-06 13th) mean_3600        bins=1
+C no pp files (05:20-05:50 13th)   mean_3600        bins=2
+A LTS with pp (20:00-22:00 12th)   firstSample_3600 bins=3
+B LTS pp + no-pp + MTS (03-06 13th) firstSample_3600 bins=5
+C no pp files (05:20-05:50 13th)   firstSample_3600 bins=1
+A LTS with pp (20:00-22:00 12th)   lastSample_3600  bins=3
+B LTS pp + no-pp + MTS (03-06 13th) lastSample_3600  bins=4
+C no pp files (05:20-05:50 13th)   lastSample_3600  bins=1
+CNT01:2026_12_13_03.mean_3600
+CNT01:2026_12_13_03.pb
+CNT01:2026_12_13_04.mean_3600
+CNT01:2026_12_13_04.pb
+CNT01:2026_12_13_05.pb

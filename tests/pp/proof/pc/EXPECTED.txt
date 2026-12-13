@@ -1,0 +1,44 @@
+Expected results of the proof of tests/pp/compare-processed.pl (checks C5 to C8), written before the tool is run (2026-12-13).
+Data: real retrieval answers of the appliance for the range 2026-12-12T10:00:00.000Z to 11:59:59.999Z, taken 2026-12-13 07:13Z in this folder:
+  sin-raw.json, cnt-raw.json                  raw answers of AASOAK:PP:SIN01 and AASOAK:PP:CNT01
+  sin-mean3600.json                           mean_3600 of SIN01 (the PV has no pp file): bins 10:30 and 11:30
+  cnt-mean3600-aside.json                     mean_3600 of CNT01 with its pp files of hours 10 and 11 moved aside: 2 bins
+  cnt-mean3600-cached.json                    mean_3600 of CNT01 with the pp files present: 0 bins (the defect reported to the maven session)
+Tolerances: relative 1e-9; F is 2e-9 for the sine (1e-9 of its peak-to-peak 2) and 0 for the counter; G is 2e-12 for the sine formula.
+Exit status: 0 Passed, 1 Failed, 3 Incomplete (a check that judged no bin), 2 usage, 77 unreadable input.
+
+Unchanged tool
+  k1  SIN01: processed = baseline = sin-mean3600, raw = sin-raw, counter raw = cnt-raw, signal sine
+      rc 0; C5 Passed (2 bins equal); C6 Passed (2 bins judged, the raw samples before 10:00 are in a bin the answer omits and are not judged);
+      C7 not run (signal is sine); C8 Passed (every sine sample pairs with a counter sample of the same time).
+  k2  CNT01: processed = baseline = cnt-mean3600-aside, raw = cnt-raw, signal counter
+      rc 0; C5 Passed (2 bins); C6 Passed (2 bins judged); C7 Passed (2 bins judged, counter steps by exactly 1 in both);
+      C8 not run. If a bin has a step other than 1, it is counted as not judged, and the bins judged are reported; this is a fact of the
+      data to read, not a reason to change the rule.
+  k3  CNT01: processed = cnt-mean3600-cached (0 bins), baseline = cnt-mean3600-aside (2 bins), raw = cnt-raw, signal counter
+      rc 1; C5 Failed with the message that the bin counts differ (0 against 2); C6 and C7 Incomplete (no bin judged).
+      This is the real known-positive: the unchanged tool must report the defect that the appliance shows.
+
+Mutations (one change each; the old text occurs once and the copy differs from the shipped file)
+  m1  the bin count comparison of C5 is removed (the bins are compared only pairwise over the shorter list)
+      run on k3: C5 is not Failed (Passed or Incomplete). Kill = the k3 assertion "C5 Failed, bin counts differ" no longer holds.
+      Reason: with 0 processed bins nothing is compared pairwise.
+  m2  the bin of a sample is computed with a half-width shift: int((secs + width / 2) / width) instead of int(secs / width)
+      run on k2: C6 Failed and C7 Failed (value of bin 10:30 differs from the mean of the shifted samples), C5 Passed.
+      run on k1: C6 Failed (bin 10:30 mean 0.0572 against about 0 over six whole periods).
+      Kill = the k2 assertions "C6 Passed" and "C7 Passed" no longer hold, for the reason that the bin value differs from the raw mean.
+  m3  the period of the sine formula in C8 is 601 instead of 600
+      run on k1: C8 Failed (values differ by far more than G); C5 and C6 unchanged Passed.
+      Kill = the k1 assertion "C8 Passed" no longer holds, with a sine value that differs from the formula.
+
+Not covered by a mutation of this size: the expression (first + last) / 2 of C7 alone (m2 reaches C7 through the shared bin rule); recorded as unproven.
+A kill counts only when the failure message or location matches the reason above.
+
+Correction after the run (2026-12-13): the prediction for k1 said that raw samples before 10:00 lie in a bin the answer omits. The first raw
+sample of SIN01 is at epoch second 1797069927, which is 10:05:27, so the range holds no sample before 10:00 and the run reports 0 omitted raw
+bins. The prediction was a misreading of the epoch second, not a tool defect; the verdicts predicted for k1 (C5, C6, C8 Passed, rc 0) held.
+All other predictions matched: k2 rc 0 (C5, C6, C7 Passed), k3 rc 1 (C5 Failed 0 against 2, C6 and C7 Incomplete), m1 on k3 C5 Incomplete
+rc 3, m2 on k2 C6 and C7 Failed (value 2263 against raw mean 3899.5), m2 on k1 C6 Failed (0.0572 against 1.2e-16), m3 on k1 C8 Failed
+(6873 of 6873).
+Branches that no mutation of this size reaches, listed as unproven: the pairwise time and value comparison of C5, the "bin with no raw
+sample" rule of C6, the expression (first + last) / 2 of C7 alone, the unpaired-sample count of C8, and the tolerance function.

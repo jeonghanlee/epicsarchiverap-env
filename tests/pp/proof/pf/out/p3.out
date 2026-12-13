@@ -1,0 +1,6 @@
+partitions in range: 2 (2026_12_12_10 .. 2026_12_12_11)
+  [ Failed     ] C3 pp, 2 partitions judged, 2 failures
+      2026_12_12_10: mean_3600 file missing
+      2026_12_12_11: mean_3600 file missing
+Run: Failed
+rc=1

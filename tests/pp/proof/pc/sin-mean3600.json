@@ -1,0 +1,7 @@
+[ 
+{ "meta": { "name": "AASOAK:PP:SIN01" , "PREC": "15" },
+"data": [ 
+{ "secs": 1797071400, "val": 0.05723557679906108, "nanos": 0, "severity":0, "status":0, "fields": { "connectionChange": "true"} },
+{ "secs": 1797075000, "val": 8.314051893774585E-18, "nanos": 0, "severity":0, "status":0 }
+] }
+ ]

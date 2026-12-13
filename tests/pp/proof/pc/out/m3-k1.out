@@ -1,0 +1,11 @@
+AASOAK:PP:SIN01
+  [ Passed     ] C5 processed 2 bins, baseline 2 bins, 2 pairs judged, 0 failures
+  [ Passed     ] C6 2 bins judged, 0 failures, 0 raw bins omitted by the answer and not judged, 0 non-numeric samples not judged
+  [ Failed     ] C8 6873 samples judged, 6873 failures, 0 samples without a counter sample of the same time not judged
+      time 1797069927.441595231 value 0.27899110603922916, formula 0.2684834509622851, counter 627
+      time 1797069928.441600148 value 0.2890317969444709, formula 0.27853930040139629, counter 628
+      time 1797069929.441630588 value 0.29904079225608621, formula 0.28856470642904181, counter 629
+      time 1797069930.441693817 value 0.30901699437494717, formula 0.29855857330196173, counter 630
+      time 1797069931.441926234 value 0.31895930929806993, formula 0.30851980872402068, counter 631
+Run: Failed
+rc=1

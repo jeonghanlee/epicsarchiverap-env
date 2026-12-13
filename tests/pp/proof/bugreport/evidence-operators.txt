@@ -1,0 +1,20 @@
+run-start 2026-12-13T06:03:44Z
+{"etl_version":"Archiver Appliance Version 0f6d1cca, built 2026-12-12","mgmt_version":"Archiver Appliance Version 0f6d1cca, built 2026-12-12","retrieval_version":"Archiver Appliance Version 0f6d1cca, built 2026-12-12","engine_version":"Archiver Appliance Version 0f6d1cca, built 2026-12-12"}
+
+range 2026-12-12T10:00:00.000Z .. 2026-12-12T11:59:59.999Z
+operator               cached   all-aside      hour11-aside   restored
+mean_3600              0        2              0              0       
+min_3600               0        2              0              0       
+max_3600               0        2              0              0       
+std_3600               0        2              0              0       
+count_3600             0        2              0              0       
+median_3600            0        2              0              0       
+mean_900               0        8              0              0       
+optimized_100          0        97             0              0       
+firstSample_3600       2        2              1              2       
+deadBand               3437     3437           1637           3437    
+ignoreflyers_3600_3    6873     6873           3273           6873    
+control (no cached files at all for this PV)
+SIN01 mean_3600 2
+skip-log-lines-total 71
+run-end 2026-12-13T06:03:46Z

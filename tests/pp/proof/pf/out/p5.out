@@ -1,0 +1,7 @@
+partitions in range: 3 (2026_12_13_03 .. 2026_12_13_05)
+  [ Failed     ] C3 pp, 3 partitions judged, 3 failures
+      2026_12_13_03: firstSample_3600 file not current, 2700 s older than the raw file
+      2026_12_13_04: firstSample_3600 file not current, 2696 s older than the raw file
+      2026_12_13_05: firstSample_3600 file not current, 2700 s older than the raw file
+Run: Failed
+rc=1
