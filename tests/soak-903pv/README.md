@@ -17,7 +17,7 @@ The tools are Python 3 (standard library only) and Bash. All but `compare-wars.p
 | `tools/compare-wars.py` | Compares the WARs of two builds entry by entry |
 | `tools/watch.bash` | Read-only watchdog that checks the run every 10 minutes and ends with an `ALERT` line at the first deviation |
 | `tools/stores.bash` | Lists the store folders of the six sample PVs (run it with sudo; `final-measure.py` run as root lists them too) |
-| `fixtures/` | `pvs-all.csv` and `pvnames.txt` (903 PVs), `ioc/aasoak.db`, `ioc/load1.db`, `ioc/load2.db`, and the IOC start-up `ioc/st.cmd.guest` and conf `ioc/aasoak-soak.conf.guest` (placeholders for the user and the paths of the guest) |
+| `fixtures/` | `pvs-all.csv` and `pvnames.txt` (903 PVs), `ioc/aasoak.db`, `ioc/load1.db`, `ioc/load2.db`, `ioc/pp-signals.db` (the counter, sine and extra waveform records of the LTS pp test, loaded in addition to `aasoak.db`; not part of the 903-PV run), and the IOC start-up `ioc/st.cmd.guest` and conf `ioc/aasoak-soak.conf.guest` (placeholders for the user and the paths of the guest) |
 | `original-2026-10/` | The three files of the earlier run that differ from the files above: `collect.py` without the CPU columns, `st.cmd` and `aasoak-soak.conf` for the development host |
 | `SHA256SUMS` | SHA-256 of every file of this folder except this README; check with `sha256sum -c SHA256SUMS` |
 

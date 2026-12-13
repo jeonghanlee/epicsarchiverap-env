@@ -1,0 +1,197 @@
+# Records added for the LTS pp test. They are not part of the 903-PV run; load this file in addition to aasoak.db.
+# Added by hand: a counter and a sine with a known function, for tests that need an expected value.
+# The counter steps by 1 every second and does not wrap. The sine is processed by the forward link of
+# the counter, takes its time from the counter (TSEL), and is sin(2*pi*counter/600): the period is 600 s.
+record(calc, "AASOAK:PP:CNT01") {
+  field(SCAN, "1 second")
+  field(INPA, "AASOAK:PP:CNT01.VAL NPP")
+  field(CALC, "A+1")
+  field(FLNK, "AASOAK:PP:SIN01")
+}
+record(calc, "AASOAK:PP:SIN01") {
+  field(INPA, "AASOAK:PP:CNT01.VAL NPP")
+  field(CALC, "SIN(2*PI*A/600)")
+  field(TSEL, "AASOAK:PP:CNT01.TIME")
+  field(PREC, "15")
+}
+
+# Added by hand: waveform records CH06 to CH20, in the form of CH01 to CH05, so that the group holds 20.
+record(calc, "AASOAK:WF:CH06_SRC") {
+  field(SCAN, "1 second")
+  field(INPA, "AASOAK:WF:CH06_SRC.VAL NPP")
+  field(CALC, "A+1")
+  field(FLNK, "AASOAK:WF:CH06")
+}
+record(compress, "AASOAK:WF:CH06") {
+  field(INP, "AASOAK:WF:CH06_SRC.VAL NPP")
+  field(ALG, "Circular Buffer")
+  field(NSAM, "1000")
+}
+
+record(calc, "AASOAK:WF:CH07_SRC") {
+  field(SCAN, "1 second")
+  field(INPA, "AASOAK:WF:CH07_SRC.VAL NPP")
+  field(CALC, "A+1")
+  field(FLNK, "AASOAK:WF:CH07")
+}
+record(compress, "AASOAK:WF:CH07") {
+  field(INP, "AASOAK:WF:CH07_SRC.VAL NPP")
+  field(ALG, "Circular Buffer")
+  field(NSAM, "1000")
+}
+
+record(calc, "AASOAK:WF:CH08_SRC") {
+  field(SCAN, "1 second")
+  field(INPA, "AASOAK:WF:CH08_SRC.VAL NPP")
+  field(CALC, "A+1")
+  field(FLNK, "AASOAK:WF:CH08")
+}
+record(compress, "AASOAK:WF:CH08") {
+  field(INP, "AASOAK:WF:CH08_SRC.VAL NPP")
+  field(ALG, "Circular Buffer")
+  field(NSAM, "1000")
+}
+
+record(calc, "AASOAK:WF:CH09_SRC") {
+  field(SCAN, "1 second")
+  field(INPA, "AASOAK:WF:CH09_SRC.VAL NPP")
+  field(CALC, "A+1")
+  field(FLNK, "AASOAK:WF:CH09")
+}
+record(compress, "AASOAK:WF:CH09") {
+  field(INP, "AASOAK:WF:CH09_SRC.VAL NPP")
+  field(ALG, "Circular Buffer")
+  field(NSAM, "1000")
+}
+
+record(calc, "AASOAK:WF:CH10_SRC") {
+  field(SCAN, "1 second")
+  field(INPA, "AASOAK:WF:CH10_SRC.VAL NPP")
+  field(CALC, "A+1")
+  field(FLNK, "AASOAK:WF:CH10")
+}
+record(compress, "AASOAK:WF:CH10") {
+  field(INP, "AASOAK:WF:CH10_SRC.VAL NPP")
+  field(ALG, "Circular Buffer")
+  field(NSAM, "1000")
+}
+
+record(calc, "AASOAK:WF:CH11_SRC") {
+  field(SCAN, "1 second")
+  field(INPA, "AASOAK:WF:CH11_SRC.VAL NPP")
+  field(CALC, "A+1")
+  field(FLNK, "AASOAK:WF:CH11")
+}
+record(compress, "AASOAK:WF:CH11") {
+  field(INP, "AASOAK:WF:CH11_SRC.VAL NPP")
+  field(ALG, "Circular Buffer")
+  field(NSAM, "1000")
+}
+
+record(calc, "AASOAK:WF:CH12_SRC") {
+  field(SCAN, "1 second")
+  field(INPA, "AASOAK:WF:CH12_SRC.VAL NPP")
+  field(CALC, "A+1")
+  field(FLNK, "AASOAK:WF:CH12")
+}
+record(compress, "AASOAK:WF:CH12") {
+  field(INP, "AASOAK:WF:CH12_SRC.VAL NPP")
+  field(ALG, "Circular Buffer")
+  field(NSAM, "1000")
+}
+
+record(calc, "AASOAK:WF:CH13_SRC") {
+  field(SCAN, "1 second")
+  field(INPA, "AASOAK:WF:CH13_SRC.VAL NPP")
+  field(CALC, "A+1")
+  field(FLNK, "AASOAK:WF:CH13")
+}
+record(compress, "AASOAK:WF:CH13") {
+  field(INP, "AASOAK:WF:CH13_SRC.VAL NPP")
+  field(ALG, "Circular Buffer")
+  field(NSAM, "1000")
+}
+
+record(calc, "AASOAK:WF:CH14_SRC") {
+  field(SCAN, "1 second")
+  field(INPA, "AASOAK:WF:CH14_SRC.VAL NPP")
+  field(CALC, "A+1")
+  field(FLNK, "AASOAK:WF:CH14")
+}
+record(compress, "AASOAK:WF:CH14") {
+  field(INP, "AASOAK:WF:CH14_SRC.VAL NPP")
+  field(ALG, "Circular Buffer")
+  field(NSAM, "1000")
+}
+
+record(calc, "AASOAK:WF:CH15_SRC") {
+  field(SCAN, "1 second")
+  field(INPA, "AASOAK:WF:CH15_SRC.VAL NPP")
+  field(CALC, "A+1")
+  field(FLNK, "AASOAK:WF:CH15")
+}
+record(compress, "AASOAK:WF:CH15") {
+  field(INP, "AASOAK:WF:CH15_SRC.VAL NPP")
+  field(ALG, "Circular Buffer")
+  field(NSAM, "1000")
+}
+
+record(calc, "AASOAK:WF:CH16_SRC") {
+  field(SCAN, "1 second")
+  field(INPA, "AASOAK:WF:CH16_SRC.VAL NPP")
+  field(CALC, "A+1")
+  field(FLNK, "AASOAK:WF:CH16")
+}
+record(compress, "AASOAK:WF:CH16") {
+  field(INP, "AASOAK:WF:CH16_SRC.VAL NPP")
+  field(ALG, "Circular Buffer")
+  field(NSAM, "1000")
+}
+
+record(calc, "AASOAK:WF:CH17_SRC") {
+  field(SCAN, "1 second")
+  field(INPA, "AASOAK:WF:CH17_SRC.VAL NPP")
+  field(CALC, "A+1")
+  field(FLNK, "AASOAK:WF:CH17")
+}
+record(compress, "AASOAK:WF:CH17") {
+  field(INP, "AASOAK:WF:CH17_SRC.VAL NPP")
+  field(ALG, "Circular Buffer")
+  field(NSAM, "1000")
+}
+
+record(calc, "AASOAK:WF:CH18_SRC") {
+  field(SCAN, "1 second")
+  field(INPA, "AASOAK:WF:CH18_SRC.VAL NPP")
+  field(CALC, "A+1")
+  field(FLNK, "AASOAK:WF:CH18")
+}
+record(compress, "AASOAK:WF:CH18") {
+  field(INP, "AASOAK:WF:CH18_SRC.VAL NPP")
+  field(ALG, "Circular Buffer")
+  field(NSAM, "1000")
+}
+
+record(calc, "AASOAK:WF:CH19_SRC") {
+  field(SCAN, "1 second")
+  field(INPA, "AASOAK:WF:CH19_SRC.VAL NPP")
+  field(CALC, "A+1")
+  field(FLNK, "AASOAK:WF:CH19")
+}
+record(compress, "AASOAK:WF:CH19") {
+  field(INP, "AASOAK:WF:CH19_SRC.VAL NPP")
+  field(ALG, "Circular Buffer")
+  field(NSAM, "1000")
+}
+
+record(calc, "AASOAK:WF:CH20_SRC") {
+  field(SCAN, "1 second")
+  field(INPA, "AASOAK:WF:CH20_SRC.VAL NPP")
+  field(CALC, "A+1")
+  field(FLNK, "AASOAK:WF:CH20")
+}
+record(compress, "AASOAK:WF:CH20") {
+  field(INP, "AASOAK:WF:CH20_SRC.VAL NPP")
+  field(ALG, "Circular Buffer")
+  field(NSAM, "1000")
+}

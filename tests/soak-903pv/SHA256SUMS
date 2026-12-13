@@ -2,6 +2,7 @@ c0a70bbd3b4e9bf9b37df6ad3cb6fb5b78889c5dc1bac172ce738b5619d2e1b5  ./fixtures/ioc
 8dbceb43c3bd1353f9cddadb26bf336b7dfd3219e00b858fa39b5a1bb15b7caa  ./fixtures/ioc/aasoak-soak.conf.guest
 c7cfa5d2c934db5f1ee204da2289a6ebe96acbb2882e1518feba109fbcbfcf54  ./fixtures/ioc/load1.db
 229f7f6725c4a21417974f113b97cacf2b8621aae2c4593f7917dbf54921061e  ./fixtures/ioc/load2.db
+079d3e30fb8c8cd0f5dc4fbc66c79f8e8d8618c877af937561b1e4ca3ed697ca  ./fixtures/ioc/pp-signals.db
 e127ed1c36e58dfae92c899d14514b5e3b3963fab1b095d3a27d086d4ce8ea74  ./fixtures/ioc/st.cmd.guest
 d1f8850b4e74b868fcd37fcbbd90a0e3664c27bc78831520639ab7de5423f6f3  ./fixtures/pvnames.txt
 037a92691bc23a6dcac37ec3613ad19c9f80b93b689209ec8dc403b519eaf594  ./fixtures/pvs-all.csv
