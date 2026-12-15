@@ -7,11 +7,11 @@ Canonical branch or ref: maven
 Git upstream: origin/maven
 Remote tracker: none; no GitHub milestone 2.0.3 and no open issue (observed 2026-12-08T17:37Z via `gh api repos/jeonghanlee/epicsarchiverap-env/milestones?state=all&per_page=100` and `gh issue list --state open`)
 
-Next session entry point: in `docs/milestone-2.0.3.md`, M1 and M3 to M12 are Complete and M2 (LTS `pp` for the Default and VerySlow policies) is Blocked by G1, the fix of the `pp` cache retrieval defects in the maven project. The maven owner chose on 2026-12-14 the design that D9 agrees with, so when the maven session names the fixed commit, close G1 and then close M2 under D9 without the measured run (`pp` stays off LTS), and send the finished notice of the test guest to its provider. Earlier state: D7 resumed M2 on 2026-12-11. Its inputs are decided in the Implementation Plan of M2 (a built archive of 100 PVs, `mean_3600`, no speed or disk limit), no measurement has run. The test contract and its check design table are in that plan, and D8 accepts its absolute floor, tolerance and size of the test. The owner accepted the plan and authorized its implementation on 2026-12-11; the guest was requested on 2026-12-12T01:05Z, and the provider's answer received by 2026-12-12T01:13Z says it is not created because the memory of the host is short (ask the provider for the present state); the guest was created later on 2026-12-12 and is valid until 2026-12-19T00:00Z (see the test contract of M2); the facts listed in the test contract have been read on it, and two defects of `pp` retrieval were found and reported to the maven session (confirmed there, no fix scheduled); the comparison and listing tools are built and proved (`tests/pp/compare-processed.pl`, `tests/pp/check-pp-files.pl`); the measured run waits for the maven fix, and the guest still carries the test policy branch `DefaultPPAll` and one test PV, which the owner has not yet decided to keep or revert. The Backlog holds no row. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, from M5 of the closed register, moved to the Milestone section on 2026-12-11) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
+Next session entry point: in `docs/milestone-2.0.3.md`, every assigned row (M1 to M12 and G1) is Complete. M2 closed on 2026-12-14 under D10 without the measured run (`pp` stays off LTS). The finished notice of the test guest of M2 was sent on 2026-12-14, stating that its disk and state are not needed, and the provider shut the guest off on 2026-12-15T01:23Z; its removal is the provider's decision. The Backlog holds M13, Conditional until `SRC_TAG` moves to a source release that contains `f45797ed`. This register is the reset of the register of the closed release 2.0.2 (the commit under History). Its surviving rows are M2 (LTS `pp`, from M5 of the closed register, moved to the Milestone section on 2026-12-11) and M3 (from M10 of the closed register, moved to the Milestone section on 2026-12-08); the rows of the release 2.0.2 and its completed Backlog row stay in that commit.
 
 ## Milestone
 
-Assigned work: 12 M rows and 1 G row. Complete 11, Blocked 1 (M2), and G1 is Open. No row is In progress or Ready.
+Assigned work: 12 M rows and 1 G row, all Complete. No row is In progress, Blocked or Ready. The Backlog holds M13 (Conditional), outside this tally.
 
 ### Work
 
@@ -28,8 +28,8 @@ Assigned work: 12 M rows and 1 G row. Complete 11, Blocked 1 (M2), and G1 is Ope
 | Operations | M10 | State four host conditions in the upgrade procedure | Milestone | Complete | No | | `book/src/install/upgrade-maintenance.md` states the sudo right to the service account, the way to upgrade a checkout that root owns, the space of the build, and the health failure of an appliance that runs a deleted Java executable; [detail](#m10---state-four-host-conditions-in-the-upgrade-procedure) |
 | Operations | M11 | Show two unit and dump checks of step 5 failing | Milestone | Complete | No | M7, M8 | on a Rocky 8 guest, step 5 of `scripts/upgrade-local.bash` prints `FAIL` for a MariaDB dump that `gzip -t` rejects and for an appliance unit that the stop leaves in the state `failed`; [detail](#m11---show-two-unit-and-dump-checks-of-step-5-failing) |
 | Operations | M12 | Show step 5 with a large dump and with the timer firing at the stop | Milestone | Complete | No | M7, M8, M11 | on a Rocky 8 guest, step 5 of `scripts/upgrade-local.bash` passes with a MariaDB dump of 600,000 added rows, and passes when the health timer started the check that the stop ends; [detail](#m12---show-step-5-with-a-large-dump-and-with-the-timer-firing-at-the-stop) |
-| Storage | G1 | The maven project chooses the design of the fix of the `pp` cache retrieval defects and lands the fix | External gate | Open | No | | the maven session names the design its owner chose and, for that design, the fixed commit on its master with the test of the defects passing; [detail](#g1---the-maven-project-chooses-the-design-of-the-fix-of-the-pp-cache-retrieval-defects-and-lands-the-fix) |
-| Storage | M2 | LTS retrieval pre-processing (`pp`) | Milestone | Blocked | No | D4, D5, D7, D8, D9, G1 | D7 resumes this work on 2026-12-11; Ready means the plan is accepted and the guest is requested, and no measurement has run. After T1 to T3 have run on the archive that the plan builds, a dated decision records the measured values and, for each policy, either names the operator and interval to add, when the owner accepts the measured values in place of the evidence that D4 names, or states that `pp` stays out until an operating installation supplies that evidence; [detail](#m2---lts-retrieval-pre-processing-pp) |
+| Storage | G1 | The maven project chooses the design of the fix of the `pp` cache retrieval defects and lands the fix | External gate | Complete | No | | the maven session names the design its owner chose and, for that design, the fixed commit on its master with the test of the defects passing; [detail](#g1---the-maven-project-chooses-the-design-of-the-fix-of-the-pp-cache-retrieval-defects-and-lands-the-fix) |
+| Storage | M2 | LTS retrieval pre-processing (`pp`) | Milestone | Complete | No | D4, D5, D7, D8, D9, D10, G1 | D7 resumes this work on 2026-12-11; Ready means the plan is accepted and the guest is requested, and no measurement has run. After T1 to T3 have run on the archive that the plan builds, a dated decision records the measured values and, for each policy, either names the operator and interval to add, when the owner accepts the measured values in place of the evidence that D4 names, or states that `pp` stays out until an operating installation supplies that evidence; [detail](#m2---lts-retrieval-pre-processing-pp) |
 
 ### Decisions
 
@@ -44,6 +44,7 @@ Assigned work: 12 M rows and 1 G row. Complete 11, Blocked 1 (M2), and G1 is Ope
 | D7 | Resume the LTS pre-processing work for the Default and VerySlow policies and move it from the Backlog to the Milestone section. The deferral of D5 is lifted. D4 still holds: no policy change is made before measured disk growth and real retrieval patterns exist. The inputs of the plan are decided on the same day. No runtime measurement or policy change is authorized. | 2026-12-11 |
 | D8 | Accept the absolute floor F, the tolerance G and the size of the test as the test contract of the LTS pre-processing work states them: one rehearsal, one measured run, no rerun, and 15 checks. No runtime measurement or policy change is authorized, and the plan still needs its own acceptance. | 2026-12-11 |
 | D9 | For the fix of the `pp` cache retrieval defects, this repository agrees with the design that computes consolidated operators (the mean family, `optimized` and the others that build bins) from raw data without reading their cache files, uses the cache file of a non-consolidated operator per partition with raw data where it is missing, and stops ETL from writing cache files of consolidated operators or logs that they are ignored. The choice is the maven project's. If the fork is fixed with that design, LTS pre-processing gives no retrieval benefit to measure, and the LTS pre-processing work closes without the measured run, with `pp` kept off the LTS of the Default and VerySlow policies. If the maven project chooses to read consolidated cache files, the measured run of the plan goes on the fixed build. The maven project designs, tests and lands the fix; this repository does not edit the fork. | 2026-12-14 |
+| D10 | The maven project replaced the design that D9 agrees with: retrieval computes every operator from the raw files and reads no cache file, ETL writes no cache file, and the Default policy of the fork has no `pp` entry. This repository agrees. The consequence of D9 holds for this design: the LTS pre-processing work closes without the measured run, with `pp` kept off the LTS of the Default and VerySlow policies, after this repository has built the fixed commit. | 2026-12-14 |
 
 ### Assignment History
 
@@ -927,7 +928,7 @@ Last Compared: never
 Origin: 2.0.3 / M2
 Identity History: none
 GitHub Issue: none
-Status: Blocked
+Status: Complete
 
 ##### Summary
 
@@ -958,6 +959,8 @@ storage filesystem implementation and production storage architecture.
 - D8 accepts on 2026-12-11 the absolute floor F, the tolerance G and the size of the test of the test contract. The owner accepted the plan with the contract and authorized its implementation on the same day.
 - This work concerns policy selection in epicsarchiverap-env; the processing implementation belongs to epicsarchiverap-maven. No implementation plan has been accepted.
 - D9 records on 2026-12-14 the fix design this repository agrees with and its consequence for this work. G1 blocks this work from 2026-12-14; resume as Not started.
+- D10 records on 2026-12-14 the design the maven project landed and keeps the consequence of D9. G1 is Complete on 2026-12-14, and this work resumes as Not started.
+- Closed on 2026-12-14 under D10 without the measured run: `pp` stays off the LTS of the Default and VerySlow policies, and `site-template/policies.py.in` is unchanged. The description of `pp` in the book follows the source release that `SRC_TAG` names, so its alignment is M13 in the Backlog.
 
 ##### Implementation Plan
 
@@ -1053,14 +1056,16 @@ The rehearsal-level executions and the proof of the two tools are recorded above
 
 | Label | Observed At | Environment | Result | Evidence |
 | --- | --- | --- | --- | --- |
-| T1 | Not run | Guest requested 2026-12-12T01:05Z | Pending | none |
-| T2 | Not run | Guest requested 2026-12-12T01:05Z | Pending | none |
-| T3 | Not run | Guest requested 2026-12-12T01:05Z | Pending | none |
-| T4 | Not run | Decision inputs not supplied | Pending | none |
+| T1 | Not run | Guest requested 2026-12-12T01:05Z | Waived by D10 | none |
+| T2 | Not run | Guest requested 2026-12-12T01:05Z | Waived by D10 | none |
+| T3 | Not run | Guest requested 2026-12-12T01:05Z | Waived by D10 | none |
+| T4 | Not run | Decision inputs not supplied | Waived by D10 | none |
 
 ##### Closure Evidence
 
-- none
+- 2026-12-14: closed under D10 (Decision Date 2026-12-14) without the measured run. Waived checks: T1, T2, T3 and T4; with the fixed source no retrieval reads a `pp` file, so there is no benefit to measure. Decision for both policies: `pp` stays off the LTS of the Default and VerySlow policies.
+- 2026-12-14: G1 Complete (`f45797ed` on master of the maven project, workflow run 49419384384 successful).
+- 2026-12-14: this repository built `f45797ed` with its Make rules on the author's host, `make SRC_PATH=work/tmp/src-f45797ed SRC_TAG=f45797ed clone update build.mvn`: rc 0, `BUILD SUCCESS`, the four WARs named `aa-20261215-f45797ed-<component>.war`, and no `pp=` entry in the `policies.py` of the sites `als`, `default` and `tests` of that source. `SRC_TAG` stays `2026-11`.
 
 ##### GitHub Projection
 
@@ -1076,7 +1081,7 @@ Last Compared: never
 
 Origin: 2.0.3 / G1
 GitHub Issue: none in this repository; the maven project tracks the defects as its GitHub issue #99
-Status: Open
+Status: Complete
 
 ##### Summary
 
@@ -1091,23 +1096,86 @@ The two `pp` cache retrieval defects that M2 found (Finding under the test contr
 | Observed At | Result | Evidence |
 | --- | --- | --- |
 | 2026-12-14 | Pending: design chosen, fix not landed | The maven session reported that its owner chose, as the final design, to compute operators with a consolidated event stream from the raw files and neither read nor write their cache files, with an ETL warning and a documentation note, and to read the cache files of `firstSample`, `deadBand` and `ignoreflyers` per partition with raw data where one is missing. Not in that fix: removal of consolidated cache files a store already holds, and the cause of the older `firstSample_3600` files. No fixed commit yet. |
+| 2026-12-14 | Pending: design replaced | The maven session reported that its owner replaced that design: no operator reads or writes a cache file, the ETL logs one warning per store name and operator, cache files an earlier build wrote are not read and leave the store with their partition, and the Default policy of the fork loses its `pp` entries. |
+| 2026-12-14 | Complete | The maven session named the fixed commit `f45797ed` "Compute every retrieval operator from the raw data, not from pp files" and the test `RetrievalCachedPostProcessorTest`, which passes at it and fails before it. Rechecked with `gh api repos/jeonghanlee/epicsarchiverap-maven/compare/f45797ed...master` (identical) and `gh run view 49419384384 -R jeonghanlee/epicsarchiverap-maven` (completed, success, head `f45797ed4baa`). The ETL item is moot, since no cache file is written or read. Open on their own in the maven project: issues #100 and #101. |
 
 ##### Closure Evidence
 
-- none
+- 2026-12-14: fixed commit `f45797ed` on master of the maven project, its workflow run 49419384384 successful; design recorded in D10.
 
 ## Backlog
 
-No row is unassigned. Backlog rows are excluded from the release tally.
+One row is unassigned. Backlog rows are excluded from the release tally.
 
 ### Work
 
 | Group | ID | Work unit | Type | Status | Ready | Deps | Done when / Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| Documentation | M13 | Align the book's description of `pp` with a source release that computes every operator from raw data | Milestone | Conditional | No | D10 | Condition: `SRC_TAG` moves to a source release that contains `f45797ed`. Then the book describes `pp` as that release behaves; [detail](#m13---align-the-books-description-of-pp-with-a-source-release-that-computes-every-operator-from-raw-data) |
 
 ### Backlog Details
 
-none
+#### M13 - Align the book's description of `pp` with a source release that computes every operator from raw data
+
+Origin: 2.0.3 / M13
+Identity History: none
+GitHub Issue: none
+Status: Conditional
+
+##### Summary
+
+`book/src/configure/policy-parameters.md` says that `pp` operators are computed and cached during ETL and that retrieval uses the cached copy on an exact match. That holds for the source release `2026-11` that `SRC_TAG` names. From `f45797ed` of the maven project on, retrieval computes every operator from the raw files, ETL writes no `pp` file and logs a warning, and cached files of an earlier build leave the store with their partition.
+
+##### Scope
+
+- The section on `pp` and the `pp` and `reducedata` sentences of `book/src/configure/policy-parameters.md`, and any other book page that states that `pp` files are read or written.
+
+Out of scope: the choice and the change of `SRC_TAG`; `site-template/policies.py.in`, which has no `pp` entry.
+
+##### Completion Criteria
+
+- Condition (named 2026-12-14): `configure/RELEASE` sets `SRC_TAG` to a source release that contains `f45797ed`. When it is observed, this row moves to Not started.
+- The book states what that release does with a `pp` parameter, read from its source and its book.
+
+##### Dependencies And Decisions
+
+- D10 records the design that `f45797ed` carries.
+
+##### Implementation Plan
+
+Plan Status: draft
+Plan Acceptance: none
+Implementation Authorization: none
+Superseded Plan Artifacts: none
+
+1. Read the handling of `pp` in the source release that `SRC_TAG` names and the matching page of its book.
+2. Rewrite the `pp` text of the book to match.
+
+##### Test Plan
+
+| Label | Layer | Method | Environment | Expected Result |
+| --- | --- | --- | --- | --- |
+| T1 | Documentation | Compare each changed sentence with the source and the book of the release that `SRC_TAG` names | The checkout at the commit that changes `SRC_TAG` | Every changed sentence holds for that release |
+
+##### Verification Results
+
+| Label | Observed At | Environment | Result | Evidence |
+| --- | --- | --- | --- | --- |
+| T1 | Not run | The checkout at the commit that changes `SRC_TAG` | Pending | none |
+
+##### Closure Evidence
+
+- none
+
+##### GitHub Projection
+
+Title: Align the book's description of pp with the source release
+Labels: documentation
+GitHub Milestone: none
+Observed State: none
+Observed Labels: none
+Observed Milestone: none
+Last Compared: never
 
 ## History
 
